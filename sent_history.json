@@ -1,5 +1,135 @@
 {
-  "initialized": false,
-  "baselined_sources": [],
-  "urls": []
+  "version": 1,
+  "window_processed": {},
+  "source_health": {
+    "PTT Lifeismoney 省錢板": {
+      "failures": 0,
+      "alerted": false
+    },
+    "PTT creditcard 信用卡板": {
+      "failures": 0,
+      "alerted": false
+    },
+    "PTT e-shopping 網購板": {
+      "failures": 0,
+      "alerted": false
+    },
+    "PTT CVS 超商板": {
+      "failures": 0,
+      "alerted": false
+    },
+    "PTT hypermall 量販板": {
+      "failures": 0,
+      "alerted": false
+    },
+    "PTT MobilePay 行動支付板": {
+      "failures": 0,
+      "alerted": false
+    }
+  },
+  "initialized": true,
+  "baselined_sources": [
+    "PTT CVS 超商板",
+    "PTT Lifeismoney 省錢板",
+    "PTT MobilePay 行動支付板",
+    "PTT creditcard 信用卡板",
+    "PTT e-shopping 網購板",
+    "PTT hypermall 量販板"
+  ],
+  "urls": [],
+  "baseline_urls": {
+    "PTT Lifeismoney 省錢板": [
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1705326040.A.E50.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1767366026.A.B74.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1788194462.A.0A4.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1790784012.A.E9A.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1793190404.A.956.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1797661841.A.D30.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1797668931.A.C26.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1797672554.A.460.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1797673153.A.012.html"
+    ],
+    "PTT creditcard 信用卡板": [
+      "https://www.ptt.cc/bbs/creditcard/M.1700381117.A.584.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1700381435.A.B2B.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1774949271.A.3FF.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1797321756.A.11F.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1797327160.A.71A.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1797336551.A.6A3.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1797379309.A.215.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1797400200.A.B2B.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1797406704.A.A83.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1797489605.A.D95.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1797490987.A.AB6.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1797523706.A.BBA.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1797556311.A.7AF.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1797566319.A.AA7.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1797574001.A.D35.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1797579690.A.074.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1797586665.A.B2C.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1797593902.A.277.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1797597205.A.A8A.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1797606648.A.3AF.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1797680382.A.C38.html"
+    ],
+    "PTT e-shopping 網購板": [
+      "https://www.ptt.cc/bbs/e-shopping/M.1644817652.A.A8D.html",
+      "https://www.ptt.cc/bbs/e-shopping/M.1645087650.A.917.html",
+      "https://www.ptt.cc/bbs/e-shopping/M.1692594949.A.B15.html",
+      "https://www.ptt.cc/bbs/e-shopping/M.1723179835.A.FF6.html",
+      "https://www.ptt.cc/bbs/e-shopping/M.1767522612.A.5F8.html",
+      "https://www.ptt.cc/bbs/e-shopping/M.1797473375.A.670.html",
+      "https://www.ptt.cc/bbs/e-shopping/M.1797596389.A.A6D.html"
+    ],
+    "PTT CVS 超商板": [
+      "https://www.ptt.cc/bbs/CVS/M.1216136990.A.41A.html",
+      "https://www.ptt.cc/bbs/CVS/M.1330017297.A.060.html",
+      "https://www.ptt.cc/bbs/CVS/M.1587235095.A.79F.html",
+      "https://www.ptt.cc/bbs/CVS/M.1709321744.A.CA4.html",
+      "https://www.ptt.cc/bbs/CVS/M.1796777458.A.9DF.html",
+      "https://www.ptt.cc/bbs/CVS/M.1796798276.A.8C7.html",
+      "https://www.ptt.cc/bbs/CVS/M.1796904563.A.2D3.html",
+      "https://www.ptt.cc/bbs/CVS/M.1796958382.A.967.html",
+      "https://www.ptt.cc/bbs/CVS/M.1797030739.A.E93.html",
+      "https://www.ptt.cc/bbs/CVS/M.1797169098.A.42A.html",
+      "https://www.ptt.cc/bbs/CVS/M.1797169488.A.2B0.html",
+      "https://www.ptt.cc/bbs/CVS/M.1797169636.A.9AB.html",
+      "https://www.ptt.cc/bbs/CVS/M.1797175550.A.509.html",
+      "https://www.ptt.cc/bbs/CVS/M.1797236688.A.55D.html",
+      "https://www.ptt.cc/bbs/CVS/M.1797237991.A.B1F.html",
+      "https://www.ptt.cc/bbs/CVS/M.1797288693.A.D66.html",
+      "https://www.ptt.cc/bbs/CVS/M.1797289036.A.4C8.html",
+      "https://www.ptt.cc/bbs/CVS/M.1797427926.A.B26.html",
+      "https://www.ptt.cc/bbs/CVS/M.1797462157.A.A6F.html",
+      "https://www.ptt.cc/bbs/CVS/M.1797488230.A.162.html",
+      "https://www.ptt.cc/bbs/CVS/M.1797645189.A.36B.html"
+    ],
+    "PTT hypermall 量販板": [
+      "https://www.ptt.cc/bbs/hypermall/M.1648711827.A.248.html",
+      "https://www.ptt.cc/bbs/hypermall/M.1797558020.A.DDD.html"
+    ],
+    "PTT MobilePay 行動支付板": [
+      "https://www.ptt.cc/bbs/MobilePay/M.1526266076.A.925.html",
+      "https://www.ptt.cc/bbs/MobilePay/M.1592485055.A.59F.html",
+      "https://www.ptt.cc/bbs/MobilePay/M.1796179613.A.A02.html",
+      "https://www.ptt.cc/bbs/MobilePay/M.1796393276.A.F19.html",
+      "https://www.ptt.cc/bbs/MobilePay/M.1796398354.A.993.html",
+      "https://www.ptt.cc/bbs/MobilePay/M.1796434249.A.315.html",
+      "https://www.ptt.cc/bbs/MobilePay/M.1796641802.A.A34.html",
+      "https://www.ptt.cc/bbs/MobilePay/M.1796696424.A.767.html",
+      "https://www.ptt.cc/bbs/MobilePay/M.1796696479.A.723.html",
+      "https://www.ptt.cc/bbs/MobilePay/M.1796704888.A.B2C.html",
+      "https://www.ptt.cc/bbs/MobilePay/M.1796783071.A.3B8.html",
+      "https://www.ptt.cc/bbs/MobilePay/M.1796785198.A.78A.html",
+      "https://www.ptt.cc/bbs/MobilePay/M.1796805018.A.580.html",
+      "https://www.ptt.cc/bbs/MobilePay/M.1796891836.A.371.html",
+      "https://www.ptt.cc/bbs/MobilePay/M.1797340267.A.79F.html",
+      "https://www.ptt.cc/bbs/MobilePay/M.1797414065.A.8B1.html",
+      "https://www.ptt.cc/bbs/MobilePay/M.1797428658.A.364.html",
+      "https://www.ptt.cc/bbs/MobilePay/M.1797500676.A.802.html",
+      "https://www.ptt.cc/bbs/MobilePay/M.1797526209.A.8E3.html",
+      "https://www.ptt.cc/bbs/MobilePay/M.1797562813.A.A61.html",
+      "https://www.ptt.cc/bbs/MobilePay/M.1797631553.A.FA0.html"
+    ]
+  }
 }
