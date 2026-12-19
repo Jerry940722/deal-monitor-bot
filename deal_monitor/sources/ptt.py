@@ -1,0 +1,240 @@
+"""PTT 網頁版來源（預設 Lifeismoney 省錢板）。
+
+PTT 網頁版有年齡確認頁，帶上 Cookie「over18=1」即可直接看列表。
+列表頁每篇文章是一個 <div class="r-ent">，裡面有推文數（nrec）、
+標題連結（title）、日期（date）。已刪除的文章沒有連結，會自動跳過。
+"""
+
+from __future__ import annotations
+
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
+from html.parser import HTMLParser
+from urllib.error import HTTPError
+from typing import Callable
+from urllib.parse import urljoin
+
+from ..http_client import fetch_text
+from ..models import Article, extract_category
+
+PTT_BASE = "https://www.ptt.cc"
+
+# 常見優惠相關看板的中文名稱（通知訊息顯示用；沒列到的看板就顯示英文名）
+BOARD_NAMES = {
+    "Lifeismoney": "省錢板",
+    "creditcard": "信用卡板",
+    "e-shopping": "網購板",
+    "CVS": "超商板",
+    "hypermall": "量販板",
+    "MobilePay": "行動支付板",
+    "e-coupon": "優惠券板",
+    "Starbucks": "星巴克板",
+    "fastfood": "速食板",
+    "Food": "美食板",
+    "PC_Shopping": "電蝦板",
+    "MobileComm": "通訊板",
+    "Bank_Service": "銀行服務板",
+}
+
+
+def board_source_name(board: str) -> str:
+    """看板代號轉通知顯示名稱，例如 Lifeismoney →「PTT Lifeismoney 省錢板」。"""
+    chinese = BOARD_NAMES.get(board, "")
+    return f"PTT {board} {chinese}".strip()
+
+
+def parse_push_count(text: str) -> int:
+    """解析 PTT 推文數顯示：
+
+    - 空白 → 0
+    - 數字 → 該數字
+    - 「爆」→ 推文超過 99，以 100 計（一定大於熱門門檻）
+    - 「X1」~「X9」「XX」→ 噓文多於推文，以負數計
+    """
+    value = (text or "").strip()
+    if not value:
+        return 0
+    if value == "爆":
+        return 100
+    if value[0] in ("X", "x"):
+        rest = value[1:]
+        if rest in tuple("123456789"):
+            return -int(rest)
+        return -10 if value.upper() == "XX" else 0
+    try:
+        return int(value)
+    except ValueError:
+        return 0
+
+
+def format_ptt_date(text: str, today: date | None = None) -> str:
+    """PTT 列表只有「MM/DD」，補上年份轉成 YYYY-MM-DD。
+
+    跨年時（例如 1 月看到 12 月的文章）自動算成去年。
+    """
+    value = (text or "").strip()
+    today = today or datetime.now(ZoneInfo("Asia/Taipei")).date()
+    try:
+        month, day = map(int, value.split("/"))
+        date(2000, month, day)
+    except ValueError:
+        return value
+    for year in range(today.year, max(0, today.year - 8), -1):
+        try:
+            candidate = date(year, month, day)
+        except ValueError:
+            continue
+        if candidate <= today:
+            return candidate.isoformat()
+    return value
+
+
+class _PttListParser(HTMLParser):
+    """解析 PTT 看板列表頁，抓每篇文章的標題、連結、推文數、日期。"""
+
+    _TRACKED_TAGS = {"div", "a", "span"}
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.entries: list[dict[str, str]] = []
+        self.prev_page_href: str = ""
+        self._stack: list[tuple[str, set[str]]] = []
+        self._entry: dict[str, str] | None = None
+        self._entry_depth = 0
+        self._link: dict[str, object] | None = None
+
+    def _inside(self, class_name: str) -> bool:
+        return any(class_name in classes for _, classes in self._stack)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag not in self._TRACKED_TAGS:
+            return
+        attr = dict(attrs)
+        classes = set((attr.get("class") or "").split())
+        self._stack.append((tag, classes))
+        if tag == "div" and "r-ent" in classes and self._entry is None:
+            self._entry = {"title": "", "href": "", "nrec": "", "date": ""}
+            self._entry_depth = len(self._stack)
+        elif tag == "a":
+            self._link = {
+                "href": attr.get("href") or "",
+                "text": "",
+                "in_title": self._entry is not None and self._inside("title"),
+            }
+
+    def handle_data(self, data: str) -> None:
+        if self._link is not None:
+            self._link["text"] = str(self._link["text"]) + data
+        if self._entry is None:
+            return
+        if self._inside("nrec"):
+            self._entry["nrec"] += data
+        elif self._inside("title"):
+            self._entry["title"] += data
+        elif self._inside("date"):
+            self._entry["date"] += data
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag not in self._TRACKED_TAGS:
+            return
+        if tag == "a" and self._link is not None:
+            link_text = str(self._link["text"]).strip()
+            if self._link["in_title"] and self._entry is not None:
+                self._entry["href"] = str(self._link["href"])
+            elif link_text == "上頁" and self._link["href"]:
+                self.prev_page_href = str(self._link["href"])
+            self._link = None
+        # 離開 r-ent 區塊時收尾一篇文章
+        if (
+            tag == "div"
+            and self._entry is not None
+            and len(self._stack) == self._entry_depth
+        ):
+            self.entries.append(self._entry)
+            self._entry = None
+        # 從堆疊移除對應的標籤（容忍 HTML 不完全對稱）
+        for index in range(len(self._stack) - 1, -1, -1):
+            if self._stack[index][0] == tag:
+                del self._stack[index:]
+                break
+
+
+def parse_ptt_html(
+    html_text: str,
+    board: str = "Lifeismoney",
+    base_url: str = PTT_BASE,
+    today: date | None = None,
+) -> tuple[list[Article], str]:
+    """解析一頁 PTT 列表，回傳（文章清單, 上一頁網址或空字串）。"""
+    parser = _PttListParser()
+    parser.feed(html_text)
+    if not parser.entries and not parser.prev_page_href:
+        raise ValueError("回應不是可辨認的 PTT 看板列表")
+    source_name = board_source_name(board)
+    articles: list[Article] = []
+    for entry in parser.entries:
+        title = " ".join(entry["title"].split())
+        href = entry["href"].strip()
+        if not title or not href:
+            continue  # 已刪除的文章沒有連結，跳過
+        articles.append(
+            Article(
+                title=title,
+                url=urljoin(base_url, href),
+                source=source_name,
+                published_at=format_ptt_date(entry["date"], today=today),
+                category=extract_category(title),
+                push_count=parse_push_count(entry["nrec"]),
+                require_info_or_hot=True,
+            )
+        )
+    prev_url = urljoin(base_url, parser.prev_page_href) if parser.prev_page_href else ""
+    if prev_url and not prev_url.startswith(f"{PTT_BASE}/bbs/{board}/"):
+        raise ValueError("PTT 分頁連結超出看板範圍")
+    return articles, prev_url
+
+
+class PartialPttSnapshot(RuntimeError):
+    """首頁成功，但後續頁面未能完整取得。"""
+
+    def __init__(self, articles):
+        super().__init__("PTT 翻頁失敗")
+        self.articles = articles
+
+
+def fetch_ptt_articles(
+    board: str = "Lifeismoney",
+    pages: int = 1,
+    fetch: Callable[..., str] = fetch_text,
+) -> list[Article]:
+    """抓取 PTT 看板最新文章（可抓多頁，自動去重）。"""
+    url = f"{PTT_BASE}/bbs/{board}/index.html"
+    headers = {"Cookie": "over18=1"}  # 跳過年齡確認頁
+    articles: list[Article] = []
+    seen_urls: set[str] = set()
+    today = datetime.now(ZoneInfo("Asia/Taipei")).date()
+    first_page = []
+    seen_pages = set()
+    for page in range(max(1, int(pages))):
+        try:
+            if url in seen_pages:
+                raise ValueError("重複的 PTT 分頁")
+            seen_pages.add(url)
+            html_text = fetch(url, headers=headers)
+            page_articles, prev_url = parse_ptt_html(html_text, board=board, today=today)
+        except Exception as exc:
+            if page:
+                raise PartialPttSnapshot(first_page) from exc
+            if isinstance(exc, HTTPError) and exc.code == 403:
+                raise RuntimeError("PTT 拒絕連線（HTTP 403）") from exc
+            raise
+        if not page:
+            first_page = page_articles
+        for article in page_articles:
+            if article.url not in seen_urls:
+                seen_urls.add(article.url)
+                articles.append(article)
+        if not prev_url:
+            break
+        url = prev_url
+    return articles

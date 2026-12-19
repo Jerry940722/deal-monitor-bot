@@ -1,0 +1,37 @@
+{
+  "_說明": "這是機器人的設定檔，改完 commit 後下一次執行就會生效。欄位說明見 README.md。",
+  "ptt_boards": [
+    "Lifeismoney",
+    "creditcard",
+    "e-shopping",
+    "CVS",
+    "hypermall",
+    "MobilePay"
+  ],
+  "ptt_pages": 1,
+  "push_threshold": 20,
+  "info_tags": [
+    "[情報]"
+  ],
+  "blacklist_keywords": [
+    "地區限定",
+    "請益",
+    "討論",
+    "已結束"
+  ],
+  "vip_keywords": [
+    "foodpanda",
+    "星巴克",
+    "Bug價",
+    "免費",
+    "0元",
+    "買一送一",
+    "折價券"
+  ],
+  "history_limit": 500,
+  "run_budget_seconds": 180,
+  "fetch_budget_seconds": 120,
+  "max_notifications": 20,
+  "rss_feeds": [],
+  "price_watches": []
+}

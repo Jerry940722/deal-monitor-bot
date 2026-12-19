@@ -1,0 +1,40 @@
+"""所有資料來源共用的文章資料結構。"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from typing import Any
+
+_CATEGORY_RE = re.compile(r"^\s*\[([^\]]+)\]")
+
+
+def extract_category(title: str) -> str:
+    """從標題開頭抓分類標籤，例如「[情報] 星巴克買一送一」→「[情報]」。"""
+    match = _CATEGORY_RE.match(title or "")
+    if match:
+        return f"[{match.group(1).strip()}]"
+    return ""
+
+
+@dataclass
+class Article:
+    """一篇文章（不管來自 PTT 還是 RSS，都統一成這個格式）。"""
+
+    title: str
+    url: str
+    source: str  # 來源平台名稱，例如「PTT Lifeismoney 省錢板」
+    published_at: str = ""  # 已格式化好的發布時間字串，抓不到就留空
+    category: str = ""  # 分類標籤，例如 [情報]；留空時自動從標題抓
+    push_count: int | None = None  # PTT 推文數；RSS 沒有推文數，用 None
+    description: str = ""  # 內文摘要（RSS 有提供時），供未來 AI 摘要使用
+    # True：必須符合「[情報] 或推文數超過門檻」才通知（PTT 預設）。
+    # False：只要沒命中黑名單就通知（RSS 預設，因為部落格文章沒有推文數）。
+    require_info_or_hot: bool = True
+    # 價格提醒專用：{"price": 現價, "target_price": 目標價, "previous_price": 上次價格}
+    price_info: dict[str, Any] | None = field(default=None)
+
+    @property
+    def tag(self) -> str:
+        """通知訊息裡顯示的分類標籤。"""
+        return self.category or extract_category(self.title) or "[優惠情報]"
