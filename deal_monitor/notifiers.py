@@ -58,7 +58,12 @@ def _post_json(url: str, payload: dict[str, Any], timeout: int = 20) -> None:
     request = urllib.request.Request(
         url,
         data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-        headers={"Content-Type": "application/json; charset=utf-8"},
+        headers={
+            "Content-Type": "application/json; charset=utf-8",
+            # Discord 會擋預設的 Python-urllib User-Agent（回 HTTP 403），
+            # 必須自訂；Telegram / ntfy 加上也無妨。
+            "User-Agent": "DiscordBot (https://github.com, 1.0) deal-monitor-bot",
+        },
         method="POST",
     )
     try:
