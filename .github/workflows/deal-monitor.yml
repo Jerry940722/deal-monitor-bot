@@ -4,7 +4,7 @@ on:
   schedule:
     # 每 15 分鐘執行一次（GitHub 排程用 UTC，但間隔不受時區影響；
     # 實際執行時間可能延遲幾分鐘，這是 GitHub 免費排程的正常現象）
-    - cron: "*/15 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
     inputs:
       send_test_message:
