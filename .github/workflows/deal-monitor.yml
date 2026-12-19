@@ -1,0 +1,80 @@
+name: 全優惠即時監控機器人
+
+on:
+  schedule:
+    # 每 15 分鐘執行一次（GitHub 排程用 UTC，但間隔不受時區影響；
+    # 實際執行時間可能延遲幾分鐘，這是 GitHub 免費排程的正常現象）
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      send_test_message:
+        description: "只發一則測試通知（驗證已設定的通知管道）"
+        type: boolean
+        default: false
+      dry_run:
+        description: "dry-run：只印訊息不發送、不更新紀錄"
+        type: boolean
+        default: false
+      send_existing_on_first_run:
+        description: "第一次執行就推播目前符合條件的文章（預設只建立基準、不洗版）"
+        type: boolean
+        default: false
+
+# 需要 contents: write，才能把更新後的 sent_history.json commit 回儲存庫
+permissions:
+  contents: write
+
+# 同一時間只跑一個，避免兩次執行同時改 sent_history.json 衝突
+concurrency:
+  group: deal-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 下載儲存庫
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: 設定 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # 本專案只用 Python 標準函式庫，不需要 pip install 任何套件
+      - name: 執行監控機器人
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          SEND_TEST_MESSAGE: ${{ inputs.send_test_message }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          SEND_EXISTING_ON_FIRST_RUN: ${{ inputs.send_existing_on_first_run }}
+        # 避免單次阻塞耗盡 5 分鐘；保留回寫步驟的執行機會。
+        run: |
+          status=0
+          timeout --kill-after=5s 220s python -u main.py || status=$?
+          if [ "$status" -eq 124 ] || [ "$status" -eq 137 ]; then
+            echo "::warning::監控達硬性時間上限；正在執行的工作未能產出完整統計。"
+          fi
+          exit "$status"
+
+      - name: 把已推播/價格紀錄 commit 回儲存庫（防重複推播）
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for state in sent_history.json price_state.json; do
+            if [ -f "$state" ]; then git add -- "$state"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "紀錄檔沒有變更，不需要 commit。"
+          else
+            git commit -m "chore: 更新已推播紀錄 [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
