@@ -32,6 +32,22 @@
   "run_budget_seconds": 180,
   "fetch_budget_seconds": 120,
   "max_notifications": 20,
-  "rss_feeds": [],
+  "rss_feeds": [
+    {
+      "name": "機票促銷｜札幌",
+      "url": "https://news.google.com/rss/search?q=%E5%8F%B0%E5%8C%97%20%E6%9C%AD%E5%B9%8C%20%E6%A9%9F%E7%A5%A8%20%E5%84%AA%E6%83%A0&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+      "require_info_or_hot": false
+    },
+    {
+      "name": "機票促銷｜首爾",
+      "url": "https://news.google.com/rss/search?q=%E5%8F%B0%E5%8C%97%20%E9%A6%96%E7%88%BE%20%E6%A9%9F%E7%A5%A8%20%E5%84%AA%E6%83%A0&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+      "require_info_or_hot": false
+    },
+    {
+      "name": "機票促銷｜廉航",
+      "url": "https://news.google.com/rss/search?q=%E5%8F%B0%E7%81%A3%20%E5%BB%89%E8%88%AA%20%E4%BF%83%E9%8A%B7&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+      "require_info_or_hot": false
+    }
+  ],
   "price_watches": []
 }
