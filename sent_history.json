@@ -6,32 +6,33 @@
     ],
     "RSS:7a324d4b745e2eb156096301c5ac93ef6a899c2c611199ed49a2588371f14c0f": [
       "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1rVFhlWHlaSkZvUXprZWZOa2lraEJSbFp0WnBHZjZlMzFZOElOZUJ2Z04tWFZrODFjR0lTeHUzNXFQQWZWaS15WFdJYzBIejQ2Wmc?oc=5",
-      "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9EblI1bklMUEtrdHBTNTk3OUUxb2ExTWtHYXlDc0FocU1IOGtPMDM0TVE3NGg2RzlMRFUtSXZISmxZVGFNN2RsZjZVdUVfRENMQndjd21SOEpzdHZkbHfSAUtBVV95cUxQb3JhbUhmaTN3Y0s0c0ktMngtUU5WUUNxWWFsdGxyeW8zZjlYSGNyWVZPVkEtdFg5S3pDY2VBcF9CdFFkMG1XWUF3cVU?oc=5"
+      "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9EblI1bklMUEtrdHBTNTk3OUUxb2ExTWtHYXlDc0FocU1IOGtPMDM0TVE3NGg2RzlMRFUtSXZISmxZVGFNN2RsZjZVdUVfRENMQndjd21SOEpzdHZkbHfSAUtBVV95cUxQb3JhbUhmaTN3Y0s0c0ktMngtUU5WUUNxWWFsdGxyeW8zZjlYSGNyWVZPVkEtdFg5S3pDY2VBcF9CdFFkMG1XWUF3cVU?oc=5",
+      "https://news.google.com/rss/articles/CBMihAFBVV95cUxQeUVQdHFRa2hTMkYxX01IZG9ZdlpvMVotcHpac19kZmxaY1Q1VE9SSU5kMTc3WFdrQ0lTSkxZdmVwUVUyWjRwWFZ0Rm4xbW5TOF90TERWNm9nc0Y4U0huU3gxSExtRUU0NzJva1ZGNjYxLXg1N2swSHk5aktDUE8zeDFraFg?oc=5"
     ]
   },
   "source_health": {
     "PTT Lifeismoney 省錢板": {
-      "failures": 0,
+      "failures": 1,
       "alerted": false
     },
     "PTT creditcard 信用卡板": {
-      "failures": 0,
+      "failures": 1,
       "alerted": false
     },
     "PTT e-shopping 網購板": {
-      "failures": 0,
+      "failures": 1,
       "alerted": false
     },
     "PTT CVS 超商板": {
-      "failures": 0,
+      "failures": 1,
       "alerted": false
     },
     "PTT hypermall 量販板": {
-      "failures": 0,
+      "failures": 1,
       "alerted": false
     },
     "PTT MobilePay 行動支付板": {
-      "failures": 0,
+      "failures": 1,
       "alerted": false
     },
     "RSS:7a324d4b745e2eb156096301c5ac93ef6a899c2c611199ed49a2588371f14c0f": {
@@ -62,7 +63,8 @@
   "urls": [
     "https://www.ptt.cc/bbs/creditcard/M.1797696624.A.C45.html",
     "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9EblI1bklMUEtrdHBTNTk3OUUxb2ExTWtHYXlDc0FocU1IOGtPMDM0TVE3NGg2RzlMRFUtSXZISmxZVGFNN2RsZjZVdUVfRENMQndjd21SOEpzdHZkbHfSAUtBVV95cUxQb3JhbUhmaTN3Y0s0c0ktMngtUU5WUUNxWWFsdGxyeW8zZjlYSGNyWVZPVkEtdFg5S3pDY2VBcF9CdFFkMG1XWUF3cVU?oc=5",
-    "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1rVFhlWHlaSkZvUXprZWZOa2lraEJSbFp0WnBHZjZlMzFZOElOZUJ2Z04tWFZrODFjR0lTeHUzNXFQQWZWaS15WFdJYzBIejQ2Wmc?oc=5"
+    "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1rVFhlWHlaSkZvUXprZWZOa2lraEJSbFp0WnBHZjZlMzFZOElOZUJ2Z04tWFZrODFjR0lTeHUzNXFQQWZWaS15WFdJYzBIejQ2Wmc?oc=5",
+    "https://news.google.com/rss/articles/CBMihAFBVV95cUxQeUVQdHFRa2hTMkYxX01IZG9ZdlpvMVotcHpac19kZmxaY1Q1VE9SSU5kMTc3WFdrQ0lTSkxZdmVwUVUyWjRwWFZ0Rm4xbW5TOF90TERWNm9nc0Y4U0huU3gxSExtRUU0NzJva1ZGNjYxLXg1N2swSHk5aktDUE8zeDFraFg?oc=5"
   ],
   "baseline_urls": {
     "PTT Lifeismoney 省錢板": [
@@ -165,7 +167,6 @@
       "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5WdG50WmJDbjlKZUIzNkZxdzAtMlhQcFFQNHMyRlBad213QWJmbkFMX1paQ3pfeURheEo4eTYzQ2RyQWxyM3VfeUJ0M2c1TzF1aGY1ZFRvcktFZ9IBT0FVX3lxTFBkTDJvSU5BN3gyQ1IwZlBuOG42OHJsa2JKRzA1Qm5wcGdDd2NfOVpXblV1aGNYd2IzdmNOOXk1VThKT21Fb1R4THp5c2VValk?oc=5",
       "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9vc0tGNXV6ZXU3OURZdGMzc2VjcjZuNm9JNnE1ME1QRjAzaGZLQldWX1dDc3BTNkxnQ005OURVdE9DblBCdDVKRTg1MjlnalFvZUVJNWdWajVyd9IBT0FVX3lxTE9OS05FU1IxeUdPWFpreXRJempyZWpCVTA0QjA0Q1dqelVsRkdJcDRoN29GRXRMcGNGcmdZaHBJRC1OV2JJTmJPanlHRm1pXzg?oc=5",
       "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB2Q1J4T09IZmZxazZrV1dnd05tWDZodV9HX2h0ZFVKQmN5d2FNa1lSZE5CRzl6VmRvNEtzeFE0b0U5RzZ3cW1mSk1ENWNDOEtLM2s5NEx3U1NTZ9IBT0FVX3lxTE5KWFJzNHNxeWZLVEVTYTRvOXZ0TnN1ZE1xLTUyRkxYZG82OXF2dXFhbkhZaFdaLVpvZmsyRXJJZnZ6c05DV3MxOW02T0JsRkk?oc=5",
-      "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBkUUNHb3ZlODNHOU1oTm15ZlRYSGg4V2gyRjV3RGdqVlhmVlhYSnFBUlBnNDNOUjZJbmVwdHlfTFV6SENXM1otVGRFLVY2UC1KSWZyM2V4VzQ1Z9IBT0FVX3lxTE5TbFVudGlKQjVXNDlfWkJTZU95X2xVX3Y2MkV4RzRpVVRtZDVZb1g0VHZoX2JmM3ZLeVRqdzFoVGM3TV9JblRyTjNVRTByZnM?oc=5",
       "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9KWVRZaEtVQzZ2MU0wT1h0a0tqT1lXNjE5Z3ZwZkV5X01aNlhXMzlkVmdIcTZkUU15cDJKbzZDdnBsV0xFUnlsY2RVN0hTUXJ1LXBLYlh1WUdxOHlwTXM0?oc=5",
       "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1yOGdjM3VrTjlrQzVIdHFGYnA0R3B4Q2lnWExHNnRneTJ5SV90RVBCcnliODhkTVNHdVRHUmRYTGRibnZmTm5DMGt2UTRZS2x6MEx3S0ZRM1JVOVdp?oc=5",
       "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5ROHZoa2tLaDRXcUswV1JQSUV3WnZHRVJ1RXhGNnBoT1RzcGd6Q3g5LXlEbVBQUnl0czZuRXViUDE2Y28wWFRZbHUzQ25iaFJGRjdLeWtEa3MweDE2?oc=5",
