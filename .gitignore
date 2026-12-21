@@ -1,0 +1,8 @@
+# Python 快取
+__pycache__/
+*.py[cod]
+
+# 本機環境變數 / 金鑰（絕對不要 commit）
+.env
+
+# 注意：sent_history.json 要 commit 到儲存庫（去重紀錄），不要忽略它。

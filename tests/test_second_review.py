@@ -259,3 +259,23 @@ class FeebeeRealPageStructureTests(unittest.TestCase):
             extract_price(html, mode="lowest", keyword="KM-VB14Q"),
             Decimal("1107"),
         )
+
+
+class DiscordUserAgentTests(unittest.TestCase):
+    """Discord 會擋 Python-urllib 預設 User-Agent（HTTP 403），必須自訂。"""
+
+    def test_post_json_sets_user_agent(self):
+        from unittest import mock
+
+        from deal_monitor import notifiers
+
+        captured = {}
+
+        def fake_urlopen(request, timeout=None):
+            captured["ua"] = request.get_header("User-agent")
+            return mock.MagicMock(__enter__=lambda s: s, __exit__=lambda *a: False)
+
+        with mock.patch.object(notifiers.urllib.request, "urlopen", fake_urlopen):
+            notifiers._post_json("https://discord.com/api/webhooks/1/x", {"content": "hi"})
+        self.assertTrue(captured["ua"])
+        self.assertNotIn("Python-urllib", captured["ua"])
