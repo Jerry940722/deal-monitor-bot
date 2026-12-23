@@ -61,6 +61,10 @@ jobs:
           if [ "$status" -eq 124 ] || [ "$status" -eq 137 ]; then
             echo "::warning::監控達硬性時間上限；正在執行的工作未能產出完整統計。"
           fi
+          if [ "$status" -eq 2 ]; then
+            echo "::warning::部分來源降級或延後（exit code 2）；機器人已完成推播，不視為失敗。"
+            exit 0
+          fi
           exit "$status"
 
       - name: 把已推播/價格紀錄 commit 回儲存庫（防重複推播）
