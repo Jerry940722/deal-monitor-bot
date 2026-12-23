@@ -38,11 +38,14 @@
 deal-monitor-bot/
 ├── main.py                        # 主程式（抓取 → 過濾 → 去重 → 推播）
 ├── config.json                    # 設定檔：關鍵字、RSS 清單、門檻（改這裡就好）
-├── sent_history.json              # 已推播紀錄（機器人自動更新，不要手改）
+├── sent_history.json              # 舊位置的已推播紀錄（改用 state 分支後只作遷移來源，見下方）
 ├── requirements.txt               # 無第三方套件（只用 Python 標準函式庫）
 ├── deal_monitor/
 │   ├── config.py                  # 讀取 config.json
-│   ├── filters.py                 # 黑名單 / VIP / 熱門過濾規則
+│   ├── filters.py                 # 黑名單 / VIP / 熱門 / 關注關鍵字過濾與分級
+│   ├── classify.py                # 主題分類（超商、信用卡、行動支付、網購、機票）
+│   ├── deadline.py                # 標題／內文的明確截止日解析
+│   ├── article_age.py             # 文章時效、標題指紋
 │   ├── history.py                 # 已推播紀錄與去重
 │   ├── telegram.py                # 通知訊息格式（Telegram HTML / 純文字）
 │   ├── notifiers.py               # 通知管道：Telegram / Discord / ntfy
@@ -51,7 +54,7 @@ deal-monitor-bot/
 │   └── sources/
 │       ├── ptt.py                 # PTT 網頁版來源（含 over18 Cookie）
 │       └── rss.py                 # RSS / Atom 來源
-├── tests/test_deal_monitor.py     # 單元測試
+├── tests/                         # 單元測試（python -m unittest discover -s tests）
 └── .github/workflows/
     └── deal-monitor.yml           # GitHub Actions 排程（每 15 分鐘）
 ```
@@ -201,6 +204,17 @@ Telegram 不是唯一選擇，三個管道可以只用一個、也可以同時�
 | `fetch_budget_seconds` | 抓取階段預算，預設 120 秒，可設 1–209 秒；總預算較短時會自動縮短抓取時間以保留發送時間 |
 | `max_notifications` | 單輪通知嘗試上限，範例設定檔為 20（未設時程式預設 50），含文章、價格及健康通知；同一則的內部重試不另計 |
 | `history_limit` | 已推播紀錄保留筆數，預設 500 |
+| `ptt_pages_by_board` | 逐板設定抓取頁數（1–5），例如 `{"Lifeismoney": 2}`；沒列到的看板用 `ptt_pages`。先看 log 的「第一頁最舊文章年齡」再決定，預設 `{}` |
+| `hot_tag_denylist` | 靠推文數升為熱門時要排除的標籤，預設 `["[閒聊]","[問題]","[請益]","[討論]"]`（含 `[情報]` 或關注關鍵字不受影響） |
+| `watch_keywords` | 關注關鍵字，命中就放寬推文門檻並升為即時通知，預設 札幌、首爾、虎航、樂桃、真航空、酷航 |
+| `media_blacklist` | Google News 媒體黑名單（比對 `<source>` 名稱，子字串、不分大小寫），預設空；請自行填入想擋的媒體 |
+| `rss_promo_keywords` | 有開 `noise_filter` 的 RSS 標題需含其中任一詞 |
+| `urgent_push_threshold` | `[情報]`／熱門文推文數達此值升為即時通知，預設 50 |
+| `max_article_age_days` | 文章最大年齡（天），預設 7；每個 RSS feed 可用同名欄位覆寫 |
+| `title_dedupe_days` | 同標題（去 `[標籤]`、Fw:/Re:、全半形）幾天內只推一次，預設 3；0 = 只用網址去重 |
+| `fetch_post_body` | 通過篩選後抓 PTT 內文：取摘要並解析明確截止日，預設 `true` |
+| `daily_digest_enabled`／`digest_hour`／`digest_min_push`／`digest_max_items` | 每日彙總：預設開、21 點（台北）、推文 10 起算「近失」、最多列 15 篇 |
+| `topic_keywords` | 主題分類關鍵字（`{"超商": [...]}`），預設空 = 使用內建 |
 | `rss_feeds` | RSS 來源清單，格式見下 |
 | `price_watches` | 商品價格監控清單，格式見下 |
 
@@ -409,3 +423,55 @@ PTT（Cloudflare）偶爾會擋掉 GitHub Actions 機器的 IP。
 - 全域 `max_article_age_days` 預設 `7`；RSS 完整設定可用同名欄位覆寫，例如 `{"name":"機票特價","url":"https://example.com/feed","max_article_age_days":2}`。僅接受非負整數。早於截止時間的文章不推播、不加入基準或已推播紀錄；正好在邊界仍可通知。價格監控不套用此規則。
 - 日期以台北時間比較；RSS／Atom 沒提供時區時採台北時間。PTT 若能從文章網址的時間戳與列表月日互相確認，就使用實際時間；否則以列表日期推估年份，並以當日台北零時判斷。未來一日內仍可通知，超過則略過。缺日期或無法解析者照原本規則處理，並列入摘要。
 - 同一輪符合條件且標題在全半形、大小寫與空白正規化後相同，只在其中一則送達後略過其他候選。不把未發出的不同 URL 寫為已送達；跨輪仍依原本的 URL 歷史去重，因此不同網址可能在下一輪各自通知。執行摘要另外列出過期、日期異常、日期無法解析、重複標題的數量。
+
+
+## 進階功能與設定（A1、A3–A13）
+
+### 篩選與分級
+
+- **熱門標籤排除**：`[閒聊]`、`[問題]`、`[請益]`、`[討論]` 即使推文很多也不推；`[情報]` 或命中關注關鍵字不受影響。黑名單仍優先於一切。
+- **關注關鍵字**：標題命中 `watch_keywords`（但不在被排除標籤內、也沒命中黑名單）就通知，並升為即時（urgent）。
+- **推播理由與主題**：每則通知會寫出「為何推給你」（`[情報]`／推文數／VIP／關注關鍵字）、主題與明確截止日，PTT 文章附內文前幾行。
+- **Discord embed**：標題可點擊，保留 `🔗 原文` 欄位與 `allowed_mentions` 防護；embed 送出失敗（例如 HTTP 400）自動改送純文字（2000 字限制內保留連結）。webhook 本身被拒（401／403／404）或被限流（429）時不重試純文字。
+- **分級**：即時（VIP、關注關鍵字、`urgent_push_threshold` 以上、價格達標）、一般、彙總。沒設第二個 webhook 時全部走原頻道。
+
+### Google News 降噪（RSS 選項）
+
+每個 `rss_feeds` 物件可加：`"when": "7d"`（只改實際請求網址，自動補 `when:7d`；這是非官方文件的參數，**年齡過濾仍然保留**）、`"noise_filter": true`（標題需含促銷詞，詞表為 `rss_promo_keywords` 或該 feed 的 `promo_keywords`）、`"route_keywords": ["札幌"]`（標題需含任一路線詞）。標題尾端的「 - 媒體名」會移除，改記錄為來源媒體；同一事件不同媒體的轉載因此能被標題去重擋下。內建的三個機票 feed 已設好；路線詞如果太嚴格漏掉好文，請自行調整。
+
+### 每日彙總與標題去重
+
+- 推文數落在 `digest_min_push`～`push_threshold` 的 PTT 文章不即時推，存進狀態檔的待彙總清單；每天 `digest_hour` 之後的第一輪送出一則彙總（最多 `digest_max_items` 篇）。清單 24 小時過期；送出失敗下一輪重試；之後變熱門的文章會照常即時推播並自彙總移除。彙總不寫入「已推播」歷史。
+- 同標題跨輪去重由狀態檔的標題指紋負責；**這是刻意的行為變更**：同標題但不同網址的文章，在 `title_dedupe_days` 內不再補推。
+
+### 內文期限
+
+只在標題或內文**明確寫出**截止日（至／到／~／止／前／截止＋日期）且日期早於今天時才略過；沒寫年份的日期只接受與今天相差合理的範圍，其餘一律保留推播。同一篇有多個截止日時取最晚者。內文抓不到也照常推播。
+
+### 價格監控新增行為
+
+- `exclude_keywords`（每個監控項，選填）：`lowest` 模式排除含這些字的報價，預設 `["福利品","二手","整新"]`，設 `[]` 代表不排除。
+- 價格回到目標價以上時，會重置「上次通知價」，之後再降回同價仍會再通知。
+- 範例設定檔的 `price_watches` 維持空清單，請自己加要盯的商品。
+
+### 兩個選配 Secret（都不設也能正常運作）
+
+| Secret | 作用 | 沒設定時 |
+| --- | --- | --- |
+| `DISCORD_WEBHOOK_URL_URGENT` | 即時（urgent）通知改送這個 webhook，可放在會推手機通知的頻道 | 全部走 `DISCORD_WEBHOOK_URL` |
+| `HEARTBEAT_URL` | 每輪正常結束（退出碼 0 或 2）後 GET 一次，供免費 heartbeat 服務偵測機器人是否停擺 | 略過 |
+
+新增位置：Settings → Secrets and variables → Actions → New repository secret。heartbeat 服務請自行挑選並確認免費額度；dry-run 與失敗的輪次不會通報。
+
+### 狀態檔搬到 `state` 分支（第一次切換）
+
+1. 用新的 `.github/workflows/deal-monitor.yml` 覆蓋舊檔（手動貼上），並合併新版程式到 `main`。
+2. 在 Actions 手動 **Run workflow** 一次，什麼都不勾。第一次執行時遠端還沒有 `state` 分支：workflow 會建立它，程式從 `main` 根目錄的舊 `sent_history.json`／`price_state.json` 完整遷移，不會洗版、也不會重推已推播的文章。
+3. 確認 log 出現：`state 分支尚未建立，本輪會建立它並遷移舊狀態檔。`、`♻️ 狀態檔從舊位置遷移到新位置`、`狀態檔已推送到 state 分支。`，並在 repo 的分支清單看到 `state`。
+4. 之後 `main` 根目錄的舊狀態檔不再更新，保留即可（它是退回舊版的備份）；確認穩定後再自行決定要不要刪。
+
+退回舊版：把 `deal-monitor.yml` 與 `main.py` 等程式還原成上一版，舊版會繼續讀 `main` 根目錄的狀態檔。注意那份檔案停在切換前的內容，退回後可能把切換期間已推播的文章重推一次（數量有限、且受 7 天年齡過濾限制）；`state` 分支內的最新狀態可手動複製回根目錄後再退回，避免重推。
+
+### 本次未在真實 Actions 驗證的部分
+
+`state` 分支的 `git worktree`、孤兒分支建立與推送重試，只做過靜態檢查與離線單元測試，沒有在真實 GitHub Actions 跑過。第一次執行請照上面的 log 對照確認。

@@ -43,6 +43,13 @@ def format_message(
     if article.push_count is not None:
         push_text = "爆（100+）" if article.push_count >= 100 else str(article.push_count)
         lines.append(f"👍 推文數：{push_text}")
+    if article.topic:
+        lines.append(f"🧭 主題：{html.escape(article.topic)}")
+    if article.deadline:
+        lines.append(f"⏳ 期限：{article.deadline.isoformat()}")
+    if article.reasons:
+        lines.append(f"🎯 推播理由：{html.escape('；'.join(article.reasons))}")
+    summary = summary or article.excerpt
     if summary:
         lines.append(f"📝 摘要：{html.escape(summary)}")
     lines.append(f'🔗 <a href="{html.escape(article.url, quote=True)}">查看原文</a>')
@@ -119,6 +126,13 @@ def format_plain_message(
     if article.push_count is not None:
         push_text = "爆（100+）" if article.push_count >= 100 else str(article.push_count)
         lines.append(f"👍 推文數：{push_text}")
+    if article.topic:
+        lines.append(f"🧭 主題：{article.topic}")
+    if article.deadline:
+        lines.append(f"⏳ 期限：{article.deadline.isoformat()}")
+    if article.reasons:
+        lines.append(f"🎯 推播理由：{'；'.join(article.reasons)}")
+    summary = summary or article.excerpt
     if summary:
         lines.append(f"📝 摘要：{summary}")
     lines.append(f"🔗 原文：{article.url}")

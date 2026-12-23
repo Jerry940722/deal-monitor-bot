@@ -127,7 +127,17 @@ class ArticleAgeTests(unittest.TestCase):
         self.assertIn("重複標題 1", self.run_bot(articles=rows))
         self.assertEqual(len(self.sent), 1)
         self.assertEqual(SentHistory(self.history).urls, [rows[0].url])
+        # 跨輪：標題指紋（A7）預設 3 天內擋下同標題的另一個網址，不再補推
+        self.assertIn("跨輪 1", self.run_bot(articles=rows))
+        self.assertEqual(SentHistory(self.history).urls, [rows[0].url])
+        self.assertEqual(len(self.sent), 1)
+
+    def test_title_dedupe_days_zero_keeps_url_only_history(self):
+        self.set_config(title_dedupe_days=0)
+        rows = [self.article("one", title="[情報] 同標題"), self.article("two", title="[情報] 同標題")]
         self.run_bot(articles=rows)
+        self.run_bot(articles=rows)
+        # 關閉跨輪標題去重後，行為回到只看網址的舊機制
         self.assertEqual(SentHistory(self.history).urls, [row.url for row in rows])
 
     def test_failed_duplicate_falls_back_to_other_url(self):

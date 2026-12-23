@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from datetime import datetime
+from datetime import date, datetime
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -36,6 +36,15 @@ class Article:
     price_info: dict[str, Any] | None = field(default=None)
 
     published_time: datetime | None = None  # 含時區的原始發布時間，與通知顯示字串分開。
+    # 以下欄位由來源或篩選流程填入，預設值讓舊程式與測試不受影響。
+    publisher: str = ""  # RSS 的媒體名稱（Google News 的 <source>）
+    route_keywords: tuple[str, ...] = ()  # RSS 雜訊過濾：標題需含其中任一個
+    promo_keywords: tuple[str, ...] = ()  # RSS 雜訊過濾：標題需含其中任一個
+    reasons: list[str] = field(default_factory=list)  # 推播理由
+    tier: str = "normal"  # urgent / normal / digest
+    topic: str = ""  # 超商、信用卡、行動支付、網購、機票…
+    deadline: date | None = None  # 內文或標題明確寫出的截止日
+    excerpt: str = ""  # PTT 內文前幾行
 
     @property
     def tag(self) -> str:

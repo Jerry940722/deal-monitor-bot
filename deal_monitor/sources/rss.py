@@ -42,11 +42,25 @@ def format_feed_date(text: str) -> str:
     return parsed.strftime("%Y-%m-%d %H:%M") if parsed is not None else value
 
 
+def _strip_publisher_suffix(title: str, publisher: str, base_url: str) -> str:
+    """Google News 標題尾端會附「 - 媒體名」，同一事件在不同媒體下標題才會不同；去掉後才好去重。"""
+    text = " ".join(title.split())
+    if publisher and text.endswith(f" - {publisher}"):
+        return text[: -len(f" - {publisher}")].strip() or text
+    # 沒有 <source> 時，只在 Google News 來源上拆最後一個「 - 」。
+    if "news.google.com" in base_url and " - " in text:
+        head = text.rsplit(" - ", 1)[0].strip()
+        return head or text
+    return text
+
+
 def parse_feed_xml(
     xml_text: str,
     feed_name: str,
     require_info_or_hot: bool = False,
     base_url: str = "",
+    route_keywords: tuple[str, ...] = (),
+    promo_keywords: tuple[str, ...] = (),
 ) -> list[Article]:
     """解析一份 RSS / Atom XML，回傳文章清單（由舊到新）。"""
     root = ET.fromstring(xml_text)
@@ -58,6 +72,8 @@ def parse_feed_xml(
         if kind not in ("item", "entry"):
             continue
         title = _child_text(element, ("title",))
+        publisher = _child_text(element, ("source",))
+        title = _strip_publisher_suffix(title, publisher, base_url)
         link = _child_text(element, ("link",))
         if not link:
             # Atom 的連結放在 <link href="..."/> 屬性裡
@@ -91,6 +107,9 @@ def parse_feed_xml(
                 push_count=None,
                 description=description,
                 require_info_or_hot=require_info_or_hot,
+                publisher=publisher,
+                route_keywords=tuple(route_keywords),
+                promo_keywords=tuple(promo_keywords),
             )
         )
     # feed 通常是新到舊，反轉成舊到新，通知順序比較自然

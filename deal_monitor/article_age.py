@@ -1,6 +1,8 @@
 """文章時效與同輪標題比對；不改通知顯示文字。"""
 
+import re
 from datetime import datetime, timedelta
+from hashlib import sha256
 from email.utils import parsedate_to_datetime
 from unicodedata import normalize
 from zoneinfo import ZoneInfo
@@ -39,3 +41,15 @@ def article_age_status(published: datetime | None, now: datetime, days: int) -> 
 
 def title_identity(title: str) -> str:
     return "".join(normalize("NFKC", title).casefold().split())
+
+
+def title_fingerprint(title: str) -> str:
+    """去掉開頭的 [標籤]、Fw:/Re:、空白與全半形差異後的標題指紋；空字串代表無法比對。"""
+    text = normalize("NFKC", title or "").casefold()
+    previous = None
+    while previous != text:
+        previous = text
+        text = re.sub(r"^\s*(?:fw|re)\s*:\s*", "", text)
+        text = re.sub(r"^\s*\[[^\]]*\]\s*", "", text)
+    ident = "".join(text.split()) or "".join(normalize("NFKC", title or "").casefold().split())
+    return sha256(ident.encode("utf-8")).hexdigest()[:16] if ident else ""

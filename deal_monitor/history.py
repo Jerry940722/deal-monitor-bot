@@ -18,6 +18,7 @@ initialized 用來分辨「第一次執行」：第一次執行時只把目前�
 from __future__ import annotations
 
 import json
+from datetime import datetime, timedelta
 from pathlib import Path
 
 
@@ -30,6 +31,11 @@ class SentHistory:
         self.baseline_urls: dict[str, set[str]] = {}
         self.window_processed: dict[str, set[str]] = {}
         self.source_health: dict[str, dict] = {}
+        # 以下為較新的欄位；舊狀態檔沒有時一律當空值，不影響已推播紀錄。
+        self.title_fingerprints: dict[str, str] = {}  # 標題指紋 → 送達時間（ISO）
+        self.digest_pending: list[dict] = []  # 待彙總文章（24 小時過期）
+        self.digest_seen: dict[str, str] = {}  # 已進過彙總的網址 → 時間，避免隔天重複進
+        self.last_digest_date: str = ""
         self.urls: list[str] = []
         self._url_set: set[str] = set()
         self._load()
@@ -71,6 +77,24 @@ class SentHistory:
                     and value["failures"] >= 0 and type(value.get("alerted")) is bool,
                     "source_health")
         self.source_health = health
+        fps = data.get("title_fingerprints", {})
+        require(isinstance(fps, dict) and all(isinstance(k, str) and isinstance(v, str)
+                                              for k, v in fps.items()), "title_fingerprints")
+        self.title_fingerprints = fps
+        pending = data.get("digest_pending", [])
+        require(isinstance(pending, list) and all(
+            isinstance(i, dict) and all(isinstance(i.get(k), str) and i[k] for k in ("url", "title", "added_at"))
+            and isinstance(i.get("source", ""), str) and isinstance(i.get("topic", ""), str)
+            and (i.get("push") is None or type(i.get("push")) is int)
+            for i in pending), "digest_pending")
+        self.digest_pending = pending
+        seen = data.get("digest_seen", {})
+        require(isinstance(seen, dict) and all(isinstance(k, str) and isinstance(v, str)
+                                               for k, v in seen.items()), "digest_seen")
+        self.digest_seen = seen
+        last = data.get("last_digest_date", "")
+        require(isinstance(last, str), "last_digest_date")
+        self.last_digest_date = last
         self.urls = list(dict.fromkeys(data["urls"]))[-self.limit:]
         self._url_set = set(self.urls)
 
@@ -102,14 +126,46 @@ class SentHistory:
             "version": 1,
             "window_processed": {k: sorted(v) for k, v in self.window_processed.items() if v},
             "source_health": self.source_health,
+            "title_fingerprints": self.title_fingerprints,
+            "digest_pending": self.digest_pending,
+            "digest_seen": self.digest_seen,
+            "last_digest_date": self.last_digest_date,
             "initialized": self.initialized,
             "baselined_sources": sorted(self.baselined_sources),
             "urls": self.urls[-self.limit :],
             "baseline_urls": {k: sorted(v) for k, v in self.baseline_urls.items() if v},
         }
+        self.path.parent.mkdir(parents=True, exist_ok=True)
         tmp_path = self.path.with_suffix(self.path.suffix + ".tmp")
         tmp_path.write_text(
             json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
         tmp_path.replace(self.path)
+
+
+    # ---- 跨輪標題去重與每日彙總（時間皆為 ISO 字串，含時區）----
+    def prune(self, now: datetime, title_days: int) -> None:
+        """清掉過期的標題指紋、彙總待辦與彙總紀錄，避免狀態檔無限成長。"""
+        def alive(text: str, hours: float) -> bool:
+            try:
+                return now - datetime.fromisoformat(text) <= timedelta(hours=hours)
+            except ValueError:
+                return False
+
+        self.title_fingerprints = {k: v for k, v in self.title_fingerprints.items()
+                                   if alive(v, title_days * 24)}
+        if len(self.title_fingerprints) > 2000:
+            newest = sorted(self.title_fingerprints.items(), key=lambda kv: kv[1])[-2000:]
+            self.title_fingerprints = dict(newest)
+        self.digest_pending = [i for i in self.digest_pending if alive(i["added_at"], 24)][-100:]
+        self.digest_seen = {k: v for k, v in self.digest_seen.items() if alive(v, 48)}
+        if len(self.digest_seen) > 300:
+            self.digest_seen = dict(sorted(self.digest_seen.items(), key=lambda kv: kv[1])[-300:])
+
+    def title_recent(self, fingerprint: str) -> bool:
+        return fingerprint in self.title_fingerprints
+
+    def remember_title(self, fingerprint: str, now: datetime) -> None:
+        if fingerprint:
+            self.title_fingerprints[fingerprint] = now.isoformat()

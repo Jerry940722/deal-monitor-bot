@@ -79,13 +79,25 @@ def _post_json(url: str, payload: dict[str, Any], timeout: int = 20) -> None:
         raise DeliveryError("通知連線失敗") from None
 
 
+def _u16_width(value: str) -> int:
+    """Discord 以 UTF-16 單位計長度；emoji 算 2。"""
+    return len(value.encode("utf-16-le")) // 2
+
+
+def _u16_crop(value: str, limit: int) -> str:
+    return value.encode("utf-16-le")[:2 * max(0, limit)].decode("utf-16-le", "ignore")
+
+
+def _crop(value: str, limit: int) -> str:
+    """超過上限時截短並加「…」。"""
+    if _u16_width(value) <= limit:
+        return value
+    return _u16_crop(value, limit - 1) + "…"
+
+
 def _discord_content(text: str) -> str:
     """先保留最後一行原文／商品網址，再縮短摘要與標題。"""
-    def width(value):
-        return len(value.encode("utf-16-le")) // 2
-
-    def crop(value, limit):
-        return value.encode("utf-16-le")[:2 * max(0, limit)].decode("utf-16-le", "ignore")
+    width, crop = _u16_width, _u16_crop
 
     if width(text) <= 2000:
         return text
@@ -104,9 +116,8 @@ def _discord_content(text: str) -> str:
     return crop(body, 1999 - width(link)) + "\n" + link
 
 
-def send_discord_message(webhook_url: str, text: str) -> None:
-    """透過 Discord Webhook 發送訊息（content 上限 2000 字，自動截斷）。"""
-    payload = {"content": _discord_content(text), "allowed_mentions": {"parse": []}}
+def _post_discord(webhook_url: str, payload: dict[str, Any]) -> None:
+    """送出 Discord payload；429 只在 Retry-After 合理時有限度重試。"""
     for attempt in range(3):
         try:
             _post_json(webhook_url, payload, timeout=8)
@@ -123,6 +134,112 @@ def send_discord_message(webhook_url: str, text: str) -> None:
             if remaining_timeout(delay + 0.001) <= delay:
                 raise DeliveryError("通知時間預算不足以等待 Discord 重試") from None
             time.sleep(delay)
+
+
+def send_discord_message(webhook_url: str, text: str) -> None:
+    """透過 Discord Webhook 發送純文字訊息（content 上限 2000 字，自動截斷）。"""
+    _post_discord(webhook_url, {"content": _discord_content(text), "allowed_mentions": {"parse": []}})
+
+
+_TIER_COLORS = {"urgent": 0xE74C3C, "normal": 0xF1C40F, "digest": 0x95A5A6, "price": 0x2ECC71}
+_TIER_LABELS = {"urgent": "即時", "normal": "一般", "digest": "彙總"}
+
+
+def build_discord_embed_payload(article: Article, config: dict[str, Any], summary: str = "") -> dict[str, Any]:
+    """組 Discord embed 通知：標題可點擊、保留原文連結與推播理由。"""
+    info = article.price_info
+    vip = is_vip(article, config)
+    if info:
+        header, color = "💰【價格提醒】", _TIER_COLORS["price"]
+    else:
+        header = "🔥【重點優惠】" if (article.tier == "urgent" or vip) else "📢【新優惠】"
+        color = _TIER_COLORS.get(article.tier, _TIER_COLORS["normal"])
+    fields: list[dict[str, Any]] = []
+
+    def add(name: str, value: str, inline: bool = True) -> None:
+        if value:
+            fields.append({"name": name, "value": _crop(value, 1024), "inline": inline})
+
+    if info:
+        price, target, previous = info.get("price"), info.get("target_price"), info.get("previous_price")
+        add("🏷️ 現價", f"NT${price:,}" if price is not None else "")
+        add("🎯 目標價", f"NT${target:,}" if target is not None else "")
+        if previous is not None and price is not None and previous > price:
+            add("📉 上次價格", f"NT${previous:,}")
+        add("🌐 來源", article.source)
+        add("🕒 檢查時間", article.published_at or "未提供")
+    else:
+        add("🧭 主題", article.topic)
+        add("🏷️ 分類", article.tag)
+        add("🌐 來源", article.source + (f"／{article.publisher}" if article.publisher else ""))
+        add("🕒 發布時間", article.published_at or "未提供")
+        if article.push_count is not None:
+            add("👍 推文數", "爆（100+）" if article.push_count >= 100 else str(article.push_count))
+        if article.deadline:
+            add("⏳ 期限", article.deadline.isoformat())
+        add("🎯 推播理由", "；".join(article.reasons), inline=False)
+    add("🔗 原文" if not info else "🔗 商品", article.url, inline=False)
+    embed: dict[str, Any] = {
+        "title": _crop(article.title, 256),
+        "url": article.url,
+        "color": color,
+        "fields": fields,
+        "footer": {"text": "全優惠監控｜" + _TIER_LABELS.get(article.tier, "一般")},
+    }
+    text = summary or article.excerpt
+    if text and not info:
+        embed["description"] = _crop(text, 600)
+    content = header + (f" {article.topic}" if article.topic else "")
+    return {"content": content, "embeds": [embed], "allowed_mentions": {"parse": []}}
+
+
+# 這些狀態碼代表 webhook 本身無效或被擋，純文字備援也不會成功。
+_NO_FALLBACK_STATUS = {401, 403, 404, 429}
+
+
+def send_discord_article(webhook_url: str, article: Article, config: dict[str, Any], summary: str = "") -> None:
+    """先送 embed；失敗時改送純文字，避免整則通知消失。"""
+    try:
+        payload = build_discord_embed_payload(article, config, summary)
+        _post_discord(webhook_url, payload)
+        return
+    except DeliveryError as exc:
+        if exc.status in _NO_FALLBACK_STATUS:
+            raise
+    except Exception:  # noqa: BLE001 - 組 embed 失敗也要走純文字備援
+        pass
+    send_discord_message(webhook_url, format_plain_message(article, config, summary))
+
+
+def send_discord_digest(webhook_url: str, items: list[dict[str, Any]]) -> None:
+    """每日彙總：一則 embed 列出多篇；失敗時改送純文字清單。"""
+    header = f"🗞️【每日彙總】{len(items)} 篇接近門檻的文章"
+    lines = []
+    for item in items:
+        push = f"｜推 {item['push']}" if item.get("push") is not None else ""
+        topic = f"｜{item['topic']}" if item.get("topic") else ""
+        lines.append(f"• [{_crop(item['title'], 120).replace(']', '）').replace('[', '（')}]({item['url']}){topic}{push}")
+    description = "\n".join(lines)
+    while _u16_width(description) > 4000 and lines:
+        lines.pop()
+        description = "\n".join(lines)
+    try:
+        _post_discord(webhook_url, {
+            "content": header,
+            "embeds": [{"title": "近失文章彙總", "description": description, "color": _TIER_COLORS["digest"]}],
+            "allowed_mentions": {"parse": []},
+        })
+        return
+    except DeliveryError as exc:
+        if exc.status in _NO_FALLBACK_STATUS:
+            raise
+    plain = [header]
+    for item in items:
+        candidate = plain + [f"• {item['title']}\n  {item['url']}"]
+        if _u16_width("\n".join(candidate)) > 1990:
+            break
+        plain = candidate
+    send_discord_message(webhook_url, "\n".join(plain))
 
 
 def send_ntfy_message(
@@ -146,6 +263,8 @@ class Channel:
     name: str
     send_article: Callable[[Article, str], None]
     send_test: Callable[[], None]
+    # 每日彙總（選配；沒有就略過這個管道）
+    send_digest: Callable[[list[dict[str, Any]]], None] | None = None
 
 
 def build_channels(
@@ -155,6 +274,7 @@ def build_channels(
     discord_webhook_url: str = "",
     ntfy_topic: str = "",
     ntfy_server: str = "https://ntfy.sh",
+    discord_urgent_webhook_url: str = "",
 ) -> list[Channel]:
     """依有設定的環境變數組出通知管道清單（沒設定的自動略過）。"""
     channels: list[Channel] = []
@@ -177,10 +297,14 @@ def build_channels(
         channels.append(
             Channel(
                 name="Discord",
-                send_article=lambda article, summary: send_discord_message(
-                    discord_webhook_url,
-                    format_plain_message(article, config, summary),
+                # 有設定第二個 webhook 時，即時（urgent）通知走第二個；沒設定就全部走原頻道。
+                send_article=lambda article, summary: send_discord_article(
+                    discord_urgent_webhook_url
+                    if (article.tier == "urgent" and discord_urgent_webhook_url)
+                    else discord_webhook_url,
+                    article, config, summary,
                 ),
+                send_digest=lambda items: send_discord_digest(discord_webhook_url, items),
                 send_test=lambda: send_discord_message(
                     discord_webhook_url, format_plain_test_message()
                 ),

@@ -44,6 +44,29 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "run_budget_seconds": 180,
     "fetch_budget_seconds": 120,
     "max_notifications": 50,
+    # 逐板設定抓取頁數（沒列到的看板用 ptt_pages）；先看 log 的「第一頁最舊文章年齡」再調整
+    "ptt_pages_by_board": {},
+    # 熱門（推文數）路徑不推的標籤；閒聊、問答類即使很多推也不推
+    "hot_tag_denylist": ["[閒聊]", "[問題]", "[請益]", "[討論]"],
+    # 命中就放寬推文數門檻、並升為即時（urgent）通知
+    "watch_keywords": ["札幌", "首爾", "虎航", "樂桃", "真航空", "酷航"],
+    # Google News 等 RSS 的媒體黑名單（比對 <source> 名稱，子字串、不分大小寫）；預設空
+    "media_blacklist": [],
+    # 有設 noise_filter 的 RSS 來源，標題需含任一促銷詞（每個 feed 可用 promo_keywords 覆寫）
+    "rss_promo_keywords": ["促銷", "優惠", "特價", "折扣", "買一送一", "限時", "開賣", "元起", "0元", "免費", "早鳥", "快閃"],
+    # 即時分級：推文數達此值的 [情報]／熱門文升為 urgent
+    "urgent_push_threshold": 50,
+    # 每日彙總：把「接近門檻」的 PTT 文章存起來，每天固定時間彙整一則
+    "daily_digest_enabled": True,
+    "digest_hour": 21,
+    "digest_min_push": 10,
+    "digest_max_items": 15,
+    # 同標題（去 [標籤]、Fw:/Re:、全半形）在這幾天內只推一次；0 = 關閉跨輪標題去重
+    "title_dedupe_days": 3,
+    # 通過篩選後抓 PTT 內文，取摘要並解析明確的截止日（只擋明確已過期者）
+    "fetch_post_body": True,
+    # 主題分類關鍵字；空 = 使用內建預設
+    "topic_keywords": {},
 }
 
 
@@ -84,13 +107,28 @@ def validate_config(config):
     for key, lo, hi in [("ptt_pages", 1, None), ("push_threshold", None, None),
                         ("history_limit", 1, 500), ("max_article_age_days", 0, None), ("run_budget_seconds", 1, 210),
                         ("fetch_budget_seconds", 1, 209),
-                        ("max_notifications", 1, None)]:
+                        ("max_notifications", 1, None), ("urgent_push_threshold", 1, None),
+                        ("digest_hour", 0, 23), ("digest_min_push", 0, None),
+                        ("digest_max_items", 1, 50), ("title_dedupe_days", 0, 30)]:
         value = config[key]
         require(type(value) is int and (lo is None or value >= lo)
                 and (hi is None or value <= hi), key)
     require(isinstance(config["ptt_board"], str) and
             bool(re.fullmatch(r"[A-Za-z0-9_-]+", config["ptt_board"])), "ptt_board")
-    for key in ("ptt_boards", "info_tags", "blacklist_keywords", "vip_keywords"):
+    for key in ("daily_digest_enabled", "fetch_post_body"):
+        require(type(config[key]) is bool, key)
+    pages_by_board = config["ptt_pages_by_board"]
+    require(isinstance(pages_by_board, dict), "ptt_pages_by_board")
+    for board, pages in pages_by_board.items():
+        require(bool(re.fullmatch(r"[A-Za-z0-9_-]+", str(board))), f"ptt_pages_by_board.{board}")
+        require(type(pages) is int and 1 <= pages <= 5, f"ptt_pages_by_board.{board}")
+    topics = config["topic_keywords"]
+    require(isinstance(topics, dict), "topic_keywords")
+    for topic, words in topics.items():
+        require(isinstance(topic, str) and topic.strip() and isinstance(words, list)
+                and all(isinstance(w, str) and w.strip() for w in words), f"topic_keywords.{topic}")
+    for key in ("ptt_boards", "info_tags", "blacklist_keywords", "vip_keywords",
+                "hot_tag_denylist", "watch_keywords", "media_blacklist", "rss_promo_keywords"):
         if key not in config:
             continue
         require(isinstance(config[key], list), key)
@@ -123,10 +161,23 @@ def validate_config(config):
             if key == "rss_feeds":
                 require(type(item.get("require_info_or_hot", False)) is bool,
                         field + ".require_info_or_hot")
+                for list_key in ("route_keywords", "promo_keywords"):
+                    if list_key in item:
+                        values = item[list_key]
+                        require(isinstance(values, list) and all(
+                            isinstance(v, str) and v.strip() for v in values), f"{field}.{list_key}")
+                if "when" in item:
+                    require(isinstance(item["when"], str) and
+                            bool(re.fullmatch(r"[1-9][0-9]{0,2}[hdmy]", item["when"])), field + ".when")
+                require(type(item.get("noise_filter", False)) is bool, field + ".noise_filter")
                 if "max_article_age_days" in item:
                     days = item["max_article_age_days"]
                     require(type(days) is int and days >= 0, field + ".max_article_age_days")
                 continue
+            if "exclude_keywords" in item:
+                values = item["exclude_keywords"]
+                require(isinstance(values, list) and all(
+                    isinstance(v, str) and v.strip() for v in values), field + ".exclude_keywords")
             keyword = item.get("keyword")
             require(isinstance(keyword, str) and bool(keyword.strip()), field + ".keyword")
             require(item.get("extract", "product") in ("product", "lowest"), field + ".extract")
@@ -160,8 +211,9 @@ def normalize_rss_feeds(raw_feeds: Any) -> list[dict[str, Any]]:
                     "name": str(item.get("name") or url),
                     "url": url,
                     "require_info_or_hot": bool(item.get("require_info_or_hot", False)),
-                    **({"max_article_age_days": item["max_article_age_days"]}
-                       if "max_article_age_days" in item else {}),
+                    **{k: item[k] for k in ("max_article_age_days", "route_keywords",
+                                            "promo_keywords", "when", "noise_filter")
+                       if k in item},
                 }
             )
     return feeds

@@ -141,7 +141,17 @@ def _price_from_ld_json(html_text: str) -> Decimal | None:
     return next(iter(prices), None)
 
 
-def extract_price(html_text: str, mode: str = "product", keyword: str = "") -> Decimal | None:
+# 比價頁最低價預設排除的商品狀態（福利品、二手、整新）；每個監控項可用 exclude_keywords 覆寫，設 [] 代表不排除。
+DEFAULT_EXCLUDE_KEYWORDS = ("福利品", "二手", "整新")
+
+
+def _excluded(text: str, exclude_keywords) -> bool:
+    lowered = text.casefold()
+    return any(word and word.casefold() in lowered for word in exclude_keywords)
+
+
+def extract_price(html_text: str, mode: str = "product", keyword: str = "",
+                  exclude_keywords=DEFAULT_EXCLUDE_KEYWORDS) -> Decimal | None:
     """有歧義時不猜價格；最低價模式要求相同報價區塊含指定型號。"""
     parser = _OfferParser()
     parser.feed(_NONVISIBLE.sub("", html_text))
@@ -152,7 +162,7 @@ def extract_price(html_text: str, mode: str = "product", keyword: str = "") -> D
                            + r"(?![A-Za-z0-9_-])", re.I)
         prices = []
         for row in parser.rows:
-            if "\x00" in row or _NON_OFFER.search(row):
+            if "\x00" in row or _NON_OFFER.search(row) or _excluded(row, exclude_keywords):
                 continue
             amounts = list(_NT_PRICE_RE.finditer(row))
             if len(amounts) != 1 or not model.search(row[:amounts[0].start()]):
@@ -168,7 +178,8 @@ def extract_price(html_text: str, mode: str = "product", keyword: str = "") -> D
         links = list(re.finditer(
             r'class="items_link"[^>]*?title="([^"]+)"', html_text))
         for index, link in enumerate(links):
-            if not model.search(unescape(link.group(1))):
+            link_title = unescape(link.group(1))
+            if not model.search(link_title) or _excluded(link_title, exclude_keywords):
                 continue
             end = links[index + 1].start() if index + 1 < len(links) else len(html_text)
             segment = html_text[link.end():end]
@@ -307,7 +318,10 @@ def check_price_watches(
             if not 0 <= min_drop <= 100 or mode not in {"product", "lowest"}:
                 raise ValueError("無效的價格監控設定")
             html_text = fetch(url)
-            price = extract_price(html_text, mode=mode, keyword=watch.get("keyword", ""))
+            price = extract_price(
+                html_text, mode=mode, keyword=watch.get("keyword", ""),
+                exclude_keywords=tuple(watch.get("exclude_keywords", DEFAULT_EXCLUDE_KEYWORDS)),
+            )
         except Exception as exc:  # noqa: BLE001 - 單一商品失敗要隔離
             report(url, "failed")
             print(f"⚠️ 價格監控「{name}」抓取失敗：{type(exc).__name__}（已跳過）")
@@ -336,10 +350,16 @@ def check_price_watches(
             drop_percent = (previous_price - price) / previous_price * 100
             should_alert = drop_percent >= Decimal(str(min_drop))
 
+        # 價格回到目標價以上就重置「上次通知價」，之後再降回同價才會再通知。
+        reset_alerted = target_price is not None and price > target_price
         state.data[url] = {
             "name": name,
             "last_price": _json_price(price),
-            "last_alerted_price": _json_price(price) if should_alert else previous.get("last_alerted_price"),
+            "last_alerted_price": (
+                _json_price(price) if should_alert
+                else None if reset_alerted
+                else previous.get("last_alerted_price")
+            ),
             "checked_at": now,
         }
         if should_alert:
@@ -351,6 +371,7 @@ def check_price_watches(
                     published_at=now,
                     category="[價格提醒]",
                     require_info_or_hot=False,
+                    tier="urgent",
                     price_info={
                         "price": price,
                         "target_price": target_price,

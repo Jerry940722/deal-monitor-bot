@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass, field
 from typing import Any, Iterable
+from unicodedata import normalize
 
 from .models import Article
 
@@ -36,19 +38,77 @@ def is_vip(article: Article, config: dict[str, Any]) -> bool:
 
 
 def should_notify(article: Article, config: dict[str, Any]) -> bool:
-    """這篇文章要不要推播。
+    """這篇文章要不要推播（細節與理由見 evaluate）。"""
+    return evaluate(article, config).notify
 
-    規則：
-    1. 黑名單命中 → 不推播。
-    2. 來源要求熱門過濾（PTT）：標題含 [情報]，或推文數大於門檻，才推播。
-    3. 來源不要求熱門過濾（RSS 預設）：沒命中黑名單就推播。
-    """
+
+@dataclass
+class Decision:
+    """篩選結果：要不要推、為什麼、哪一級；擋下時 blocked 是統計用的規則代碼。"""
+
+    notify: bool
+    reasons: list[str] = field(default_factory=list)
+    tier: str = "normal"
+    blocked: str = ""
+    near_miss: bool = False  # PTT 推文數接近但未達門檻（A13 觀測、每日彙總用）
+
+
+def _leading_tag(title: str) -> str:
+    """標題開頭的分類標籤（全半形括號、大小寫一律正規化）。"""
+    match = re.match(r"\s*(\[[^\]]+\])", normalize("NFKC", title or ""))
+    return match.group(1).replace(" ", "").casefold() if match else ""
+
+
+def _denied_tag(article: Article, config: dict[str, Any]) -> bool:
+    deny = {normalize("NFKC", str(t)).replace(" ", "").casefold()
+            for t in config.get("hot_tag_denylist", [])}
+    return bool(deny) and _leading_tag(article.title) in deny
+
+
+def evaluate(article: Article, config: dict[str, Any]) -> Decision:
+    """完整篩選：黑名單 → RSS 雜訊 → [情報]／熱門／關注關鍵字，並決定分級。"""
     if is_blacklisted(article, config):
-        return False
+        return Decision(False, blocked="黑名單")
+    publisher = article.publisher.casefold()
+    if publisher and any(m.casefold() in publisher for m in config.get("media_blacklist", []) if m):
+        return Decision(False, blocked="媒體黑名單")
+    if article.route_keywords and not matched_keywords(article.title, article.route_keywords):
+        return Decision(False, blocked="RSS 無路線詞")
+    if article.promo_keywords and not matched_keywords(article.title, article.promo_keywords):
+        return Decision(False, blocked="RSS 無促銷詞")
+
+    reasons: list[str] = []
+    vip = matched_keywords(article.title, config.get("vip_keywords", []))
+    watch = matched_keywords(article.title, config.get("watch_keywords", []))
+    if vip:
+        reasons.append("VIP 關鍵字：" + "、".join(vip))
+    if watch:
+        reasons.append("關注關鍵字：" + "、".join(watch))
+    urgent_push = int(config.get("urgent_push_threshold", 50))
+    pushes = article.push_count if article.push_count is not None else 0
+
     if not article.require_info_or_hot:
-        return True
+        reasons.append("RSS 新文章")
+        return Decision(True, reasons, "urgent" if vip or watch else "normal")
+
     info_tags = config.get("info_tags", ["[情報]"])
-    if any(tag and tag in article.title for tag in info_tags):
-        return True
+    info = any(tag and tag in article.title for tag in info_tags)
     threshold = int(config.get("push_threshold", 20))
-    return article.push_count is not None and article.push_count > threshold
+    hot = article.push_count is not None and article.push_count > threshold
+    denied = _denied_tag(article, config)
+    if info:
+        reasons.append("標題含 [情報]")
+    if hot and denied:
+        # 閒聊、問答類標籤不因推文數高而推播
+        if not (info or watch):
+            return Decision(False, blocked="熱門標籤排除")
+    elif hot:
+        reasons.append(f"推文 {article.push_count} > {threshold}")
+    if watch and denied and not info:
+        return Decision(False, blocked="熱門標籤排除")
+    if info or (hot and not denied) or watch:
+        urgent = bool(vip or watch or (pushes >= urgent_push and (info or hot)))
+        return Decision(True, reasons, "urgent" if urgent else "normal")
+    near = (not denied and article.push_count is not None
+            and int(config.get("digest_min_push", 10)) <= article.push_count <= threshold)
+    return Decision(False, blocked="未達門檻", near_miss=near)

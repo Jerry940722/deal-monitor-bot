@@ -210,6 +210,20 @@ def parse_ptt_html(
     return articles, prev_url
 
 
+class PttResult(list):
+    """文章清單；附帶第一頁最舊文章的時間，供 log 評估該不該多抓幾頁。"""
+
+    first_page_oldest: datetime | None = None
+    first_page_count: int = 0
+
+
+def _oldest_of_first_page(page_articles: list[Article]) -> datetime | None:
+    """第一頁最舊的一般文章時間（置底公告不算；PTT 列表由舊到新，取最小值）。"""
+    times = [a.published_time for a in page_articles
+             if a.published_time is not None and a.category != "[公告]"]
+    return min(times) if times else None
+
+
 class PartialPttSnapshot(RuntimeError):
     """首頁成功，但後續頁面未能完整取得。"""
 
@@ -222,11 +236,11 @@ def fetch_ptt_articles(
     board: str = "Lifeismoney",
     pages: int = 1,
     fetch: Callable[..., str] = fetch_text,
-) -> list[Article]:
+) -> PttResult:
     """抓取 PTT 看板最新文章（可抓多頁，自動去重）。"""
     url = f"{PTT_BASE}/bbs/{board}/index.html"
     headers = {"Cookie": "over18=1"}  # 跳過年齡確認頁
-    articles: list[Article] = []
+    articles = PttResult()
     seen_urls: set[str] = set()
     today = datetime.now(ZoneInfo("Asia/Taipei")).date()
     first_page = []
@@ -246,6 +260,8 @@ def fetch_ptt_articles(
             raise
         if not page:
             first_page = page_articles
+            articles.first_page_oldest = _oldest_of_first_page(page_articles)
+            articles.first_page_count = len(page_articles)
         for article in page_articles:
             if article.url not in seen_urls:
                 seen_urls.add(article.url)
@@ -254,3 +270,70 @@ def fetch_ptt_articles(
             break
         url = prev_url
     return articles
+
+
+class _PostBodyParser(HTMLParser):
+    """取出 PTT 文章頁的內文：略過標題列、推文與發信站資訊。"""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.parts: list[str] = []
+        self._depth = 0  # 目前在 main-content 內的 div 深度（0 = 不在內文）
+        self._skip: list[int] = []  # 要略過的區塊（metaline、push）的起始深度
+        self._done = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        classes = set((dict(attrs).get("class") or "").split())
+        element_id = dict(attrs).get("id")
+        if tag == "div":
+            if element_id == "main-content" and not self._depth:
+                self._depth = 1
+                return
+            if self._depth:
+                self._depth += 1
+                if classes & {"push", "article-metaline", "article-metaline-right"}:
+                    self._skip.append(self._depth)
+        elif tag == "span" and self._depth and "f2" in classes:
+            self._skip.append(-1)  # 發信站／文章網址那行
+        elif tag == "br" and self._depth and not self._skip and not self._done:
+            self.parts.append("\n")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "div" and self._depth:
+            if self._skip and self._skip[-1] == self._depth:
+                self._skip.pop()
+            self._depth -= 1
+        elif tag == "span" and self._skip and self._skip[-1] == -1:
+            self._skip.pop()
+
+    def handle_data(self, data: str) -> None:
+        if not self._depth or self._done:
+            return
+        if "※ 發信站" in data:
+            self._done = True
+            return
+        if self._skip:
+            return
+        self.parts.append(data)
+
+
+def parse_post_body(html_text: str, max_chars: int = 3000) -> str:
+    """回傳 PTT 文章內文純文字（最多 max_chars）；解析不到就回傳空字串。"""
+    parser = _PostBodyParser()
+    parser.feed(html_text)
+    text = "".join(parser.parts).replace("\r", "")
+    lines = [" ".join(line.split()) for line in text.split("\n")]
+    return "\n".join(line for line in lines if line)[:max_chars]
+
+
+def make_excerpt(body: str, max_chars: int = 200) -> str:
+    """內文前幾行當摘要；純網址的行略過。"""
+    kept: list[str] = []
+    for line in body.splitlines():
+        if line.startswith(("http://", "https://")) and " " not in line:
+            continue
+        kept.append(line)
+        if len(" ".join(kept)) >= max_chars:
+            break
+    text = " ".join(kept)
+    return text if len(text) <= max_chars else text[: max_chars - 1] + "…"
