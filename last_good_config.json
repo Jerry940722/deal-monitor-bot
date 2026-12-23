@@ -1,0 +1,123 @@
+{
+  "activity_retention_days": 14,
+  "blacklist_keywords": [
+    "地區限定",
+    "請益",
+    "討論",
+    "已結束"
+  ],
+  "daily_digest_enabled": true,
+  "daily_notification_limit": 150,
+  "digest_hour": 21,
+  "digest_max_items": 15,
+  "digest_min_push": 10,
+  "fetch_budget_seconds": 120,
+  "fetch_post_body": true,
+  "history_limit": 500,
+  "hot_tag_denylist": [
+    "[閒聊]",
+    "[問題]",
+    "[請益]",
+    "[討論]"
+  ],
+  "info_tags": [
+    "[情報]"
+  ],
+  "max_article_age_days": 7,
+  "max_notifications": 20,
+  "media_blacklist": [],
+  "price_watches": [],
+  "ptt_board": "Lifeismoney",
+  "ptt_boards": [
+    "Lifeismoney",
+    "creditcard",
+    "e-shopping",
+    "CVS",
+    "hypermall",
+    "MobilePay"
+  ],
+  "ptt_pages": 1,
+  "ptt_pages_by_board": {},
+  "push_threshold": 20,
+  "quiet_hours": {
+    "enabled": true,
+    "end": "07:00",
+    "start": "00:00"
+  },
+  "rss_feeds": [
+    {
+      "name": "機票促銷｜札幌",
+      "noise_filter": true,
+      "require_info_or_hot": false,
+      "route_keywords": [
+        "札幌"
+      ],
+      "url": "https://news.google.com/rss/search?q=%E5%8F%B0%E5%8C%97%20%E6%9C%AD%E5%B9%8C%20%E6%A9%9F%E7%A5%A8%20%E5%84%AA%E6%83%A0&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+      "when": "7d"
+    },
+    {
+      "name": "機票促銷｜首爾",
+      "noise_filter": true,
+      "require_info_or_hot": false,
+      "route_keywords": [
+        "首爾"
+      ],
+      "url": "https://news.google.com/rss/search?q=%E5%8F%B0%E5%8C%97%20%E9%A6%96%E7%88%BE%20%E6%A9%9F%E7%A5%A8%20%E5%84%AA%E6%83%A0&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+      "when": "7d"
+    },
+    {
+      "name": "機票促銷｜廉航",
+      "noise_filter": true,
+      "require_info_or_hot": false,
+      "route_keywords": [
+        "廉航",
+        "廉價航空",
+        "虎航",
+        "酷航",
+        "樂桃",
+        "捷星",
+        "亞航"
+      ],
+      "url": "https://news.google.com/rss/search?q=%E5%8F%B0%E7%81%A3%20%E5%BB%89%E8%88%AA%20%E4%BF%83%E9%8A%B7&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+      "when": "7d"
+    }
+  ],
+  "rss_promo_keywords": [
+    "促銷",
+    "優惠",
+    "特價",
+    "折扣",
+    "買一送一",
+    "限時",
+    "開賣",
+    "元起",
+    "0元",
+    "免費",
+    "早鳥",
+    "快閃"
+  ],
+  "run_budget_seconds": 180,
+  "title_dedupe_days": 3,
+  "topic_keywords": {},
+  "urgent_push_threshold": 50,
+  "vip_keywords": [
+    "foodpanda",
+    "星巴克",
+    "Bug價",
+    "免費",
+    "0元",
+    "買一送一",
+    "折價券"
+  ],
+  "watch_keywords": [
+    "札幌",
+    "首爾",
+    "虎航",
+    "樂桃",
+    "真航空",
+    "酷航"
+  ],
+  "weekly_summary_enabled": true,
+  "weekly_summary_hour": 9,
+  "weekly_summary_weekday": 0
+}
