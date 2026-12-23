@@ -1,7 +1,10 @@
-name: PR 單元測試
+name: 單元測試與設定檢查
 
 on:
   pull_request:
+  # 直接推到 main 也要跑：避免壞掉的程式或 config.json 悄悄上線（state 分支的狀態檔推送不會觸發）
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -21,4 +24,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
+      - name: 驗證實際的 config.json 能通過設定檢查
+        run: python -c "from deal_monitor.config import load_config; load_config('config.json'); print('config.json 通過設定檢查')"
       - run: python -m unittest discover -s tests -v
