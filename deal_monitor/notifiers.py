@@ -24,6 +24,7 @@ from contextvars import ContextVar
 from typing import Any, Callable
 
 from .filters import is_vip
+from .links import format_links_markdown
 from .models import Article
 from .telegram import (
     format_message,
@@ -179,6 +180,8 @@ def build_discord_embed_payload(article: Article, config: dict[str, Any], summar
         if article.deadline:
             add("⏳ 期限", article.deadline.isoformat())
         add("🎯 推播理由", "；".join(article.reasons), inline=False)
+        # 內文抽到的活動／領券／商品連結；沒有就不顯示欄位（不放搜尋連結充數）
+        add("🎁 優惠連結", format_links_markdown(article.deal_links), inline=False)
     add("🔗 原文" if not info else "🔗 商品", article.url, inline=False)
     embed: dict[str, Any] = {
         "title": _crop(article.title, 256),

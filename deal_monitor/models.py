@@ -45,6 +45,10 @@ class Article:
     topic: str = ""  # 超商、信用卡、行動支付、網購、機票…
     deadline: date | None = None  # 內文或標題明確寫出的截止日
     excerpt: str = ""  # PTT 內文前幾行
+    deal_links: list[Any] = field(default_factory=list)  # 內文抽出的優惠連結（links.DealLink，最多 3 個）
+    # RSS 路線同義詞（例如札幌 → 北海道）：標題需同時含「同義詞」與「情境詞」（機票、航班…）才算命中
+    route_synonyms: tuple[str, ...] = ()
+    synonym_context: tuple[str, ...] = ()
 
     @property
     def tag(self) -> str:

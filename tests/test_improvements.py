@@ -751,7 +751,8 @@ class DeployedConfigTests(unittest.TestCase):
         self.assertEqual(config["media_blacklist"], [])
         self.assertEqual(config["price_watches"], [])
         self.assertTrue(all(f.get("when") == "7d" and f.get("noise_filter") for f in config["rss_feeds"]))
-        self.assertEqual(len(main.build_sources(config)), 9)
+        # 6 個 PTT 看板 + 5 個 RSS（札幌、首爾、北海道、仁川、廉航）
+        self.assertEqual(len(main.build_sources(config)), 11)
 
 
 if __name__ == "__main__":

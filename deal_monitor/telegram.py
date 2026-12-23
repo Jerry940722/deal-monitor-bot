@@ -14,6 +14,7 @@ import urllib.request
 from typing import Any
 
 from .filters import is_vip
+from .links import format_links_plain
 from .models import Article
 
 
@@ -52,6 +53,12 @@ def format_message(
     summary = summary or article.excerpt
     if summary:
         lines.append(f"📝 摘要：{html.escape(summary)}")
+    if article.deal_links:
+        lines.append("🎁 優惠連結：")
+        lines.extend(
+            f'• <a href="{html.escape(link.url, quote=True)}">{html.escape(link.label)}｜{html.escape(link.host)}</a>'
+            for link in article.deal_links
+        )
     lines.append(f'🔗 <a href="{html.escape(article.url, quote=True)}">查看原文</a>')
     return "\n".join(lines)
 
@@ -135,6 +142,7 @@ def format_plain_message(
     summary = summary or article.excerpt
     if summary:
         lines.append(f"📝 摘要：{summary}")
+    lines.extend(format_links_plain(article.deal_links))
     lines.append(f"🔗 原文：{article.url}")
     return "\n".join(lines)
 

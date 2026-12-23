@@ -77,6 +77,13 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "weekly_summary_hour": 9,
     # 活動紀錄保留天數
     "activity_retention_days": 14,
+    # 從 PTT 內文抽優惠連結（活動／領券頁、商品頁），放進通知；需要 fetch_post_body 開著
+    "deal_links_enabled": True,
+    # 到期提醒：已推播的即時級優惠，截止前一天（台北時間 deadline_reminder_hour 點之後）再提醒一次
+    "deadline_reminder_enabled": True,
+    "deadline_reminder_hour": 8,
+    # RSS 路線同義詞的情境詞：標題含同義詞（例如北海道）時，還要含其中一個才算命中
+    "rss_synonym_context": ["機票", "航班", "航空", "航線", "直飛", "票價", "來回", "廉航", "虎航", "酷航", "樂桃", "捷星", "亞航"],
 }
 
 
@@ -156,7 +163,8 @@ def validate_config(config):
                         ("digest_hour", 0, 23), ("digest_min_push", 0, None),
                         ("digest_max_items", 1, 50), ("title_dedupe_days", 0, 30),
                         ("daily_notification_limit", 0, None), ("weekly_summary_weekday", 0, 6),
-                        ("weekly_summary_hour", 0, 23), ("activity_retention_days", 1, 60)]:
+                        ("weekly_summary_hour", 0, 23), ("activity_retention_days", 1, 60),
+                        ("deadline_reminder_hour", 0, 23)]:
         value = config[key]
         require(type(value) is int and (lo is None or value >= lo)
                 and (hi is None or value <= hi), key)
@@ -167,7 +175,8 @@ def validate_config(config):
     for edge in ("start", "end"):
         require(isinstance(quiet.get(edge), str) and
                 bool(re.fullmatch(r"([01][0-9]|2[0-3]):[0-5][0-9]", quiet[edge])), f"quiet_hours.{edge}")
-    for key in ("daily_digest_enabled", "fetch_post_body", "weekly_summary_enabled"):
+    for key in ("daily_digest_enabled", "fetch_post_body", "weekly_summary_enabled",
+                "deal_links_enabled", "deadline_reminder_enabled"):
         require(type(config[key]) is bool, key)
     pages_by_board = config["ptt_pages_by_board"]
     require(isinstance(pages_by_board, dict), "ptt_pages_by_board")
@@ -180,7 +189,8 @@ def validate_config(config):
         require(isinstance(topic, str) and topic.strip() and isinstance(words, list)
                 and all(isinstance(w, str) and w.strip() for w in words), f"topic_keywords.{topic}")
     for key in ("ptt_boards", "info_tags", "blacklist_keywords", "vip_keywords",
-                "hot_tag_denylist", "watch_keywords", "media_blacklist", "rss_promo_keywords"):
+                "hot_tag_denylist", "watch_keywords", "media_blacklist", "rss_promo_keywords",
+                "rss_synonym_context"):
         if key not in config:
             continue
         require(isinstance(config[key], list), key)
@@ -213,7 +223,7 @@ def validate_config(config):
             if key == "rss_feeds":
                 require(type(item.get("require_info_or_hot", False)) is bool,
                         field + ".require_info_or_hot")
-                for list_key in ("route_keywords", "promo_keywords"):
+                for list_key in ("route_keywords", "promo_keywords", "route_synonyms", "synonym_context"):
                     if list_key in item:
                         values = item[list_key]
                         require(isinstance(values, list) and all(
@@ -264,7 +274,7 @@ def normalize_rss_feeds(raw_feeds: Any) -> list[dict[str, Any]]:
                     "url": url,
                     "require_info_or_hot": bool(item.get("require_info_or_hot", False)),
                     **{k: item[k] for k in ("max_article_age_days", "route_keywords",
-                                            "promo_keywords", "when", "noise_filter")
+                                            "promo_keywords", "route_synonyms", "synonym_context", "when", "noise_filter")
                        if k in item},
                 }
             )

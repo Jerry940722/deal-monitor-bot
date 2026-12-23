@@ -61,6 +61,8 @@ def parse_feed_xml(
     base_url: str = "",
     route_keywords: tuple[str, ...] = (),
     promo_keywords: tuple[str, ...] = (),
+    route_synonyms: tuple[str, ...] = (),
+    synonym_context: tuple[str, ...] = (),
 ) -> list[Article]:
     """解析一份 RSS / Atom XML，回傳文章清單（由舊到新）。"""
     root = ET.fromstring(xml_text)
@@ -110,6 +112,8 @@ def parse_feed_xml(
                 publisher=publisher,
                 route_keywords=tuple(route_keywords),
                 promo_keywords=tuple(promo_keywords),
+                route_synonyms=tuple(route_synonyms),
+                synonym_context=tuple(synonym_context),
             )
         )
     # feed 通常是新到舊，反轉成舊到新，通知順序比較自然

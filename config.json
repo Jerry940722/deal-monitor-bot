@@ -63,6 +63,9 @@
   "weekly_summary_weekday": 0,
   "weekly_summary_hour": 9,
   "activity_retention_days": 14,
+  "deal_links_enabled": true,
+  "deadline_reminder_enabled": true,
+  "deadline_reminder_hour": 8,
   "rss_feeds": [
     {
       "name": "機票促銷｜札幌",
@@ -72,6 +75,9 @@
       "noise_filter": true,
       "route_keywords": [
         "札幌"
+      ],
+      "route_synonyms": [
+        "北海道"
       ]
     },
     {
@@ -82,6 +88,31 @@
       "noise_filter": true,
       "route_keywords": [
         "首爾"
+      ],
+      "route_synonyms": [
+        "仁川"
+      ]
+    },
+    {
+      "name": "機票促銷｜北海道",
+      "url": "https://news.google.com/rss/search?q=%E5%8F%B0%E5%8C%97%20%E5%8C%97%E6%B5%B7%E9%81%93%20%E6%A9%9F%E7%A5%A8%20%E5%84%AA%E6%83%A0&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+      "require_info_or_hot": false,
+      "when": "7d",
+      "noise_filter": true,
+      "route_keywords": [],
+      "route_synonyms": [
+        "北海道"
+      ]
+    },
+    {
+      "name": "機票促銷｜仁川",
+      "url": "https://news.google.com/rss/search?q=%E5%8F%B0%E5%8C%97%20%E4%BB%81%E5%B7%9D%20%E6%A9%9F%E7%A5%A8%20%E5%84%AA%E6%83%A0&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+      "require_info_or_hot": false,
+      "when": "7d",
+      "noise_filter": true,
+      "route_keywords": [],
+      "route_synonyms": [
+        "仁川"
       ]
     },
     {

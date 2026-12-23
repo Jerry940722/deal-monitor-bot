@@ -28,7 +28,7 @@ from __future__ import annotations
 import argparse
 import re
 from collections import Counter
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import quote, unquote_plus, urlsplit, urlunsplit
 
@@ -49,6 +49,7 @@ from deal_monitor.config import (
 )
 from deal_monitor.filters import evaluate
 from deal_monitor.history import SentHistory
+from deal_monitor.links import extract_deal_links
 from deal_monitor.models import Article
 from deal_monitor.quiet_hours import in_quiet_hours
 from deal_monitor.notifiers import (
@@ -57,6 +58,7 @@ from deal_monitor.notifiers import (
 from deal_monitor.price_watch import PriceState, check_price_watches
 from deal_monitor.sources.ptt import (
     PTT_BASE, PartialPttSnapshot, board_source_name, fetch_ptt_articles, make_excerpt, parse_post_body,
+    parse_post_links_text,
 )
 from deal_monitor.sources.rss import parse_feed_xml
 from deal_monitor.http_client import fetch_text
@@ -154,12 +156,15 @@ def build_sources(config: dict[str, Any], fetch=None) -> list[tuple[str, SourceF
     for feed in feeds:
         noise = bool(feed.get("noise_filter", False))
         route = tuple(feed.get("route_keywords", ()))
+        synonyms = tuple(feed.get("route_synonyms", ()))
+        synonym_context = tuple(feed.get("synonym_context") or config.get("rss_synonym_context", ())) if synonyms else ()
         promo = tuple(feed.get("promo_keywords") or config.get("rss_promo_keywords", ())) if noise else ()
 
         def fetch_one(feed=feed, route=route, promo=promo) -> list[Article]:
             request_url = add_when_operator(feed["url"], feed.get("when"))
             return parse_feed_xml(fetch(request_url), feed["name"], feed["require_info_or_hot"],
-                                  base_url=feed["url"], route_keywords=route, promo_keywords=promo)
+                                  base_url=feed["url"], route_keywords=route, promo_keywords=promo,
+                                  route_synonyms=synonyms, synonym_context=synonym_context)
 
         feed_id = sha256(feed["url"].encode()).hexdigest()
         sources.append((f"RSS:{feed_id}", fetch_one))
@@ -505,6 +510,7 @@ def run(
     quiet_now = in_quiet_hours(now, config["quiet_hours"])
     daily_limit = config["daily_notification_limit"]
     deferred_counts: Counter = Counter()
+    reminders_sent = 0
     history.prune(now, title_days)
     detail = fetch_detail if fetch_detail is not None else (budgeted_fetch if configured else None)
     blocked: Counter = Counter()
@@ -579,10 +585,17 @@ def run(
         if (config["fetch_post_body"] and detail is not None and can_send()
                 and article.url.startswith(PTT_BASE)):
             body_attempts += 1
+            links_text = ""
             try:
-                body = parse_post_body(detail(article.url, headers={"Cookie": "over18=1"}))
+                page = detail(article.url, headers={"Cookie": "over18=1"})
+                body = parse_post_body(page)
+                if config["deal_links_enabled"]:
+                    links_text = parse_post_links_text(page)
             except Exception:  # noqa: BLE001 - 內文抓不到不影響通知
                 body = ""
+            if links_text:
+                # 優惠連結：只取內文裡真的有的連結（圖片、PTT 站內、簽名檔已排除）；沒有就不顯示
+                article.deal_links = extract_deal_links(links_text)
             if body:
                 body_ok += 1
                 article.excerpt = make_excerpt(body)
@@ -603,10 +616,37 @@ def run(
                 sent_fingerprints.add(fingerprint)
             if not dry_run:
                 history.add(url)
+                # 到期提醒：只登記「即時級」且有明確截止日、而且截止前一天還在未來的優惠
+                if (config["deadline_reminder_enabled"] and article.tier == "urgent" and article.deadline
+                        and article.deadline - timedelta(days=1) > today):
+                    history.add_reminder(url, article.title, article.deadline.isoformat(),
+                                         article.deal_links[0].url if article.deal_links else "")
                 history.remember_title(fingerprint, now)
                 history.digest_pending = [i for i in history.digest_pending if i["url"] != url]
                 for key, _, _ in entries:
                     history.window_processed[key].add(url)
+                history.save()
+
+    # 到期提醒：即時級優惠截止前一天（或截止當天，若前一天漏掉）合併成一則文字提醒；送出後才標記。
+    if (config["deadline_reminder_enabled"] and not dry_run and not quiet_now
+            and now.hour >= config["deadline_reminder_hour"]):
+        due = [r for r in history.reminders if not r.get("reminded")
+               and date.fromisoformat(r["deadline"]) - timedelta(days=1) <= today <= date.fromisoformat(r["deadline"])]
+        if due and notice_targets() and can_send():
+            shown = due[:5]
+            lines = [f"⏰【優惠即將截止】{len(due)} 則"]
+            for item in shown:
+                days_left = (date.fromisoformat(item["deadline"]) - today).days
+                lines.append(f"• {'明天' if days_left == 1 else '今天'}截止（{item['deadline']}）｜{item['title'][:60]}")
+                if item.get("link"):
+                    lines.append(f"  🎁 {item['link']}")
+                lines.append(f"  🔗 {item['url']}")
+            if len(due) > len(shown):
+                lines.append(f"另有 {len(due) - len(shown)} 則，下一輪補提醒。")
+            if send_notice("\n".join(lines)):
+                for item in shown:
+                    item["reminded"] = True
+                reminders_sent = len(shown)
                 history.save()
 
     # 每日彙總：每天一次，晚於 digest_hour（台北時間）才送；送失敗下一輪再試，24 小時後過期。
@@ -671,6 +711,8 @@ def run(
         for pushes, title, source in near_miss[:10]:
             print(f"  - 推 {pushes}｜{title[:60]}（{source}）")
     print(f"彙總：新增待彙總 {digest_queued}，本輪送出 {digest_sent}，待彙總 {len(history.digest_pending)}")
+    if reminders_sent:
+        print(f"⏰ 到期提醒已送出 {reminders_sent} 則")
     if deferred_counts:
         print("⏳ 延後到每日彙總：" + "，".join(f"{k} {v}" for k, v in deferred_counts.items()))
     if body_attempts:

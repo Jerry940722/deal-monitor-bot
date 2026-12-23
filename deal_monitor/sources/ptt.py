@@ -317,21 +317,37 @@ class _PostBodyParser(HTMLParser):
         self.parts.append(data)
 
 
-def parse_post_body(html_text: str, max_chars: int = 3000) -> str:
-    """回傳 PTT 文章內文純文字（最多 max_chars）；解析不到就回傳空字串。"""
+def _post_lines(html_text: str) -> list[str]:
     parser = _PostBodyParser()
     parser.feed(html_text)
     text = "".join(parser.parts).replace("\r", "")
-    lines = [" ".join(line.split()) for line in text.split("\n")]
+    return [" ".join(line.split()) for line in text.split("\n")]
+
+
+def parse_post_body(html_text: str, max_chars: int = 3000) -> str:
+    """回傳 PTT 文章內文純文字（最多 max_chars）；解析不到就回傳空字串。"""
+    lines = _post_lines(html_text)
     # 簽名檔分隔線「--」不是內容
     return "\n".join(line for line in lines if line and line != "--")[:max_chars]
 
 
+def parse_post_links_text(html_text: str, max_chars: int = 8000) -> str:
+    """供抽優惠連結用的內文：只取第一條「--」（簽名檔分隔線）之前，並略過「: 」開頭的引言行。"""
+    kept: list[str] = []
+    for line in _post_lines(html_text):
+        if line == "--":
+            break
+        if line and not line.startswith((": ", "※ 引述")):
+            kept.append(line)
+    return "\n".join(kept)[:max_chars]
+
+
 def make_excerpt(body: str, max_chars: int = 200) -> str:
-    """內文前幾行當摘要；純網址的行略過。"""
+    """內文前幾行當摘要；網址一律不放進摘要（優惠連結另外顯示，避免圖片與簽名檔連結混進來）。"""
     kept: list[str] = []
     for line in body.splitlines():
-        if line.startswith(("http://", "https://")) and " " not in line:
+        line = " ".join(re.sub(r"https?://[^\s\u0080-\U0010ffff]+", "", line).split())
+        if not line:
             continue
         kept.append(line)
         if len(" ".join(kept)) >= max_chars:

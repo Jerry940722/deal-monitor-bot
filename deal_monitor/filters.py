@@ -72,12 +72,20 @@ def evaluate(article: Article, config: dict[str, Any]) -> Decision:
     publisher = article.publisher.casefold()
     if publisher and any(m.casefold() in publisher for m in config.get("media_blacklist", []) if m):
         return Decision(False, blocked="媒體黑名單")
-    if article.route_keywords and not matched_keywords(article.title, article.route_keywords):
-        return Decision(False, blocked="RSS 無路線詞")
+    synonym_hit: list[str] = []
+    if article.route_keywords or article.route_synonyms:
+        direct = matched_keywords(article.title, article.route_keywords) if article.route_keywords else []
+        # 同義詞（北海道、仁川…）比較泛，必須同時出現情境詞（機票、航班…）才算命中，避免旅遊新聞混進來
+        if article.route_synonyms and not direct and matched_keywords(article.title, article.synonym_context):
+            synonym_hit = matched_keywords(article.title, article.route_synonyms)
+        if not direct and not synonym_hit:
+            return Decision(False, blocked="RSS 無路線詞")
     if article.promo_keywords and not matched_keywords(article.title, article.promo_keywords):
         return Decision(False, blocked="RSS 無促銷詞")
 
     reasons: list[str] = []
+    if synonym_hit:
+        reasons.append("路線同義詞：" + "、".join(synonym_hit))
     vip = matched_keywords(article.title, config.get("vip_keywords", []))
     watch = matched_keywords(article.title, config.get("watch_keywords", []))
     if vip:

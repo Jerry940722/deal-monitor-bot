@@ -18,8 +18,16 @@ initialized 用來分辨「第一次執行」：第一次執行時只把目前�
 from __future__ import annotations
 
 import json
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
+
+
+def _is_iso_date(text: str) -> bool:
+    try:
+        date.fromisoformat(text)
+    except ValueError:
+        return False
+    return True
 
 
 class SentHistory:
@@ -39,6 +47,7 @@ class SentHistory:
         self.daily_counts: dict[str, int] = {}  # 日期 → 當天已推播則數（每日上限用）
         self.last_weekly: str = ""  # 最近一次送出每週摘要的 ISO 週（例如 2026-W52）
         self.config_alert: str = ""  # 目前已告警過的設定錯誤原因；空字串 = 設定正常
+        self.reminders: list[dict] = []  # 待到期提醒的即時級優惠（截止日前一天提醒一次）
         self.urls: list[str] = []
         self._url_set: set[str] = set()
         self._load()
@@ -106,6 +115,12 @@ class SentHistory:
             value = data.get(field, "")
             require(isinstance(value, str), field)
             setattr(self, field, value)
+        reminders = data.get("reminders", [])
+        require(isinstance(reminders, list) and len(reminders) <= 200 and all(
+            isinstance(r, dict) and all(isinstance(r.get(k), str) and r[k] for k in ("url", "title", "deadline"))
+            and isinstance(r.get("reminded", False), bool) and isinstance(r.get("link", ""), str)
+            and _is_iso_date(r["deadline"]) for r in reminders), "reminders")
+        self.reminders = reminders
         self.urls = list(dict.fromkeys(data["urls"]))[-self.limit:]
         self._url_set = set(self.urls)
 
@@ -144,6 +159,7 @@ class SentHistory:
             "daily_counts": self.daily_counts,
             "last_weekly": self.last_weekly,
             "config_alert": self.config_alert,
+            "reminders": self.reminders,
             "initialized": self.initialized,
             "baselined_sources": sorted(self.baselined_sources),
             "urls": self.urls[-self.limit :],
@@ -175,9 +191,16 @@ class SentHistory:
         self.digest_pending = [i for i in self.digest_pending if alive(i["added_at"], 24)][-100:]
         cutoff = (now - timedelta(days=3)).date().isoformat()
         self.daily_counts = {k: v for k, v in self.daily_counts.items() if k >= cutoff}
+        today = now.date().isoformat()
+        self.reminders = [r for r in self.reminders if r["deadline"] >= today][-50:]  # 截止日已過就不用再提醒
         self.digest_seen = {k: v for k, v in self.digest_seen.items() if alive(v, 48)}
         if len(self.digest_seen) > 300:
             self.digest_seen = dict(sorted(self.digest_seen.items(), key=lambda kv: kv[1])[-300:])
+
+    def add_reminder(self, url: str, title: str, deadline: str, link: str = "") -> None:
+        """登記一則到期提醒；同網址不重複登記。"""
+        if all(r["url"] != url for r in self.reminders):
+            self.reminders.append({"url": url, "title": title, "deadline": deadline, "link": link, "reminded": False})
 
     def title_recent(self, fingerprint: str) -> bool:
         return fingerprint in self.title_fingerprints

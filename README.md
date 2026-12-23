@@ -579,3 +579,45 @@ GitHub 自己的 `schedule` 是「盡力而為」，可能延遲甚至漏跑。�
 | `DISCORD_WEBHOOK_URL_URGENT`（Secret） | 即時通知改送第二個 webhook | 全部走原頻道 |
 | `HEARTBEAT_URL`（Secret） | 每輪正常結束後 ping，供外部偵測停擺 | 略過 |
 | `STATE_SQUASH_ENABLED`（Variable，值 `true`） | 開啟 state 分支每月壓縮 | 不壓縮 |
+
+
+---
+
+# 優惠連結、到期提醒與機票同義詞
+
+## 優惠連結（`deal_links_enabled`，預設開）
+
+PTT 文章通過篩選後，機器人會抓一次內文（`fetch_post_body` 開著才有效），把裡面真正的優惠連結放進通知：
+
+- Discord embed 多一個「🎁 優惠連結」欄位（遮罩連結，顯示類型與網域），貼文連結「🔗 原文」照舊保留；純文字備援與 Telegram／ntfy 訊息也會列出，並維持最後一行是原文連結。
+- 一篇最多 3 個，優先順序：活動／領券頁 > 商品頁 > 其他，同級依出現順序。商品頁認得 momo、蝦皮、酷澎、PChome 的網址格式。
+- 會排除：圖片（imgur 等圖床、`.jpg`／`.png`…）、PTT 站內連結、簽名檔（第一條「--」之後）、引言行。縮網址（bit.ly、reurl.cc、ppt.cc…）保留，標示「（縮網址）」，因為看不出真正目的地。
+- 內文沒有可用連結時整個欄位不出現；不會用搜尋連結或猜測的網址充數。RSS 來源維持原文連結，不抽內文。
+- 摘要（📝）現在不再包含網址，連結一律在優惠連結欄位。
+- 分類是用網址與前後文字判斷的規則，不保證每次正確；判斷不出來的歸「其他」。
+
+## 到期提醒（`deadline_reminder_enabled`，預設開）
+
+- 登記條件：已成功推播、屬於即時級（VIP、關注關鍵字、推文數達 `urgent_push_threshold`），而且標題或內文有**明確**截止日、截止前一天還在未來。解析不確定、或當天／隔天就截止的不登記。延後到彙總的一般文章不會登記。
+- 提醒：截止前一天台北時間 `deadline_reminder_hour`（預設 8）點之後的第一輪，把當天到期的合併成**一則**文字（最多列 5 則，其餘下一輪補），含標題、原文連結與第一個優惠連結。前一天漏掉的話，截止當天補提醒一次。安靜時段內不送。
+- 送出後才標記已提醒；送失敗下一輪重試。截止日過後自動清除。提醒訊息走一般通知管道（預設 webhook）。
+- 目前**沒有**「我點開過」的條件，因為 Discord Webhook 看不到點擊；見下方回饋迴路評估。
+
+## RSS 路線同義詞
+
+feed 可加 `route_synonyms`（例如 `["北海道"]`）與選填的 `synonym_context`（預設用 `rss_synonym_context`：機票、航班、航空、航線、直飛、票價、來回、廉航…）：
+
+- 標題含原本的 `route_keywords` → 照舊通過。
+- 標題含同義詞，**而且**含任一情境詞 → 也通過，理由會寫「路線同義詞：北海道」。只有同義詞、沒有情境詞（旅遊新聞、飯店、天氣）仍然擋下。
+- 促銷詞條件（`rss_promo_keywords` 或 feed 的 `promo_keywords`）完全不變。
+- 範例設定：札幌 feed 加「北海道」、首爾 feed 加「仁川」，另外新增兩個 feed「機票促銷｜北海道」「機票促銷｜仁川」（查詢字串用一般的空白 AND，不用 OR 語法）。新 feed 第一次執行只會建立基準、不會洗版。想關掉就刪除這兩個 feed 或移除 `route_synonyms`。
+- 同義詞命中的文章分級為一般（不是即時），`watch_keywords` 沒有改。
+
+## 本版新增的設定欄位
+
+| 欄位 | 預設 | 說明 |
+| --- | --- | --- |
+| `deal_links_enabled` | true | 抽優惠連結 |
+| `deadline_reminder_enabled`／`deadline_reminder_hour` | true／8 | 到期提醒 |
+| `rss_synonym_context` | 機票、航班、航空… | 同義詞要同時出現的情境詞 |
+| feed 的 `route_synonyms`／`synonym_context` | 無 | 每個 RSS feed 的路線同義詞 |
