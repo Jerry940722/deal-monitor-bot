@@ -1,0 +1,52 @@
+name: state 分支壓縮（選配，預設關閉）
+
+# 說明：state 分支每輪都有 commit，久了歷史會很長。這個 workflow 把它壓成單一 commit。
+# 壓縮會改寫 state 分支歷史，所以：
+# - 排程只有在你建立 repo 變數 STATE_SQUASH_ENABLED=true 時才會執行（預設沒有這個變數 = 關閉）；
+# - 手動執行必須在 confirm 欄位輸入 SQUASH；
+# - 壓縮前一定先把目前的 state 備份成 state-backup-日期 分支，出事可以還原。
+on:
+  schedule:
+    - cron: "17 19 1 * *"
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "輸入 SQUASH 才會執行（會改寫 state 分支歷史，執行前自動備份）"
+        required: true
+        default: ""
+
+permissions:
+  contents: write
+
+# 與主監控共用同一個 group，避免壓縮的同時機器人正在寫狀態檔
+concurrency:
+  group: deal-monitor
+  cancel-in-progress: false
+
+jobs:
+  squash:
+    if: ${{ (github.event_name == 'schedule' && vars.STATE_SQUASH_ENABLED == 'true') || (github.event_name == 'workflow_dispatch' && inputs.confirm == 'SQUASH') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 下載 state 分支
+        uses: actions/checkout@v4
+        with:
+          ref: state
+          fetch-depth: 0
+
+      - name: 先備份，再壓縮成單一 commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          old="$(git rev-parse HEAD)"
+          backup="state-backup-$(date -u +%Y%m%d)"
+          # 備份分支已存在時這行會失敗，整個流程停止，不會壓縮
+          git push origin "HEAD:refs/heads/$backup"
+          git checkout --orphan state-squashed
+          git add -A
+          git commit -m "chore: 壓縮 state 歷史（備份：$backup）[skip ci]"
+          # 只在遠端 state 仍是剛才備份的那個 commit 時才覆蓋，避免蓋掉別人剛推的內容
+          git push --force-with-lease="state:$old" origin state-squashed:state
+          echo "已壓縮；備份分支：$backup"
