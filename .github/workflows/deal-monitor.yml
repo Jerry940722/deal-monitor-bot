@@ -44,12 +44,38 @@ jobs:
         with:
           python-version: "3.11"
 
+      # 狀態檔（sent_history.json／price_state.json）放在獨立的 state 分支，
+      # 不再每 15 分鐘污染 main 的 commit 歷史，也不會和你自己推 main 的程式碼互相衝突。
+      # 第一次執行時 state 分支還不存在：程式會從 main 根目錄的舊狀態檔完整遷移，不會洗版。
+      - name: 準備狀態分支（state）
+        run: |
+          STATE_DIR="$RUNNER_TEMP/state"
+          rc=0
+          git ls-remote --exit-code --heads origin state >/dev/null 2>&1 || rc=$?
+          if [ "$rc" -eq 0 ]; then
+            git fetch --depth=1 origin state
+            git worktree add -B state "$STATE_DIR" FETCH_HEAD
+          elif [ "$rc" -eq 2 ]; then
+            echo "state 分支尚未建立，本輪會建立它並遷移舊狀態檔。"
+            git worktree add --detach "$STATE_DIR"
+            git -C "$STATE_DIR" checkout --orphan state
+            git -C "$STATE_DIR" rm -rfq .
+          else
+            # 連線等其他錯誤：停止，避免誤判成「沒有 state 分支」而用舊資料重複推播
+            echo "::error::無法查詢遠端 state 分支（git ls-remote 代碼 $rc），本輪停止。"
+            exit 1
+          fi
+          echo "STATE_DIR=$STATE_DIR" >> "$GITHUB_ENV"
+
       # 本專案只用 Python 標準函式庫，不需要 pip install 任何套件
       - name: 執行監控機器人
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          # 選配：沒設定這兩個 Secret 時值為空字串，程式會自動略過。
+          DISCORD_WEBHOOK_URL_URGENT: ${{ secrets.DISCORD_WEBHOOK_URL_URGENT }}
+          HEARTBEAT_URL: ${{ secrets.HEARTBEAT_URL }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           SEND_TEST_MESSAGE: ${{ inputs.send_test_message }}
           DRY_RUN: ${{ inputs.dry_run }}
@@ -67,18 +93,32 @@ jobs:
           fi
           exit "$status"
 
-      - name: 把已推播/價格紀錄 commit 回儲存庫（防重複推播）
+      - name: 把狀態檔 commit 到 state 分支（防重複推播）
         if: ${{ !cancelled() }}
         run: |
+          [ -n "${STATE_DIR:-}" ] || { echo "沒有狀態目錄，略過。"; exit 0; }
+          cd "$STATE_DIR"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for state in sent_history.json price_state.json; do
             if [ -f "$state" ]; then git add -- "$state"; fi
           done
           if git diff --cached --quiet; then
-            echo "紀錄檔沒有變更，不需要 commit。"
-          else
-            git commit -m "chore: 更新已推播紀錄 [skip ci]"
-            git pull --rebase origin "${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+            echo "狀態檔沒有變更，不需要 commit。"
+            exit 0
           fi
+          git commit -m "chore: 更新狀態檔 [skip ci]"
+          # 推送失敗（例如遠端剛好有新 commit）時重試最多 3 次；不使用 force push。
+          for attempt in 1 2 3; do
+            if git push origin HEAD:refs/heads/state; then
+              echo "狀態檔已推送到 state 分支。"
+              exit 0
+            fi
+            echo "推送失敗（第 $attempt 次），重新同步後重試。"
+            if git fetch --depth=1 origin state; then
+              git rebase FETCH_HEAD || git rebase --abort
+            fi
+            sleep $((attempt * 3))
+          done
+          echo "::error::狀態檔無法推送到 state 分支；下一輪可能重複推播本輪已送出的優惠。"
+          exit 1
