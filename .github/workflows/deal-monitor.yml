@@ -100,9 +100,11 @@ jobs:
           cd "$STATE_DIR"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for state in sent_history.json price_state.json; do
+          # 狀態檔、上一份有效設定、每日活動紀錄（activity/，含自動清理造成的刪除）
+          for state in sent_history.json price_state.json last_good_config.json; do
             if [ -f "$state" ]; then git add -- "$state"; fi
           done
+          if [ -d activity ]; then git add -A -- activity; fi
           if git diff --cached --quiet; then
             echo "狀態檔沒有變更，不需要 commit。"
             exit 0
