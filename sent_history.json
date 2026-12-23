@@ -65,7 +65,7 @@
       "alerted": false
     },
     "RSS:9a04e16313b4433391ec05c000db151be3f508d647378ac5c270f18b18698cbb": {
-      "failures": 0,
+      "failures": 1,
       "alerted": false
     },
     "RSS:a16ba3a9e791e557de1ae0686f9e8fbed79545852037e833ae9250bb740c557c": {
@@ -83,20 +83,11 @@
     "c69ab81ad702b0c5": "2026-12-23T19:30:43.092448+08:00",
     "4a78f5e6ca7eab23": "2026-12-23T20:30:43.281254+08:00"
   },
-  "digest_pending": [
-    {
-      "url": "https://www.ptt.cc/bbs/MobilePay/M.1797930694.A.41E.html",
-      "title": "Re: [優惠] 台企銀 地價稅",
-      "source": "PTT MobilePay 行動支付板",
-      "topic": "行動支付",
-      "push": 10,
-      "added_at": "2026-12-23T16:23:34.306424+08:00"
-    }
-  ],
+  "digest_pending": [],
   "digest_seen": {
     "https://www.ptt.cc/bbs/MobilePay/M.1797930694.A.41E.html": "2026-12-23T16:23:34.306424+08:00"
   },
-  "last_digest_date": "",
+  "last_digest_date": "2026-12-23",
   "daily_counts": {
     "2026-12-23": 5
   },
