@@ -13,6 +13,7 @@ LINE Messaging API 要建官方帳號、免費額度每月 200 則，設定較�
 
 from __future__ import annotations
 
+import html
 import json
 import math
 import time
@@ -189,7 +190,8 @@ def build_discord_embed_payload(article: Article, config: dict[str, Any], summar
     text = summary or article.excerpt
     if text and not info:
         embed["description"] = _crop(text, 600)
-    content = header + (f" {article.topic}" if article.topic else "")
+    # 手機鎖屏／通知列預覽只看得到 content：帶上標題前 80 字，不必點開就知道是什麼
+    content = header + (f" {article.topic}" if article.topic else "") + " " + _crop(article.title, 80)
     return {"content": content, "embeds": [embed], "allowed_mentions": {"parse": []}}
 
 
@@ -265,6 +267,8 @@ class Channel:
     send_test: Callable[[], None]
     # 每日彙總（選配；沒有就略過這個管道）
     send_digest: Callable[[list[dict[str, Any]]], None] | None = None
+    # 一般文字通知（健康告警、設定錯誤、每週摘要用）；沒有就不會收到這些通知
+    send_text: Callable[[str], None] | None = None
 
 
 def build_channels(
@@ -290,6 +294,9 @@ def build_channels(
                 send_test=lambda: send_telegram_message(
                     bot_token, chat_id, format_test_message(), timeout=remaining_timeout(20)
                 ),
+                send_text=lambda text: send_telegram_message(
+                    bot_token, chat_id, html.escape(text), timeout=remaining_timeout(20)
+                ),
             )
         )
 
@@ -305,6 +312,7 @@ def build_channels(
                     article, config, summary,
                 ),
                 send_digest=lambda items: send_discord_digest(discord_webhook_url, items),
+                send_text=lambda text: send_discord_message(discord_webhook_url, text),
                 send_test=lambda: send_discord_message(
                     discord_webhook_url, format_plain_test_message()
                 ),
@@ -331,6 +339,9 @@ def build_channels(
                     title="✅【測試通知】全優惠即時監控機器人",
                     message=format_plain_test_message(),
                     server=ntfy_server,
+                ),
+                send_text=lambda text: send_ntfy_message(
+                    ntfy_topic, title=text.splitlines()[0][:80], message=text, server=ntfy_server,
                 ),
             )
         )

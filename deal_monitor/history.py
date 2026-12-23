@@ -36,6 +36,9 @@ class SentHistory:
         self.digest_pending: list[dict] = []  # 待彙總文章（24 小時過期）
         self.digest_seen: dict[str, str] = {}  # 已進過彙總的網址 → 時間，避免隔天重複進
         self.last_digest_date: str = ""
+        self.daily_counts: dict[str, int] = {}  # 日期 → 當天已推播則數（每日上限用）
+        self.last_weekly: str = ""  # 最近一次送出每週摘要的 ISO 週（例如 2026-W52）
+        self.config_alert: str = ""  # 目前已告警過的設定錯誤原因；空字串 = 設定正常
         self.urls: list[str] = []
         self._url_set: set[str] = set()
         self._load()
@@ -95,6 +98,14 @@ class SentHistory:
         last = data.get("last_digest_date", "")
         require(isinstance(last, str), "last_digest_date")
         self.last_digest_date = last
+        counts = data.get("daily_counts", {})
+        require(isinstance(counts, dict) and all(isinstance(k, str) and type(v) is int and v >= 0
+                                                 for k, v in counts.items()), "daily_counts")
+        self.daily_counts = counts
+        for field in ("last_weekly", "config_alert"):
+            value = data.get(field, "")
+            require(isinstance(value, str), field)
+            setattr(self, field, value)
         self.urls = list(dict.fromkeys(data["urls"]))[-self.limit:]
         self._url_set = set(self.urls)
 
@@ -130,6 +141,9 @@ class SentHistory:
             "digest_pending": self.digest_pending,
             "digest_seen": self.digest_seen,
             "last_digest_date": self.last_digest_date,
+            "daily_counts": self.daily_counts,
+            "last_weekly": self.last_weekly,
+            "config_alert": self.config_alert,
             "initialized": self.initialized,
             "baselined_sources": sorted(self.baselined_sources),
             "urls": self.urls[-self.limit :],
@@ -159,6 +173,8 @@ class SentHistory:
             newest = sorted(self.title_fingerprints.items(), key=lambda kv: kv[1])[-2000:]
             self.title_fingerprints = dict(newest)
         self.digest_pending = [i for i in self.digest_pending if alive(i["added_at"], 24)][-100:]
+        cutoff = (now - timedelta(days=3)).date().isoformat()
+        self.daily_counts = {k: v for k, v in self.daily_counts.items() if k >= cutoff}
         self.digest_seen = {k: v for k, v in self.digest_seen.items() if alive(v, 48)}
         if len(self.digest_seen) > 300:
             self.digest_seen = dict(sorted(self.digest_seen.items(), key=lambda kv: kv[1])[-300:])

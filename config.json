@@ -53,6 +53,16 @@
   "digest_hour": 21,
   "title_dedupe_days": 3,
   "fetch_post_body": true,
+  "daily_notification_limit": 150,
+  "quiet_hours": {
+    "enabled": true,
+    "start": "00:00",
+    "end": "07:00"
+  },
+  "weekly_summary_enabled": true,
+  "weekly_summary_weekday": 0,
+  "weekly_summary_hour": 9,
+  "activity_retention_days": 14,
   "rss_feeds": [
     {
       "name": "機票促銷｜札幌",

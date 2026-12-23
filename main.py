@@ -42,10 +42,15 @@ from time import monotonic
 from typing import Any, Callable
 
 from deal_monitor.ai_summary import summarize_with_ai
-from deal_monitor.config import load_config, normalize_ptt_boards, normalize_rss_feeds
+from deal_monitor.activity import ActivityLog, read_recent, summarize_week
+from deal_monitor.config import (
+    DEFAULT_CONFIG, load_config, load_last_good_config, normalize_ptt_boards, normalize_rss_feeds,
+    save_last_good_config,
+)
 from deal_monitor.filters import evaluate
 from deal_monitor.history import SentHistory
 from deal_monitor.models import Article
+from deal_monitor.quiet_hours import in_quiet_hours
 from deal_monitor.notifiers import (
     Channel, DeliveryError, _deadline, build_channels, send_discord_message,
 )
@@ -181,14 +186,26 @@ def run(
     legacy_history_path: str | None = None,
     legacy_price_state_path: str | None = None,
     fetch_detail: Callable[..., str] | None = None,
+    last_good_config_path: str | None = None,
+    activity_dir: str | None = None,
 ) -> int:
     """執行一次監控；回傳退出碼（0 成功、1 失敗、2 降級）。"""
     started = monotonic()
+    # 設定檔壞掉不能讓整輪停擺：沿用上一份有效設定（沒有就用內建預設），並在後面告警。
+    config_problem = ""
+    config_fallback = ""
     try:
         config = load_config(config_path)
     except ValueError as exc:
-        print(f"設定錯誤：{exc}")
-        return 1
+        config_problem = str(exc)  # 只含欄位路徑，不含網址等設定值
+        print(f"設定錯誤：{config_problem}")
+        config = load_last_good_config(last_good_config_path)
+        if config is not None:
+            config_fallback = "沿用上一份有效設定"
+        else:
+            config = dict(DEFAULT_CONFIG)
+            config_fallback = "沒有上一份有效設定，改用程式內建預設"
+        print(f"⚠️ {config_fallback}，本輪照常執行。")
     run_budget = config["run_budget_seconds"]
     deadline = started + run_budget
     # 舊設定可能把總預算設得很短；仍至少保留半秒且最多採用指定抓取預算。
@@ -227,6 +244,7 @@ def run(
                     ),
                     send_test=lambda: sender(format_test_message()),
                     send_digest=lambda items: sender(format_digest_text(items)),
+                    send_text=lambda text: sender(text),
                 )
             ]
         else:
@@ -281,6 +299,8 @@ def run(
     except ValueError as exc:
         print(f"狀態錯誤：{exc}")
         return 1
+    if not config_problem and not dry_run:
+        save_last_good_config(last_good_config_path, config)
 
     configured = sources is None
     if sources is None:
@@ -307,6 +327,51 @@ def run(
 
     def can_send():
         return time_left() > 0 and attempts < config["max_notifications"]
+
+    activity = ActivityLog(activity_dir if not dry_run else None, now, config["activity_retention_days"])
+    body_attempts = body_ok = 0
+
+    def notice_targets():
+        """一般文字通知（健康告警、設定錯誤、每週摘要）送往所有已設定的管道。
+
+        Discord 沿用原本的 send_discord_message(webhook) 呼叫；其他管道用各自的 send_text。
+        """
+        targets = []
+        if discord_webhook_url:
+            targets.append(("Discord", lambda text: bounded_send(send_discord_message, discord_webhook_url, text)))
+        for channel in channels:
+            if channel.send_text is None or (channel.name == "Discord" and discord_webhook_url):
+                continue
+            targets.append((channel.name, lambda text, channel=channel: bounded_send(channel.send_text, text)))
+        return targets
+
+    def send_notice(text):
+        """送出一般通知；至少一個管道成功回傳 True，沒有管道回傳 None，全失敗回傳 False。"""
+        nonlocal attempts, send_errors
+        targets = notice_targets()
+        if not targets:
+            return None
+        attempts += 1
+        delivered = False
+        for name, deliver in targets:
+            try:
+                deliver(text)
+                delivered = True
+            except Exception as exc:  # noqa: BLE001
+                print(f"{name} 通知失敗：{delivery_error(exc)}")
+        if not delivered:
+            send_errors += 1
+        return delivered
+
+    # 設定錯誤告警：同一個錯誤只告警一次；修好後通知一次。
+    if not dry_run and config_problem and history.config_alert != config_problem:
+        if can_send() and send_notice(f"⚠️【設定檔錯誤】{config_problem}\n本輪{config_fallback}；請修正 config.json。"):
+            history.config_alert = config_problem
+            history.save()
+    elif not dry_run and not config_problem and history.config_alert:
+        if can_send() and send_notice("✅ 設定檔已恢復正常。"):
+            history.config_alert = ""
+            history.save()
 
     for name, fetch_source in sources:
         if fetch_time_left() <= 0:
@@ -382,7 +447,7 @@ def run(
     price_alerts = check_price_watches(watches, price_state, fetch=budgeted_fetch,
                                        can_start=lambda: fetch_time_left() > 0, report=report_price) if watches else []
 
-    # 告警也佔用發送額度；送達後才標記，以便下一輪補試告警。
+    # 健康告警送到所有已設定的管道；告警也佔用發送額度，任一管道送達後才標記，以便下一輪補試。
     if not dry_run:
         for key, item in metrics.items():
             if item["status"] == "deferred":
@@ -392,20 +457,15 @@ def run(
             health["failures"] = health["failures"] + 1 if bad else 0
             alert = bad and health["failures"] >= 3 and not health["alerted"]
             recovery = not bad and health["alerted"]
-            if not (alert or recovery) or not discord_webhook_url:
+            if not (alert or recovery) or not notice_targets():
                 continue
             if not can_send():
                 health_deferred += 1
                 continue
-            try:
-                attempts += 1
-                label = "連續失敗至少 3 輪" if alert else "已恢復"
-                bounded_send(send_discord_message, discord_webhook_url, f"來源 {key}：{label}")
+            label = "連續失敗至少 3 輪" if alert else "已恢復"
+            if send_notice(f"來源 {key}：{label}"):
                 health["alerted"] = alert
                 history.save()
-            except Exception as exc:
-                send_errors += 1
-                print(f"健康通知失敗：{delivery_error(exc)}")
 
     def send(article, summary, name):
         nonlocal attempts, skipped, send_errors
@@ -428,6 +488,10 @@ def run(
                 print(f"{channel.name} 通知失敗：{delivery_error(exc)}")
         if delivered:
             metrics[name]["sent"] += 1
+            counted_day = now.date().isoformat()
+            history.daily_counts[counted_day] = history.daily_counts.get(counted_day, 0) + 1
+            activity.add("sent", article, reasons=article.reasons, topic=article.topic,
+                         rule="價格提醒" if article.price_info else "")
         else:
             send_errors += 1
             metrics[name]["retry"] += 1
@@ -438,6 +502,9 @@ def run(
     today = now.date()
     title_days = config["title_dedupe_days"]
     digest_on = config["daily_digest_enabled"] and not dry_run
+    quiet_now = in_quiet_hours(now, config["quiet_hours"])
+    daily_limit = config["daily_notification_limit"]
+    deferred_counts: Counter = Counter()
     history.prune(now, title_days)
     detail = fetch_detail if fetch_detail is not None else (budgeted_fetch if configured else None)
     blocked: Counter = Counter()
@@ -457,6 +524,7 @@ def run(
         if not passing:
             first_article, first = decisions[0][2], decisions[0][3]
             blocked[first.blocked] += 1
+            activity.add("near_miss" if first.near_miss else "blocked", first_article, rule=first.blocked)
             if first.near_miss:
                 near_miss.append((first_article.push_count or 0, first_article.title, first_article.source))
                 queued = {item["url"] for item in history.digest_pending}
@@ -475,9 +543,34 @@ def run(
         fingerprint = title_fingerprint(article.title)
         if fingerprint and fingerprint in sent_fingerprints:
             duplicate_titles += 1  # 同輪重複：不標記已處理，首則失敗時其他網址還能遞補
+            activity.add("skipped", article, rule="重複標題（同輪）")
             continue
         if title_days and fingerprint and history.title_recent(fingerprint):
             duplicate_cross += 1
+            activity.add("skipped", article, rule="重複標題（跨輪）")
+            for key, _, _ in entries:
+                history.window_processed[key].add(url)
+            continue
+        # 安靜時段與每日上限：非即時通知改進每日彙總（需開啟彙總；即時通知不受影響）。
+        # 進彙總的文章視為「已處理」，不會之後又被當成新文章單獨推播一次。
+        defer_reason = ""
+        if digest_on and article.tier != "urgent":
+            if quiet_now:
+                defer_reason = "安靜時段"
+            elif daily_limit and history.daily_counts.get(today.isoformat(), 0) >= daily_limit:
+                defer_reason = "已達每日上限"
+        if defer_reason:
+            if url not in {item["url"] for item in history.digest_pending}:
+                history.digest_pending.append({
+                    "url": url, "title": article.title, "source": article.source,
+                    "topic": article.topic, "push": article.push_count,
+                    "added_at": now.isoformat(), "why": defer_reason,
+                })
+                digest_queued += 1
+            deferred_counts[defer_reason] += 1
+            if fingerprint:
+                sent_fingerprints.add(fingerprint)
+            activity.add("deferred", article, rule=defer_reason, reasons=article.reasons)
             for key, _, _ in entries:
                 history.window_processed[key].add(url)
             continue
@@ -485,16 +578,19 @@ def run(
         deadline_text = article.title + "\n" + (article.description if not article.publisher else "")
         if (config["fetch_post_body"] and detail is not None and can_send()
                 and article.url.startswith(PTT_BASE)):
+            body_attempts += 1
             try:
                 body = parse_post_body(detail(article.url, headers={"Cookie": "over18=1"}))
             except Exception:  # noqa: BLE001 - 內文抓不到不影響通知
                 body = ""
             if body:
+                body_ok += 1
                 article.excerpt = make_excerpt(body)
                 deadline_text += "\n" + body
         article.deadline = extract_deadline(deadline_text, today)
         if article.deadline is not None and article.deadline < today:
             deadline_expired += 1
+            activity.add("skipped", article, rule="截止日已過", reasons=[f"截止日 {article.deadline.isoformat()}"])
             for key, _, _ in entries:
                 history.window_processed[key].add(url)
             continue
@@ -514,7 +610,8 @@ def run(
                 history.save()
 
     # 每日彙總：每天一次，晚於 digest_hour（台北時間）才送；送失敗下一輪再試，24 小時後過期。
-    if digest_on and now.hour >= config["digest_hour"] and history.last_digest_date != today.isoformat():
+    if (digest_on and not quiet_now and now.hour >= config["digest_hour"]
+            and history.last_digest_date != today.isoformat()):
         waiting = [i for i in history.digest_pending if i["url"] not in history]
         waiting.sort(key=lambda i: i.get("push") or 0, reverse=True)
         items = waiting[: config["digest_max_items"]]
@@ -574,13 +671,42 @@ def run(
         for pushes, title, source in near_miss[:10]:
             print(f"  - 推 {pushes}｜{title[:60]}（{source}）")
     print(f"彙總：新增待彙總 {digest_queued}，本輪送出 {digest_sent}，待彙總 {len(history.digest_pending)}")
-    if not dry_run and (digest_queued or digest_sent or duplicate_cross or deadline_expired or history.digest_pending):
+    if deferred_counts:
+        print("⏳ 延後到每日彙總：" + "，".join(f"{k} {v}" for k, v in deferred_counts.items()))
+    if body_attempts:
+        rate = body_ok * 100 // body_attempts
+        body_line = f"PTT 內文抓取：嘗試 {body_attempts}，成功 {body_ok}（{rate}%），失敗 {body_attempts - body_ok}"
+        print("📄 " + body_line)
+        if body_attempts >= 3 and rate < 50:
+            print("⚠️ 內文抓取成功率偏低：PTT 頁面結構可能改版，或被限流；通知會照常發送，只是缺少摘要與期限判斷。")
+    else:
+        body_line = "PTT 內文抓取：本輪沒有需要抓取的文章"
+        print("📄 " + body_line)
+    # 活動紀錄整輪只寫一次；寫入失敗只警告。之後才送每週摘要，讓摘要包含本輪紀錄。
+    activity.flush()
+    iso_week = now.isocalendar()
+    week_key = f"{iso_week[0]}-W{iso_week[1]:02d}"
+    if (not dry_run and activity_dir and config["weekly_summary_enabled"]
+            and now.weekday() == config["weekly_summary_weekday"]
+            and now.hour >= config["weekly_summary_hour"] and history.last_weekly != week_key):
+        week_records = read_recent(activity_dir, now, 7)
+        if not week_records:
+            history.last_weekly = week_key  # 還沒有任何紀錄（剛部署）：略過本週，不每輪重試
+        elif can_send():
+            if send_notice(summarize_week(week_records, now)):
+                history.last_weekly = week_key
+                print("📊 每週摘要已送出")
+        else:
+            skipped += 1
+    if not dry_run:
         history.save()
     write_step_summary([
         "### 全優惠監控執行摘要",
         *[f"- {name}：{item['status']}，抓到 {item['fetched']}，送達 {item['sent']}，待重試 {item['retry']}"
           for name, item in metrics.items()],
         f"- 發送嘗試 {attempts}，通知失敗 {send_errors}，待重試 {retry_total}",
+        f"- {body_line}",
+        "- 延後到彙總：" + ("，".join(f"{k} {v}" for k, v in deferred_counts.items()) or "無"),
         f"- 過期 {age_counts['expired']}，重複標題 {duplicate_titles + duplicate_cross}，截止日已過 {deadline_expired}",
         "- 規則擋下：" + ("，".join(f"{k} {v}" for k, v in blocked.most_common()) or "無"),
     ])
@@ -588,6 +714,9 @@ def run(
     article_unavailable = bool(sources) and all(metrics[name]["status"] == "failed" for name, _ in sources)
     code = 1 if send_errors or article_unavailable or (metrics and all(
         item["status"] == "failed" for item in metrics.values())) else 2 if degraded or skipped or health_deferred else 0
+    # 設定檔有錯時，本輪雖然用備援設定跑完，仍回傳 1 讓 Actions 亮紅燈提醒你修正。
+    if config_problem:
+        code = 1
     # 選配 heartbeat：只有正常完成（0／2）才通報；失敗不影響退出碼。
     if heartbeat_url and not dry_run and code in (0, 2):
         try:
@@ -626,6 +755,9 @@ def main(argv: list[str] | None = None) -> int:
         # 切換到狀態目錄時，新位置沒有檔案就從舊位置（專案根目錄）遷移
         legacy_history_path="sent_history.json" if state_dir else None,
         legacy_price_state_path="price_state.json" if state_dir else None,
+        # 上一份有效設定與活動紀錄只在有狀態目錄（STATE_DIR）時啟用；沒設定時行為與舊版相同。
+        last_good_config_path=str(Path(state_dir) / "last_good_config.json") if state_dir else None,
+        activity_dir=str(Path(state_dir) / "activity") if state_dir else None,
         discord_urgent_webhook_url=os.environ.get("DISCORD_WEBHOOK_URL_URGENT", "").strip(),
         heartbeat_url=os.environ.get("HEARTBEAT_URL", "").strip(),
         dry_run=args.dry_run or env_bool("DRY_RUN"),

@@ -48,6 +48,8 @@ class SecondReviewTests(unittest.TestCase):
         state.save()
 
     def test_510_notifications_do_not_replay(self):
+        # 這個測試驗證 500 筆歷史不重推；一次 510 則遠超過每日上限，所以在安排階段關閉每日上限
+        self.write_config(max_notifications=600, daily_notification_limit=0)
         self.seed("板")
         articles = [Article(f"[情報] 商品 {i}", f"https://example.com/{i}", "板") for i in range(510)]
         sizes = []
@@ -236,9 +238,12 @@ class SecondReviewTests(unittest.TestCase):
             with contextlib.redirect_stdout(out):
                 result = main.run(config_path=str(self.config), history_path=str(self.history),
                                   price_state_path=str(self.prices), sender=self.sent.append)
-            self.assertEqual(result, 1)
-            fetch.assert_not_called()
-            build.assert_not_called()
+            self.assertEqual(result, 1)  # 設定有錯：本輪用備援設定跑完，但退出碼仍為 1
+            fetch.assert_not_called()  # 壞設定裡的網址一個都不會被請求
+            # P6：不再整輪停擺。改以沒有壞項目的備援設定建立來源（這裡是內建預設，沒有 RSS／價格項目）
+            build.assert_called_once()
+            self.assertEqual(build.call_args.args[0]["rss_feeds"], [])
+            self.assertEqual(build.call_args.args[0]["price_watches"], [])
         self.assertIn(field, out.getvalue())
         self.assertNotIn("example.com", out.getvalue().lower())
 

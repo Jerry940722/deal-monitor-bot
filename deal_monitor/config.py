@@ -67,6 +67,16 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "fetch_post_body": True,
     # 主題分類關鍵字；空 = 使用內建預設
     "topic_keywords": {},
+    # 每日通知上限（只擋「非即時」通知，多的改進每日彙總；即時通知不受限）；0 = 關閉
+    "daily_notification_limit": 150,
+    # 安靜時段（台北時間）：只放行即時通知，其餘改進每日彙總；enabled=false 關閉
+    "quiet_hours": {"enabled": True, "start": "00:00", "end": "07:00"},
+    # 每週摘要（需有活動紀錄目錄，即設定 STATE_DIR）：星期 0=週一…6=週日
+    "weekly_summary_enabled": True,
+    "weekly_summary_weekday": 0,
+    "weekly_summary_hour": 9,
+    # 活動紀錄保留天數
+    "activity_retention_days": 14,
 }
 
 
@@ -85,8 +95,43 @@ def load_config(path: str | Path = "config.json") -> dict[str, Any]:
     if "ptt_board" in raw and "ptt_boards" not in raw:
         config.pop("ptt_boards", None)
     config.update({k: v for k, v in raw.items() if k in DEFAULT_CONFIG})
+    if isinstance(raw.get("quiet_hours"), dict):  # 只寫 {"enabled": false} 也行，其餘沿用預設
+        config["quiet_hours"] = {**DEFAULT_CONFIG["quiet_hours"], **raw["quiet_hours"]}
     validate_config(config)
     return config
+
+
+def save_last_good_config(path: str | Path | None, config: dict[str, Any]) -> None:
+    """把通過驗證的設定存起來，設定檔日後壞掉時沿用；內容沒變就不寫。失敗不影響主流程。"""
+    if not path:
+        return
+    try:
+        target = Path(path)
+        text = json.dumps(config, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+        if target.exists() and target.read_text(encoding="utf-8") == text:
+            return
+        target.parent.mkdir(parents=True, exist_ok=True)
+        tmp = target.with_suffix(target.suffix + ".tmp")
+        tmp.write_text(text, encoding="utf-8")
+        tmp.replace(target)
+    except OSError:
+        print("⚠️ 無法儲存上一份有效設定（不影響本輪）。")
+
+
+def load_last_good_config(path: str | Path | None) -> dict[str, Any] | None:
+    """讀上一份有效設定；不存在、損壞或不再通過驗證時回傳 None。"""
+    if not path:
+        return None
+    try:
+        raw = json.loads(Path(path).read_text(encoding="utf-8"))
+        if not isinstance(raw, dict):
+            return None
+        config = dict(DEFAULT_CONFIG)
+        config.update({k: v for k, v in raw.items() if k in DEFAULT_CONFIG})
+        validate_config(config)
+        return config
+    except (OSError, ValueError):
+        return None
 
 
 def validate_config(config):
@@ -109,13 +154,20 @@ def validate_config(config):
                         ("fetch_budget_seconds", 1, 209),
                         ("max_notifications", 1, None), ("urgent_push_threshold", 1, None),
                         ("digest_hour", 0, 23), ("digest_min_push", 0, None),
-                        ("digest_max_items", 1, 50), ("title_dedupe_days", 0, 30)]:
+                        ("digest_max_items", 1, 50), ("title_dedupe_days", 0, 30),
+                        ("daily_notification_limit", 0, None), ("weekly_summary_weekday", 0, 6),
+                        ("weekly_summary_hour", 0, 23), ("activity_retention_days", 1, 60)]:
         value = config[key]
         require(type(value) is int and (lo is None or value >= lo)
                 and (hi is None or value <= hi), key)
     require(isinstance(config["ptt_board"], str) and
             bool(re.fullmatch(r"[A-Za-z0-9_-]+", config["ptt_board"])), "ptt_board")
-    for key in ("daily_digest_enabled", "fetch_post_body"):
+    quiet = config["quiet_hours"]
+    require(isinstance(quiet, dict) and type(quiet.get("enabled")) is bool, "quiet_hours.enabled")
+    for edge in ("start", "end"):
+        require(isinstance(quiet.get(edge), str) and
+                bool(re.fullmatch(r"([01][0-9]|2[0-3]):[0-5][0-9]", quiet[edge])), f"quiet_hours.{edge}")
+    for key in ("daily_digest_enabled", "fetch_post_body", "weekly_summary_enabled"):
         require(type(config[key]) is bool, key)
     pages_by_board = config["ptt_pages_by_board"]
     require(isinstance(pages_by_board, dict), "ptt_pages_by_board")

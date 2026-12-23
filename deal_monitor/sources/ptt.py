@@ -143,7 +143,7 @@ class _PttListParser(HTMLParser):
             link_text = str(self._link["text"]).strip()
             if self._link["in_title"] and self._entry is not None:
                 self._entry["href"] = str(self._link["href"])
-            elif link_text == "上頁" and self._link["href"]:
+            elif link_text.endswith("上頁") and self._link["href"]:  # 實頁文字為「‹ 上頁」
                 self.prev_page_href = str(self._link["href"])
             self._link = None
         # 離開 r-ent 區塊時收尾一篇文章
@@ -291,7 +291,7 @@ class _PostBodyParser(HTMLParser):
                 return
             if self._depth:
                 self._depth += 1
-                if classes & {"push", "article-metaline", "article-metaline-right"}:
+                if classes & {"push", "article-metaline", "article-metaline-right", "richcontent"}:
                     self._skip.append(self._depth)
         elif tag == "span" and self._depth and "f2" in classes:
             self._skip.append(-1)  # 發信站／文章網址那行
@@ -323,7 +323,8 @@ def parse_post_body(html_text: str, max_chars: int = 3000) -> str:
     parser.feed(html_text)
     text = "".join(parser.parts).replace("\r", "")
     lines = [" ".join(line.split()) for line in text.split("\n")]
-    return "\n".join(line for line in lines if line)[:max_chars]
+    # 簽名檔分隔線「--」不是內容
+    return "\n".join(line for line in lines if line and line != "--")[:max_chars]
 
 
 def make_excerpt(body: str, max_chars: int = 200) -> str:

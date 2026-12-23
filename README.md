@@ -475,3 +475,107 @@ PTT（Cloudflare）偶爾會擋掉 GitHub Actions 機器的 IP。
 ### 本次未在真實 Actions 驗證的部分
 
 `state` 分支的 `git worktree`、孤兒分支建立與推送重試，只做過靜態檢查與離線單元測試，沒有在真實 GitHub Actions 跑過。第一次執行請照上面的 log 對照確認。
+
+
+---
+
+# 個人版強化（P1–P8）
+
+這一段說明長期自用的維運功能。沒設定的選配功能一律自動略過，行為與沒有它時相同。
+
+## 排程（GitHub Actions + cron-job.org）
+
+GitHub 自己的 `schedule` 是「盡力而為」，可能延遲甚至漏跑。本專案同時用外部排程服務 cron-job.org 每 15 分鐘觸發一次 workflow：
+
+1. 在 GitHub 建立一個 **fine-grained personal access token**：Repository access 只選**這個 repo**；Repository permissions 只開 **Actions（Read and write）**，其他全部不給。有效期設 90 天。（權限名稱以 GitHub 設定頁面實際顯示為準。）
+2. 在 cron-job.org 新增 cronjob：
+   - URL：`https://api.github.com/repos/<帳號>/<repo>/actions/workflows/deal-monitor.yml/dispatches`
+   - 方法：POST；每 15 分鐘一次，與 workflow 的 `7,22,37,52` 錯開整點即可
+   - Headers：`Authorization: Bearer <token>`、`Accept: application/vnd.github+json`、`X-GitHub-Api-Version: 2022-11-28`
+   - Body：`{"ref":"main"}`
+   - 成功時 GitHub 回應 HTTP 204。
+3. **token 只貼在 cron-job.org 的 Header 欄位**。不要貼到 repo、GitHub Secrets、`config.json`、Issue 或任何聊天視窗。
+4. **90 天到期前要換新 token**：到期後觸發會靜默失敗（機器人只剩 GitHub 自己不穩定的排程）。建議在行事曆設 80 天的提醒；換 token 時只需要更新 cron-job.org 的 Header。
+5. 兩種觸發同時存在沒有問題：workflow 有 `concurrency`，同時只跑一個；重複觸發的結果也有 URL 與標題去重。
+6. 想知道排程停擺：到 Secrets 設定選配的 `HEARTBEAT_URL`（任何免費 heartbeat 服務提供的 ping 網址；免費額度請自行確認）。每輪正常結束（退出碼 0 或 2）才會 GET 一次，dry-run 與失敗不會 ping；沒設定就略過。
+
+## 設定檔錯誤時不會停擺（P6）
+
+`config.json` 寫錯（欄位型別錯、重複 URL、JSON 語法錯）時，機器人**照常跑完整輪**：
+
+- 沿用上一份有效設定（存在 state 分支的 `last_good_config.json`，每次設定正確時自動更新）；
+- 第一次執行就壞掉、還沒有上一份有效設定時，改用程式內建預設；
+- 對所有已設定的通知管道告警一次（只寫欄位路徑，不印設定值）；同一個錯誤不重複告警，修好後再通知一次「已恢復」；
+- 退出碼為 1，讓 Actions 亮紅燈提醒你修正（通知與推播不受影響）。
+- 沒有設定 `STATE_DIR`（例如本機執行）時不存上一份有效設定，壞掉會直接用內建預設並告警。
+
+另外 `pr-tests.yml` 現在在 `push` 到 `main` 與 PR 時都會先驗證實際的 `config.json`，再跑單元測試。
+
+## 通知體驗（P4）
+
+| 設定 | 說明 |
+| --- | --- |
+| `quiet_hours` | 安靜時段（台北時間），預設 `{"enabled": true, "start": "00:00", "end": "07:00"}`；可只寫 `{"enabled": false}` 關閉，也支援跨午夜（`22:00`–`07:00`）。時段內只放行**即時**通知（VIP、`watch_keywords`、價格達標，以及推文數達 `urgent_push_threshold` 的熱門文），其餘改進每日彙總；彙總本身也不會在安靜時段內送出 |
+| `daily_notification_limit` | 每日通知上限，預設 150，0 = 關閉。超過後，非即時通知改進每日彙總；即時通知不受限。只計文章與價格提醒，不計健康告警、彙總與週報 |
+| `daily_digest_enabled` | 兩項延後功能都靠每日彙總承接；彙總關閉時不會延後（否則通知會消失） |
+
+- Discord 的 embed 訊息 `content` 會帶上標題前 80 字，手機通知列／鎖屏預覽不用點開就看得到是什麼。
+- 延後到彙總的文章視為已處理，不會在安靜時段結束後又單獨推一次。
+
+## 活動紀錄與每週摘要（P5）
+
+設定了 `STATE_DIR`（workflow 已設定）才會啟用：
+
+- 每輪結束時把事件**一次**追加到 state 分支的 `activity/YYYY-MM-DD.jsonl`：`sent`（推播）、`blocked`（被擋）、`near_miss`（近失）、`deferred`（延後到彙總）、`skipped`（重複標題、截止日已過）。每筆含時間、標題、來源、網址、分級與理由／規則。被擋、近失、延後、略過同一網址一天只記一筆。
+- 保留 `activity_retention_days`（預設 14）天，更舊的檔案自動刪除；寫入失敗只在 log 顯示警告，不影響推播與退出碼。
+- 每週摘要：預設週一（`weekly_summary_weekday`: 0）`weekly_summary_hour`（9）點後的第一輪，用所有已設定的管道送一則：本週推播則數、被擋規則統計、近失推文數最高的前 5 篇。同一週只送一次，送失敗下一輪重試。`weekly_summary_enabled: false` 可關閉。
+
+## 內文抓取成功率（P7）
+
+每輪 log 與 Actions 摘要會寫「PTT 內文抓取：嘗試 N，成功 M（X%）」。嘗試 3 次以上且成功率低於 50%，會多一行警告：PTT 頁面結構可能改版或被限流。通知不受影響，只是缺少摘要與期限判斷。單元測試用 `tests/fixtures/` 的離線頁面（依 PTT 網頁版已知結構撰寫）驗證列表與內文解析；PTT 改版時，更新 fixture 就能重現問題。
+
+## 狀態還原（P8）
+
+狀態檔放在 `state` 分支：`sent_history.json`（已推播紀錄）、`price_state.json`（價格狀態）、`last_good_config.json`（上一份有效設定）、`activity/`（活動紀錄）。
+
+**狀態檔損壞**（log 出現「狀態錯誤：sent_history.json：…格式錯誤」，機器人會停止並保留原檔，不會覆寫）：
+
+1. GitHub → 切到 `state` 分支 → 點該檔案 → **History**，找到最後一個正常的 commit。
+2. 開啟那個 commit 的檔案內容，複製全部文字。
+3. 回到 `state` 分支的同一個檔案 → 編輯（鉛筆）→ 貼上 → Commit。
+4. 手動 Run workflow 一次確認恢復。
+
+找不到好版本時：
+
+- 刪除 `sent_history.json`：下一輪只重新建立基準、**不會洗版**（所有來源視為新來源，只記錄不推播）。
+- 刪除 `price_state.json`：價格從頭記錄；已低於目標價的商品會立刻通知一次。
+- `last_good_config.json`、`activity/` 都可以直接刪除，會自動重建。
+
+**退回舊版**：把 `deal-monitor.yml` 與程式還原成上一版；舊版讀 `main` 根目錄的舊狀態檔，那份停在切換前。要避免重推，先把 `state` 分支最新的 `sent_history.json`、`price_state.json` 複製回 `main` 根目錄再退回。
+
+### state 分支壓縮（選配，預設關閉）
+
+`state` 分支每輪都有 commit，久了歷史會很長。`.github/workflows/state-squash.yml` 可以把它壓成單一 commit，**預設不會自動執行**：
+
+- 排程（每月 1 日）只有在你建立 repo 變數 `STATE_SQUASH_ENABLED=true`（Settings → Secrets and variables → Actions → Variables）時才會執行；沒有這個變數就是關閉。
+- 手動執行必須在 `confirm` 欄位輸入 `SQUASH`。
+- 壓縮前一定先把目前的 `state` 備份成 `state-backup-日期` 分支；備份分支已存在就停止，不壓縮。覆蓋時使用 `--force-with-lease`，遠端剛好有新 commit 就失敗。
+- 主監控 workflow 從不改寫歷史。要還原：把 `state` 分支重設為備份分支的內容（或直接用備份分支的檔案按上面的步驟複製回來）。
+- 這個 workflow 沒有在真實 Actions 執行過，第一次請手動執行並對照 log。
+
+## 本版新增的設定欄位
+
+| 欄位 | 預設 | 說明 |
+| --- | --- | --- |
+| `quiet_hours` | 00:00–07:00 啟用 | 見上方通知體驗 |
+| `daily_notification_limit` | 150 | 0 = 關閉 |
+| `weekly_summary_enabled`／`weekly_summary_weekday`／`weekly_summary_hour` | true／0（週一）／9 | 每週摘要 |
+| `activity_retention_days` | 14 | 活動紀錄保留天數（1–60） |
+
+## 兩個選配 Secret 與一個選配變數
+
+| 名稱 | 作用 | 沒設定時 |
+| --- | --- | --- |
+| `DISCORD_WEBHOOK_URL_URGENT`（Secret） | 即時通知改送第二個 webhook | 全部走原頻道 |
+| `HEARTBEAT_URL`（Secret） | 每輪正常結束後 ping，供外部偵測停擺 | 略過 |
+| `STATE_SQUASH_ENABLED`（Variable，值 `true`） | 開啟 state 分支每月壓縮 | 不壓縮 |
