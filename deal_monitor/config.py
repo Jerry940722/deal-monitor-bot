@@ -36,6 +36,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "vip_keywords": ["foodpanda", "星巴克", "Bug價", "免費", "0元"],
     # 已推播紀錄只保留最近幾筆
     "history_limit": 500,
+    "max_article_age_days": 7,
     # RSS 來源清單，格式見 README；預設不預塞未驗證的 feed
     "rss_feeds": [],
     # 商品價格監控清單，格式見 README（price_watch.py）
@@ -81,7 +82,7 @@ def validate_config(config):
             return False
 
     for key, lo, hi in [("ptt_pages", 1, None), ("push_threshold", None, None),
-                        ("history_limit", 1, 500), ("run_budget_seconds", 1, 210),
+                        ("history_limit", 1, 500), ("max_article_age_days", 0, None), ("run_budget_seconds", 1, 210),
                         ("fetch_budget_seconds", 1, 209),
                         ("max_notifications", 1, None)]:
         value = config[key]
@@ -122,6 +123,9 @@ def validate_config(config):
             if key == "rss_feeds":
                 require(type(item.get("require_info_or_hot", False)) is bool,
                         field + ".require_info_or_hot")
+                if "max_article_age_days" in item:
+                    days = item["max_article_age_days"]
+                    require(type(days) is int and days >= 0, field + ".max_article_age_days")
                 continue
             keyword = item.get("keyword")
             require(isinstance(keyword, str) and bool(keyword.strip()), field + ".keyword")
@@ -156,6 +160,8 @@ def normalize_rss_feeds(raw_feeds: Any) -> list[dict[str, Any]]:
                     "name": str(item.get("name") or url),
                     "url": url,
                     "require_info_or_hot": bool(item.get("require_info_or_hot", False)),
+                    **({"max_article_age_days": item["max_article_age_days"]}
+                       if "max_article_age_days" in item else {}),
                 }
             )
     return feeds

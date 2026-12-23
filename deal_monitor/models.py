@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from datetime import datetime
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -33,6 +34,8 @@ class Article:
     require_info_or_hot: bool = True
     # 價格提醒專用：{"price": 現價, "target_price": 目標價, "previous_price": 上次價格}
     price_info: dict[str, Any] | None = field(default=None)
+
+    published_time: datetime | None = None  # 含時區的原始發布時間，與通知顯示字串分開。
 
     @property
     def tag(self) -> str:

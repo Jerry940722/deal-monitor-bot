@@ -9,16 +9,13 @@ from __future__ import annotations
 import html
 import re
 import xml.etree.ElementTree as ET
-from datetime import datetime
-from email.utils import parsedate_to_datetime
 from typing import Any, Callable
 from urllib.parse import urljoin, urlsplit
-from zoneinfo import ZoneInfo
+from ..article_age import parse_article_time
 
 from ..http_client import fetch_text
 from ..models import Article, extract_category
 
-_TAIPEI = ZoneInfo("Asia/Taipei")
 _TAG_RE = re.compile(r"<[^>]+>")
 
 
@@ -41,19 +38,8 @@ def _strip_html(text: str) -> str:
 def format_feed_date(text: str) -> str:
     """把 RSS 的 pubDate（RFC 822）或 Atom 時間（ISO 8601）轉成台北時間。"""
     value = (text or "").strip()
-    if not value:
-        return ""
-    parsed: datetime | None = None
-    try:
-        parsed = parsedate_to_datetime(value)
-    except (TypeError, ValueError):
-        try:
-            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
-        except ValueError:
-            return value
-    if parsed.tzinfo is not None:
-        parsed = parsed.astimezone(_TAIPEI)
-    return parsed.strftime("%Y-%m-%d %H:%M")
+    parsed = parse_article_time(value)
+    return parsed.strftime("%Y-%m-%d %H:%M") if parsed is not None else value
 
 
 def parse_feed_xml(
@@ -86,7 +72,11 @@ def parse_feed_xml(
         parts = urlsplit(link)
         if parts.scheme not in {"http", "https"} or not parts.hostname or parts.username is not None:
             continue
-        published = _child_text(element, ("pubDate", "published", "updated", "date"))
+        # 優先採原始發布時間；Atom 的 updated 不應覆蓋有效的 published。
+        published = next((_child_text(element, (field,)) for field in
+                          ("pubDate", "published", "date", "updated")
+                          if _child_text(element, (field,))), "")
+        published_time = parse_article_time(published)
         description = _strip_html(
             _child_text(element, ("description", "summary", "content"))
         )
@@ -95,7 +85,8 @@ def parse_feed_xml(
                 title=" ".join(title.split()),
                 url=link,
                 source=feed_name,
-                published_at=format_feed_date(published),
+                published_at=published_time.strftime("%Y-%m-%d %H:%M") if published_time else published,
+                published_time=published_time,
                 category=extract_category(title),
                 push_count=None,
                 description=description,

@@ -12,7 +12,8 @@ import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
-from datetime import date
+from datetime import date, datetime
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -298,6 +299,9 @@ class TelegramFormatTests(unittest.TestCase):
 
 class MainFlowTests(unittest.TestCase):
     def setUp(self):
+        clock = patch.object(bot_main, "datetime")
+        clock.start().now.return_value = datetime(2026, 12, 19, 16, tzinfo=bot_main.TAIPEI)
+        self.addCleanup(clock.stop)
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         tmp_path = Path(self.tmp.name)

@@ -7,6 +7,7 @@ PTT 網頁版有年齡確認頁，帶上 Cookie「over18=1」即可直接看列�
 
 from __future__ import annotations
 
+import re
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
@@ -14,6 +15,7 @@ from urllib.error import HTTPError
 from typing import Callable
 from urllib.parse import urljoin
 
+from ..article_age import TAIPEI, parse_article_time
 from ..http_client import fetch_text
 from ..models import Article, extract_category
 
@@ -177,12 +179,26 @@ def parse_ptt_html(
         href = entry["href"].strip()
         if not title or not href:
             continue  # 已刪除的文章沒有連結，跳過
+        published = format_ptt_date(entry["date"], today=today)
+        published_time = parse_article_time(published)
+        # 文章檔名提供秒級時間與年份，列表月日可用來交叉確認。
+        stamp = re.search(r"/M\.([0-9]{1,12})\.A\.", href)
+        if stamp:
+            try:
+                timestamp = datetime.fromtimestamp(int(stamp[1]), TAIPEI)
+                month, day = map(int, entry["date"].split("/"))
+                if (timestamp.month, timestamp.day) == (month, day):
+                    published_time = timestamp
+                    published = timestamp.date().isoformat()
+            except (ValueError, OverflowError, OSError):
+                pass
         articles.append(
             Article(
                 title=title,
                 url=urljoin(base_url, href),
                 source=source_name,
-                published_at=format_ptt_date(entry["date"], today=today),
+                published_at=published,
+                published_time=published_time,
                 category=extract_category(title),
                 push_count=parse_push_count(entry["nrec"]),
                 require_info_or_hot=True,

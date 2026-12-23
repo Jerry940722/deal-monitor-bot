@@ -29,6 +29,7 @@
     "折價券"
   ],
   "history_limit": 500,
+  "max_article_age_days": 7,
   "run_budget_seconds": 180,
   "fetch_budget_seconds": 120,
   "max_notifications": 20,

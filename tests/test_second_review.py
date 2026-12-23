@@ -49,7 +49,7 @@ class SecondReviewTests(unittest.TestCase):
 
     def test_510_notifications_do_not_replay(self):
         self.seed("板")
-        articles = [Article("[情報] 商品", f"https://example.com/{i}", "板") for i in range(510)]
+        articles = [Article(f"[情報] 商品 {i}", f"https://example.com/{i}", "板") for i in range(510)]
         sizes = []
         for _ in range(3):
             before = len(self.sent)
@@ -132,6 +132,13 @@ class SecondReviewTests(unittest.TestCase):
             self.assertEqual(json.loads(path.read_text())["version"], 1)
 
     def test_partial_ptt_uses_homepage_only_for_existing_baseline(self):
+        from datetime import datetime
+        from deal_monitor.sources import ptt
+
+        for module in (main, ptt):
+            clock = patch.object(module, "datetime")
+            clock.start().now.return_value = datetime(2026, 12, 19, 16, tzinfo=main.TAIPEI)
+            self.addCleanup(clock.stop)
         name = main.board_source_name("Lifeismoney")
         def source():
             def fetch(url, **kwargs):
@@ -157,7 +164,7 @@ class SecondReviewTests(unittest.TestCase):
     def test_budget_and_notification_cap_report_deferred_work(self):
         self.seed("板")
         self.write_config(run_budget_seconds=5, max_notifications=1)
-        articles = [Article("[情報] 商品", f"https://example.com/{i}", "板") for i in range(3)]
+        articles = [Article(f"[情報] 商品 {i}", f"https://example.com/{i}", "板") for i in range(3)]
         code, log = self.run_bot([("板", lambda: articles)])
         self.assertEqual(code, 2)
         self.assertIn("延後通知 2", log)

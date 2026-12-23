@@ -23,6 +23,9 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
+
+from deal_monitor.article_age import TAIPEI, article_age_status, parse_article_time, title_identity
 from hashlib import sha256
 import os
 import sys
@@ -205,6 +208,14 @@ def run(
     configured = sources is None
     if sources is None:
         sources = build_sources(config, budgeted_fetch)
+    now = datetime.now(TAIPEI)
+    default_age = config["max_article_age_days"]
+    feed_ages = {
+        f'RSS:{sha256(feed["url"].encode()).hexdigest()}': feed.get("max_article_age_days", default_age)
+        for feed in normalize_rss_feeds(config["rss_feeds"])
+    }
+    age_counts = {"expired": 0, "future": 0, "unknown": 0}
+    duplicate_titles = 0
     observed = {}
     snapshots = {}
     incomplete = set()
@@ -246,6 +257,12 @@ def run(
             snapshots.setdefault(key, set())
         for article in fetched:
             key = name if configured else article.source
+            published = article.published_time or parse_article_time(article.published_at)
+            status_age = article_age_status(published, now, feed_ages.get(name, default_age))
+            if status_age != "ok":
+                age_counts[status_age] += 1
+            if status_age in ("expired", "future"):
+                continue
             snapshots[key].add(article.url)
             observed.setdefault(article.url, []).append((key, name, article))
         if status != "ok":
@@ -335,6 +352,7 @@ def run(
 
     # 固定本輪開始時的已送達集合，避免發送中淘汰 URL 又重推。
     delivered_at_start = set(history.urls)
+    sent_titles = set()
     for url, entries in observed.items():
         if url in delivered_at_start or any(url in history.window_processed[key] for key, _, _ in entries):
             for key, _, _ in entries:
@@ -345,15 +363,22 @@ def run(
         if not eligible:
             continue
         _, name, article = eligible[0]
+        title_key = title_identity(article.title)
+        if title_key and title_key in sent_titles:
+            duplicate_titles += 1
+            continue
         try:
             summary = summarize_with_ai(article.description or article.title) if can_send() else ""
         except Exception:
             summary = ""
-        if send(article, summary, name) and not dry_run:
-            history.add(url)
-            for key, _, _ in entries:
-                history.window_processed[key].add(url)
-            history.save()
+        if send(article, summary, name):
+            if title_key:
+                sent_titles.add(title_key)
+            if not dry_run:
+                history.add(url)
+                for key, _, _ in entries:
+                    history.window_processed[key].add(url)
+                history.save()
 
     for alert in price_alerts:
         key = price_key(alert.url)
@@ -377,6 +402,8 @@ def run(
     degraded = any(item["status"] != "ok" for item in metrics.values())
     print(f"摘要：發送嘗試 {attempts}，通知失敗 {send_errors}，待重試 {retry_total}，"
           f"預算延後來源 {deferred_sources}，延後通知 {skipped}，延後健康通知 {health_deferred}")
+    print(f"文章篩選：過期 {age_counts['expired']}，日期異常（未來） {age_counts['future']}，"
+          f"日期無法解析（保留） {age_counts['unknown']}，重複標題 {duplicate_titles}")
     # 1：通知出錯或所有來源都不可用；2：部分降級或達到預算；0：成功。
     article_unavailable = bool(sources) and all(metrics[name]["status"] == "failed" for name, _ in sources)
     return 1 if send_errors or article_unavailable or (metrics and all(
