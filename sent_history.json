@@ -8,7 +8,8 @@
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798015490.A.D20.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798015795.A.3CA.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798025285.A.18A.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798028381.A.B7E.html"
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798028381.A.B7E.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798078121.A.CE5.html"
     ],
     "PTT MobilePay 行動支付板": [
       "https://www.ptt.cc/bbs/MobilePay/M.1797822657.A.9EB.html",
@@ -95,7 +96,8 @@
     "01b7722b3ad6eb08": "2026-12-23T18:15:34.597949+08:00",
     "e1bd7b32c077ba82": "2026-12-23T18:15:34.597949+08:00",
     "c69ab81ad702b0c5": "2026-12-23T19:30:43.092448+08:00",
-    "4a78f5e6ca7eab23": "2026-12-23T20:30:43.281254+08:00"
+    "4a78f5e6ca7eab23": "2026-12-23T20:30:43.281254+08:00",
+    "3f4da925b5e291c0": "2026-12-24T10:15:34.671556+08:00"
   },
   "digest_pending": [
     {
@@ -106,14 +108,24 @@
       "push": null,
       "added_at": "2026-12-24T06:00:48.904587+08:00",
       "why": "安靜時段"
+    },
+    {
+      "url": "https://www.ptt.cc/bbs/creditcard/M.1797960851.A.236.html",
+      "title": "[心得] 美卡 - C1 Savor one",
+      "source": "PTT creditcard 信用卡板",
+      "topic": "信用卡",
+      "push": 10,
+      "added_at": "2026-12-24T10:15:34.671556+08:00"
     }
   ],
   "digest_seen": {
-    "https://www.ptt.cc/bbs/MobilePay/M.1797930694.A.41E.html": "2026-12-23T16:23:34.306424+08:00"
+    "https://www.ptt.cc/bbs/MobilePay/M.1797930694.A.41E.html": "2026-12-23T16:23:34.306424+08:00",
+    "https://www.ptt.cc/bbs/creditcard/M.1797960851.A.236.html": "2026-12-24T10:15:34.671556+08:00"
   },
   "last_digest_date": "2026-12-23",
   "daily_counts": {
-    "2026-12-23": 5
+    "2026-12-23": 5,
+    "2026-12-24": 1
   },
   "last_weekly": "",
   "config_alert": "",
@@ -253,7 +265,8 @@
     "https://www.ptt.cc/bbs/creditcard/M.1798020424.A.151.html",
     "https://news.google.com/rss/articles/CBMiTEFVX3lxTE93YmlMalAzbU5hbzJmdXA5dXFndjUteU1BNG5VZWhkWFNBVGZZRWhKdHpqeUdlV2VJQUoybmZFT0s5dmVhZEFhYjZaMHM?oc=5",
     "https://www.ptt.cc/bbs/Lifeismoney/M.1798025285.A.18A.html",
-    "https://www.ptt.cc/bbs/Lifeismoney/M.1798028381.A.B7E.html"
+    "https://www.ptt.cc/bbs/Lifeismoney/M.1798028381.A.B7E.html",
+    "https://www.ptt.cc/bbs/Lifeismoney/M.1798078121.A.CE5.html"
   ],
   "baseline_urls": {
     "PTT hypermall 量販板": [
