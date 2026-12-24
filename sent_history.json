@@ -87,7 +87,7 @@
       "alerted": false
     },
     "RSS:004e060cd85c0eb80fef50c5acc10b963fbebb6e9c6d0e5f883e0c9cf0a5a369": {
-      "failures": 0,
+      "failures": 1,
       "alerted": false
     }
   },
