@@ -19,7 +19,8 @@
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798105225.A.571.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798105880.A.468.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798113452.A.3B0.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798119634.A.413.html"
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798119634.A.413.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798128954.A.972.html"
     ],
     "PTT MobilePay 行動支付板": [
       "https://www.ptt.cc/bbs/MobilePay/M.1797822657.A.9EB.html",
@@ -33,7 +34,8 @@
       "https://www.ptt.cc/bbs/creditcard/M.1797941620.A.386.html",
       "https://www.ptt.cc/bbs/creditcard/M.1798020424.A.151.html",
       "https://www.ptt.cc/bbs/creditcard/M.1798079974.A.12C.html",
-      "https://www.ptt.cc/bbs/creditcard/M.1798113140.A.370.html"
+      "https://www.ptt.cc/bbs/creditcard/M.1798113140.A.370.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1798129567.A.C8F.html"
     ],
     "RSS:7a324d4b745e2eb156096301c5ac93ef6a899c2c611199ed49a2588371f14c0f": [
       "https://news.google.com/rss/articles/CBMiSEFVX3lxTE52WlY5WXJjc21meXZ2LW0ySktFOHhabDcyVVdENFNxbWtCbzhDNWM5QmNkNmhnNVV6ZlN4eVFxTEJfWnFTZnkya9IBTEFVX3lxTE5vSU14WkpTLXF2emoxN3ZhOFJ6dmpFZXJvOFQxd195WDhFem05LWlSSGU3OHNpdTFJMWdCZnZSVXgzWWFNSHp1MUZSa2o?oc=5",
@@ -52,9 +54,6 @@
     "RSS:35a6e6fec8488b7782c234f106f688360604b306fd0ed18d1db7423fffd3d8c8": [
       "https://news.google.com/rss/articles/CBMiSEFVX3lxTE52WlY5WXJjc21meXZ2LW0ySktFOHhabDcyVVdENFNxbWtCbzhDNWM5QmNkNmhnNVV6ZlN4eVFxTEJfWnFTZnkya9IBTEFVX3lxTE5vSU14WkpTLXF2emoxN3ZhOFJ6dmpFZXJvOFQxd195WDhFem05LWlSSGU3OHNpdTFJMWdCZnZSVXgzWWFNSHp1MUZSa2o?oc=5",
       "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1id3VYX3FWdlZGR2tfTk1BVlU1cXZXbHNSWnRBamxBQURjRkp3eXk2Slk1eFhvUlVaUElDUjJ1QVlubjNKY011eE5IWnNYTzlMVTctcXJqVXh5WnFQ?oc=5"
-    ],
-    "RSS:a16ba3a9e791e557de1ae0686f9e8fbed79545852037e833ae9250bb740c557c": [
-      "https://news.google.com/rss/articles/CBMi2gJBVV95cUxPMUhMZW1faUlkd0RSWXgxZUtfUW9WN3J4ajZRNTlOdWdqT3FpckJIRFRJYzhmNFpBSEctdEtFVFUwY19EUDM4UG11eHl0RGthc3NSc0hLYWZRX1VibzVrWEppYVBuX2N0ZkdVbnRXUGtIUGppOW15aW5JSmlQclFJYkctdnpHQkFTTG45UnlXOWI2Wk9oSzdtZjVoWUl2YUNrbHJGWE9sMm56U1dzc3N1ZjlBNXdwTUE3QzNQTHlmZ1BuS2w5RVZYUWFvbE1nTWRJVXpNTTkzb0d0WURuM1doejB4MXdrZGRsWmpOTnBVQWpLUkhpQTN2ejE3NGp0VjQ4MVpkMmpYeVc1Si1sRGNEcWxxeG5OcF9lVkJibzZlbUtCaldYMkJSNVh5NE5SSDVfbjN0NUM1MHhIQ3QzZWE2RjVMSnJyaktPMmZrYjFocEgyU3RuSDh2ell3?oc=5"
     ]
   },
   "source_health": {
@@ -128,7 +127,26 @@
     "0b93e2ac6ad51a82": "2026-12-24T20:00:56.106065+08:00",
     "2f236d81e854ec98": "2026-12-24T21:45:42.847048+08:00"
   },
-  "digest_pending": [],
+  "digest_pending": [
+    {
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798128954.A.972.html",
+      "title": "[情報] 蝦皮12/25加碼領5蝦幣",
+      "source": "PTT Lifeismoney 省錢板",
+      "topic": "網購",
+      "push": 11,
+      "added_at": "2026-12-25T00:30:40.868079+08:00",
+      "why": "安靜時段"
+    },
+    {
+      "url": "https://www.ptt.cc/bbs/creditcard/M.1798129567.A.C8F.html",
+      "title": "[情報] 2027上半年 永豐DAWAY/三井/保倍 權益續延",
+      "source": "PTT creditcard 信用卡板",
+      "topic": "信用卡",
+      "push": 0,
+      "added_at": "2026-12-25T00:30:40.868079+08:00",
+      "why": "安靜時段"
+    }
+  ],
   "digest_seen": {
     "https://www.ptt.cc/bbs/MobilePay/M.1797930694.A.41E.html": "2026-12-23T16:23:34.306424+08:00",
     "https://www.ptt.cc/bbs/creditcard/M.1797960851.A.236.html": "2026-12-24T10:15:34.671556+08:00"
