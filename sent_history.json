@@ -9,7 +9,8 @@
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798015795.A.3CA.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798025285.A.18A.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798028381.A.B7E.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798078121.A.CE5.html"
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798078121.A.CE5.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798079547.A.ABC.html"
     ],
     "PTT MobilePay 行動支付板": [
       "https://www.ptt.cc/bbs/MobilePay/M.1797822657.A.9EB.html",
@@ -21,7 +22,8 @@
       "https://www.ptt.cc/bbs/creditcard/M.1797920394.A.9BB.html",
       "https://www.ptt.cc/bbs/creditcard/M.1797929159.A.62A.html",
       "https://www.ptt.cc/bbs/creditcard/M.1797941620.A.386.html",
-      "https://www.ptt.cc/bbs/creditcard/M.1798020424.A.151.html"
+      "https://www.ptt.cc/bbs/creditcard/M.1798020424.A.151.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1798079974.A.12C.html"
     ],
     "RSS:7a324d4b745e2eb156096301c5ac93ef6a899c2c611199ed49a2588371f14c0f": [
       "https://news.google.com/rss/articles/CBMipgNBVV95cUxPR0d2VjdMcTJLZ2lrV2pMSW5Fa3JfZDNzMi1Vb1hRdkNqc08zMGdaVmxiNi1rQUJyNEJVeGNuODN1dmFyMGV4bXpBSFE0aDhVWUxSQlFMLVNCYXpfOFhGazRvaWdRRTNNaVh3NGVaclNSYmJvSUo1R0lsamgySEhBbW5kNXVmUXlNME10MVNJZXpsWk9TcmtrVVZYWnhkdkh3YU9veUhxMzAyM0FValVGdHJ4Q0FQMmJiX01KWWVabEFON2o3YnhhVks3NXhkWTdWbUNpcWhwanhsNVNyMllodXB5MmROTDFfMlgxdUx5anZWZlk5d3hldlpEUmgtRldYMlRpOXZkRjJEb2toRTlBZV9sUUZBYS1XWS1ObVdWblk2MzN2RWcycWhWWkdPek9LQWZINFB0UG13ZzVsZjUwTVgwWm1ORTVsNHFObGtBMGVBcDVJZGJOeGNoS2NoQW95d3R1eE0yeEhaUnFxZWF4TXNiV051TVB6d2N4WERkN0Z4VUs0a0JDQ2s0dDBwNG00VW5PRTl0Wmw4bEVKX2ZBYjY5eUN4QQ?oc=5"
@@ -97,7 +99,9 @@
     "e1bd7b32c077ba82": "2026-12-23T18:15:34.597949+08:00",
     "c69ab81ad702b0c5": "2026-12-23T19:30:43.092448+08:00",
     "4a78f5e6ca7eab23": "2026-12-23T20:30:43.281254+08:00",
-    "3f4da925b5e291c0": "2026-12-24T10:15:34.671556+08:00"
+    "3f4da925b5e291c0": "2026-12-24T10:15:34.671556+08:00",
+    "da9de9f167918fe8": "2026-12-24T10:45:30.182866+08:00",
+    "6933290fee98f33d": "2026-12-24T10:45:30.182866+08:00"
   },
   "digest_pending": [
     {
@@ -125,7 +129,7 @@
   "last_digest_date": "2026-12-23",
   "daily_counts": {
     "2026-12-23": 5,
-    "2026-12-24": 1
+    "2026-12-24": 3
   },
   "last_weekly": "",
   "config_alert": "",
@@ -266,7 +270,9 @@
     "https://news.google.com/rss/articles/CBMiTEFVX3lxTE93YmlMalAzbU5hbzJmdXA5dXFndjUteU1BNG5VZWhkWFNBVGZZRWhKdHpqeUdlV2VJQUoybmZFT0s5dmVhZEFhYjZaMHM?oc=5",
     "https://www.ptt.cc/bbs/Lifeismoney/M.1798025285.A.18A.html",
     "https://www.ptt.cc/bbs/Lifeismoney/M.1798028381.A.B7E.html",
-    "https://www.ptt.cc/bbs/Lifeismoney/M.1798078121.A.CE5.html"
+    "https://www.ptt.cc/bbs/Lifeismoney/M.1798078121.A.CE5.html",
+    "https://www.ptt.cc/bbs/Lifeismoney/M.1798079547.A.ABC.html",
+    "https://www.ptt.cc/bbs/creditcard/M.1798079974.A.12C.html"
   ],
   "baseline_urls": {
     "PTT hypermall 量販板": [
