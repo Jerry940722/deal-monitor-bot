@@ -17,7 +17,8 @@
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798087473.A.63D.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798096991.A.A1F.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798105225.A.571.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798105880.A.468.html"
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798105880.A.468.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798113452.A.3B0.html"
     ],
     "PTT MobilePay 行動支付板": [
       "https://www.ptt.cc/bbs/MobilePay/M.1797822657.A.9EB.html",
@@ -30,7 +31,8 @@
       "https://www.ptt.cc/bbs/creditcard/M.1797929159.A.62A.html",
       "https://www.ptt.cc/bbs/creditcard/M.1797941620.A.386.html",
       "https://www.ptt.cc/bbs/creditcard/M.1798020424.A.151.html",
-      "https://www.ptt.cc/bbs/creditcard/M.1798079974.A.12C.html"
+      "https://www.ptt.cc/bbs/creditcard/M.1798079974.A.12C.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1798113140.A.370.html"
     ],
     "RSS:7a324d4b745e2eb156096301c5ac93ef6a899c2c611199ed49a2588371f14c0f": [
       "https://news.google.com/rss/articles/CBMiSEFVX3lxTE52WlY5WXJjc21meXZ2LW0ySktFOHhabDcyVVdENFNxbWtCbzhDNWM5QmNkNmhnNVV6ZlN4eVFxTEJfWnFTZnkya9IBTEFVX3lxTE5vSU14WkpTLXF2emoxN3ZhOFJ6dmpFZXJvOFQxd195WDhFem05LWlSSGU3OHNpdTFJMWdCZnZSVXgzWWFNSHp1MUZSa2o?oc=5",
@@ -121,7 +123,9 @@
     "063e06e21d0d28d3": "2026-12-24T15:30:44.904010+08:00",
     "698d5125db5c3bad": "2026-12-24T16:45:47.651494+08:00",
     "0339a6e58444cfe5": "2026-12-24T17:45:34.047961+08:00",
-    "098fcb23ca5896b7": "2026-12-24T18:01:06.672516+08:00"
+    "098fcb23ca5896b7": "2026-12-24T18:01:06.672516+08:00",
+    "32657047fa2f1210": "2026-12-24T20:00:56.106065+08:00",
+    "0b93e2ac6ad51a82": "2026-12-24T20:00:56.106065+08:00"
   },
   "digest_pending": [
     {
@@ -149,11 +153,19 @@
   "last_digest_date": "2026-12-23",
   "daily_counts": {
     "2026-12-23": 5,
-    "2026-12-24": 12
+    "2026-12-24": 14
   },
   "last_weekly": "",
   "config_alert": "",
-  "reminders": [],
+  "reminders": [
+    {
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798113452.A.3B0.html",
+      "title": "[情報] 國泰-uber one免費會員2個月",
+      "deadline": "2026-12-31",
+      "link": "https://reurl.cc/ny5gk8",
+      "reminded": false
+    }
+  ],
   "initialized": true,
   "baselined_sources": [
     "PTT CVS 超商板",
@@ -301,7 +313,9 @@
     "https://www.ptt.cc/bbs/Lifeismoney/M.1798096991.A.A1F.html",
     "https://news.google.com/rss/articles/CBMiSEFVX3lxTE52WlY5WXJjc21meXZ2LW0ySktFOHhabDcyVVdENFNxbWtCbzhDNWM5QmNkNmhnNVV6ZlN4eVFxTEJfWnFTZnkya9IBTEFVX3lxTE5vSU14WkpTLXF2emoxN3ZhOFJ6dmpFZXJvOFQxd195WDhFem05LWlSSGU3OHNpdTFJMWdCZnZSVXgzWWFNSHp1MUZSa2o?oc=5",
     "https://www.ptt.cc/bbs/Lifeismoney/M.1798105225.A.571.html",
-    "https://www.ptt.cc/bbs/Lifeismoney/M.1798105880.A.468.html"
+    "https://www.ptt.cc/bbs/Lifeismoney/M.1798105880.A.468.html",
+    "https://www.ptt.cc/bbs/Lifeismoney/M.1798113452.A.3B0.html",
+    "https://www.ptt.cc/bbs/creditcard/M.1798113140.A.370.html"
   ],
   "baseline_urls": {
     "PTT hypermall 量販板": [
