@@ -87,7 +87,7 @@
       "alerted": false
     },
     "RSS:9a04e16313b4433391ec05c000db151be3f508d647378ac5c270f18b18698cbb": {
-      "failures": 0,
+      "failures": 1,
       "alerted": false
     },
     "RSS:a16ba3a9e791e557de1ae0686f9e8fbed79545852037e833ae9250bb740c557c": {
@@ -99,7 +99,7 @@
       "alerted": false
     },
     "RSS:004e060cd85c0eb80fef50c5acc10b963fbebb6e9c6d0e5f883e0c9cf0a5a369": {
-      "failures": 0,
+      "failures": 1,
       "alerted": false
     }
   },
@@ -127,30 +127,12 @@
     "32657047fa2f1210": "2026-12-24T20:00:56.106065+08:00",
     "0b93e2ac6ad51a82": "2026-12-24T20:00:56.106065+08:00"
   },
-  "digest_pending": [
-    {
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1id3VYX3FWdlZGR2tfTk1BVlU1cXZXbHNSWnRBamxBQURjRkp3eXk2Slk1eFhvUlVaUElDUjJ1QVlubjNKY011eE5IWnNYTzlMVTctcXJqVXh5WnFQ?oc=5",
-      "title": "2026 KKday折扣碼 》12月最新折扣碼/優惠碼(卡優專屬88折)、信用卡刷卡回饋整理(每日更新)",
-      "source": "機票促銷｜仁川",
-      "topic": "信用卡",
-      "push": null,
-      "added_at": "2026-12-24T06:00:48.904587+08:00",
-      "why": "安靜時段"
-    },
-    {
-      "url": "https://www.ptt.cc/bbs/creditcard/M.1797960851.A.236.html",
-      "title": "[心得] 美卡 - C1 Savor one",
-      "source": "PTT creditcard 信用卡板",
-      "topic": "信用卡",
-      "push": 10,
-      "added_at": "2026-12-24T10:15:34.671556+08:00"
-    }
-  ],
+  "digest_pending": [],
   "digest_seen": {
     "https://www.ptt.cc/bbs/MobilePay/M.1797930694.A.41E.html": "2026-12-23T16:23:34.306424+08:00",
     "https://www.ptt.cc/bbs/creditcard/M.1797960851.A.236.html": "2026-12-24T10:15:34.671556+08:00"
   },
-  "last_digest_date": "2026-12-23",
+  "last_digest_date": "2026-12-24",
   "daily_counts": {
     "2026-12-23": 5,
     "2026-12-24": 14
