@@ -15,7 +15,8 @@
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798084824.A.DD7.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798084833.A.CB0.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798087473.A.63D.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798096991.A.A1F.html"
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798096991.A.A1F.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798105225.A.571.html"
     ],
     "PTT MobilePay 行動支付板": [
       "https://www.ptt.cc/bbs/MobilePay/M.1797822657.A.9EB.html",
@@ -31,7 +32,6 @@
       "https://www.ptt.cc/bbs/creditcard/M.1798079974.A.12C.html"
     ],
     "RSS:7a324d4b745e2eb156096301c5ac93ef6a899c2c611199ed49a2588371f14c0f": [
-      "https://news.google.com/rss/articles/CBMiSEFVX3lxTE52WlY5WXJjc21meXZ2LW0ySktFOHhabDcyVVdENFNxbWtCbzhDNWM5QmNkNmhnNVV6ZlN4eVFxTEJfWnFTZnkya9IBTEFVX3lxTE5vSU14WkpTLXF2emoxN3ZhOFJ6dmpFZXJvOFQxd195WDhFem05LWlSSGU3OHNpdTFJMWdCZnZSVXgzWWFNSHp1MUZSa2o?oc=5",
       "https://news.google.com/rss/articles/CBMipgNBVV95cUxPR0d2VjdMcTJLZ2lrV2pMSW5Fa3JfZDNzMi1Vb1hRdkNqc08zMGdaVmxiNi1rQUJyNEJVeGNuODN1dmFyMGV4bXpBSFE0aDhVWUxSQlFMLVNCYXpfOFhGazRvaWdRRTNNaVh3NGVaclNSYmJvSUo1R0lsamgySEhBbW5kNXVmUXlNME10MVNJZXpsWk9TcmtrVVZYWnhkdkh3YU9veUhxMzAyM0FValVGdHJ4Q0FQMmJiX01KWWVabEFON2o3YnhhVks3NXhkWTdWbUNpcWhwanhsNVNyMllodXB5MmROTDFfMlgxdUx5anZWZlk5d3hldlpEUmgtRldYMlRpOXZkRjJEb2toRTlBZV9sUUZBYS1XWS1ObVdWblk2MzN2RWcycWhWWkdPek9LQWZINFB0UG13ZzVsZjUwTVgwWm1ORTVsNHFObGtBMGVBcDVJZGJOeGNoS2NoQW95d3R1eE0yeEhaUnFxZWF4TXNiV051TVB6d2N4WERkN0Z4VUs0a0JDQ2s0dDBwNG00VW5PRTl0Wmw4bEVKX2ZBYjY5eUN4QQ?oc=5"
     ],
     "RSS:9a04e16313b4433391ec05c000db151be3f508d647378ac5c270f18b18698cbb": [
@@ -113,7 +113,8 @@
     "08c8cd8c109a79a9": "2026-12-24T12:15:45.798509+08:00",
     "c5e9f3985a79bc34": "2026-12-24T12:45:43.590197+08:00",
     "063e06e21d0d28d3": "2026-12-24T15:30:44.904010+08:00",
-    "698d5125db5c3bad": "2026-12-24T16:45:47.651494+08:00"
+    "698d5125db5c3bad": "2026-12-24T16:45:47.651494+08:00",
+    "0339a6e58444cfe5": "2026-12-24T17:45:34.047961+08:00"
   },
   "digest_pending": [
     {
@@ -141,7 +142,7 @@
   "last_digest_date": "2026-12-23",
   "daily_counts": {
     "2026-12-23": 5,
-    "2026-12-24": 10
+    "2026-12-24": 11
   },
   "last_weekly": "",
   "config_alert": "",
@@ -291,7 +292,8 @@
     "https://news.google.com/rss/articles/CBMirAFBVV95cUxPdVZqYUM2SWRNWUJFNWRpNFB4M3lwTWx3TGttOU9qUmNVVTFNeWlRSW9CS29ocnFPUzhzcHFqa0M0SWRHc2pnUWlEZlBNV1Rhdk9ETEZyYktRVEY2UWxqZkpwTE9MeVNUUVdCX19WcndjOUFadXVwRGZPWE5SQWg0UEZJLUwzTEszajd4TlFxeHRFazZWVjhITVlGZDZOYzRLWVVyUUNmSG9VWnBx?oc=5",
     "https://www.ptt.cc/bbs/Lifeismoney/M.1798087473.A.63D.html",
     "https://www.ptt.cc/bbs/Lifeismoney/M.1798096991.A.A1F.html",
-    "https://news.google.com/rss/articles/CBMiSEFVX3lxTE52WlY5WXJjc21meXZ2LW0ySktFOHhabDcyVVdENFNxbWtCbzhDNWM5QmNkNmhnNVV6ZlN4eVFxTEJfWnFTZnkya9IBTEFVX3lxTE5vSU14WkpTLXF2emoxN3ZhOFJ6dmpFZXJvOFQxd195WDhFem05LWlSSGU3OHNpdTFJMWdCZnZSVXgzWWFNSHp1MUZSa2o?oc=5"
+    "https://news.google.com/rss/articles/CBMiSEFVX3lxTE52WlY5WXJjc21meXZ2LW0ySktFOHhabDcyVVdENFNxbWtCbzhDNWM5QmNkNmhnNVV6ZlN4eVFxTEJfWnFTZnkya9IBTEFVX3lxTE5vSU14WkpTLXF2emoxN3ZhOFJ6dmpFZXJvOFQxd195WDhFem05LWlSSGU3OHNpdTFJMWdCZnZSVXgzWWFNSHp1MUZSa2o?oc=5",
+    "https://www.ptt.cc/bbs/Lifeismoney/M.1798105225.A.571.html"
   ],
   "baseline_urls": {
     "PTT hypermall 量販板": [
