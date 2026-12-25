@@ -747,12 +747,16 @@ class DeployedConfigTests(unittest.TestCase):
         self.assertEqual(config["ptt_pages"], 1)
         self.assertEqual(config["ptt_pages_by_board"], {})
         self.assertEqual(config["max_notifications"], 20)
-        self.assertEqual(config["watch_keywords"], ["札幌", "首爾", "虎航", "樂桃", "真航空", "酷航"])
+        # 加入 GAP、UNIQLO、出清、破盤（見 test_feed_binding.DeployedLifeDealConfigTests）
+        self.assertEqual(config["watch_keywords"], ["札幌", "首爾", "虎航", "樂桃", "真航空", "酷航", "GAP", "UNIQLO", "出清", "破盤"])
         self.assertEqual(config["media_blacklist"], [])
         self.assertEqual(config["price_watches"], [])
-        self.assertTrue(all(f.get("when") == "7d" and f.get("noise_filter") for f in config["rss_feeds"]))
-        # 6 個 PTT 看板 + 5 個 RSS（札幌、首爾、北海道、仁川、廉航）
-        self.assertEqual(len(main.build_sources(config)), 11)
+        # 5 個機票 feed 維持 7d＋促銷詞過濾；2 個生活優惠 feed 另有自己的設定
+        flights = [f for f in config["rss_feeds"] if f["name"].startswith("機票促銷")]
+        self.assertEqual(len(flights), 5)
+        self.assertTrue(all(f.get("when") == "7d" and f.get("noise_filter") for f in flights))
+        # 6 個 PTT 看板 + 7 個 RSS（5 個機票 + 2 個生活優惠）
+        self.assertEqual(len(main.build_sources(config)), 13)
 
 
 if __name__ == "__main__":

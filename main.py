@@ -160,7 +160,9 @@ def build_sources(config: dict[str, Any], fetch=None) -> list[tuple[str, SourceF
         synonym_context = tuple(feed.get("synonym_context") or config.get("rss_synonym_context", ())) if synonyms else ()
         promo = tuple(feed.get("promo_keywords") or config.get("rss_promo_keywords", ())) if noise else ()
 
-        def fetch_one(feed=feed, route=route, promo=promo) -> list[Article]:
+        # 預設參數綁定本輪迴圈的值；不綁定的話，所有 feed 會共用最後一個 feed 的同義詞（晚綁定 bug）
+        def fetch_one(feed=feed, route=route, promo=promo, synonyms=synonyms,
+                      synonym_context=synonym_context) -> list[Article]:
             request_url = add_when_operator(feed["url"], feed.get("when"))
             return parse_feed_xml(fetch(request_url), feed["name"], feed["require_info_or_hot"],
                                   base_url=feed["url"], route_keywords=route, promo_keywords=promo,

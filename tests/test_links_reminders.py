@@ -505,9 +505,9 @@ class RouteSynonymTests(BotCase):
             self.assertEqual(feeds[name]["route_synonyms"], [synonym])
             self.assertEqual(feeds[name]["route_keywords"], [])
         self.assertEqual(len({f["url"] for f in config["rss_feeds"]}), len(config["rss_feeds"]))
-        self.assertTrue(all(f["noise_filter"] and f["when"] == "7d" for f in config["rss_feeds"]))
+        self.assertTrue(all(f["noise_filter"] and f["when"] == "7d" for f in config["rss_feeds"] if f["name"].startswith("機票促銷")))
         self.assertEqual(config["rss_promo_keywords"], ["促銷", "優惠", "特價", "折扣", "買一送一", "限時", "開賣", "元起", "0元", "免費", "早鳥", "快閃"])
-        self.assertEqual(config["watch_keywords"], ["札幌", "首爾", "虎航", "樂桃", "真航空", "酷航"])
+        self.assertEqual(config["watch_keywords"], ["札幌", "首爾", "虎航", "樂桃", "真航空", "酷航", "GAP", "UNIQLO", "出清", "破盤"])
 
 
 if __name__ == "__main__":

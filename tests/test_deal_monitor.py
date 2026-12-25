@@ -43,7 +43,11 @@ from deal_monitor.sources.ptt import (  # noqa: E402
 from deal_monitor.sources.rss import fetch_rss_articles, parse_feed_xml  # noqa: E402
 from deal_monitor.telegram import format_message, format_plain_message  # noqa: E402
 
-CONFIG = dict(DEFAULT_CONFIG)
+# 這些舊測試用真實時鐘，文章日期寫死為 2026-12-19：
+# - 預設安靜時段（00:00–07:00）會讓它們在夜間失敗；
+# - 預設只收 7 天內的文章，日期一過就會被當成過期。
+# 所以安排階段關閉安靜時段、放寬文章年齡上限（斷言不變），讓測試不隨真實時間腐壞。
+CONFIG = dict(DEFAULT_CONFIG, quiet_hours={"enabled": False}, max_article_age_days=365)
 
 
 def make_article(title: str, url: str = "https://example.com/1", **kwargs) -> Article:

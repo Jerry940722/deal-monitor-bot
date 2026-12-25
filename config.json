@@ -18,7 +18,14 @@
     "地區限定",
     "請益",
     "討論",
-    "已結束"
+    "已結束",
+    "Re:",
+    "持股",
+    "法人",
+    "股票",
+    "台股",
+    "庫存股",
+    "法拍"
   ],
   "vip_keywords": [
     "foodpanda",
@@ -46,14 +53,18 @@
     "虎航",
     "樂桃",
     "真航空",
-    "酷航"
+    "酷航",
+    "GAP",
+    "UNIQLO",
+    "出清",
+    "破盤"
   ],
   "media_blacklist": [],
   "daily_digest_enabled": true,
   "digest_hour": 21,
   "title_dedupe_days": 3,
   "fetch_post_body": true,
-  "daily_notification_limit": 150,
+  "daily_notification_limit": 6,
   "quiet_hours": {
     "enabled": true,
     "start": "00:00",
@@ -66,6 +77,7 @@
   "deal_links_enabled": true,
   "deadline_reminder_enabled": true,
   "deadline_reminder_hour": 8,
+  "digest_max_items": 30,
   "rss_feeds": [
     {
       "name": "機票促銷｜札幌",
@@ -129,6 +141,45 @@
         "樂桃",
         "捷星",
         "亞航"
+      ]
+    },
+    {
+      "name": "生活優惠｜價格異常",
+      "url": "https://news.google.com/rss/search?q=%E5%87%BA%E6%B8%85%20OR%20%E7%A0%B4%E7%9B%A4%20OR%20%E6%AE%BA%E5%88%B0%E9%AA%A8%E6%8A%98%20OR%20%E7%8B%82%E6%AE%BA%20OR%20%E6%B8%85%E5%80%89%20OR%200.3%E6%8A%98%20OR%20%E6%95%B4%E9%9D%A2%E7%89%86&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+      "require_info_or_hot": false,
+      "when": "1d",
+      "max_article_age_days": 2,
+      "noise_filter": false,
+      "route_keywords": [
+        "出清",
+        "破盤",
+        "骨折",
+        "狂殺",
+        "殺瘋",
+        "殺到",
+        "清倉",
+        "整面牆",
+        "0.3折",
+        "1折",
+        "2折",
+        "3折"
+      ]
+    },
+    {
+      "name": "生活優惠｜服飾品牌",
+      "url": "https://news.google.com/rss/search?q=GAP%20OR%20UNIQLO%20OR%20%E7%84%A1%E5%8D%B0%E8%89%AF%E5%93%81%20OR%20ZARA%20OR%20H%26M&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+      "require_info_or_hot": false,
+      "when": "2d",
+      "max_article_age_days": 2,
+      "noise_filter": false,
+      "route_keywords": [
+        "出清",
+        "特賣",
+        "下殺",
+        "破盤",
+        "殺到",
+        "折起",
+        "週年慶"
       ]
     }
   ],

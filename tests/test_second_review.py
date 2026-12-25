@@ -31,7 +31,8 @@ class SecondReviewTests(unittest.TestCase):
         self.write_config(max_notifications=600)
 
     def write_config(self, **items):
-        self.config.write_text(json.dumps({"ptt_boards": [], **items}))
+        # 這組測試用真實時鐘；預設安靜時段（00:00–07:00）會讓夜間執行失敗，所以安排階段關閉（斷言不變）
+        self.config.write_text(json.dumps({"ptt_boards": [], "quiet_hours": {"enabled": False}, **items}))
 
     def run_bot(self, sources=(), **kwargs):
         kwargs.setdefault("sender", self.sent.append)

@@ -621,3 +621,17 @@ feed 可加 `route_synonyms`（例如 `["北海道"]`）與選填的 `synonym_co
 | `deadline_reminder_enabled`／`deadline_reminder_hour` | true／8 | 到期提醒 |
 | `rss_synonym_context` | 機票、航班、航空… | 同義詞要同時出現的情境詞 |
 | feed 的 `route_synonyms`／`synonym_context` | 無 | 每個 RSS feed 的路線同義詞 |
+
+
+---
+
+# 生活優惠新聞 feed 與關鍵字調整（2026-12-26）
+
+- **修正**：`build_sources` 裡各 RSS feed 的路線同義詞（`route_synonyms`／`synonym_context`）原本在迴圈中晚綁定，所有 feed 會共用最後一個 feed 的值，造成同義詞功能失效、只有同義詞的 feed（北海道、仁川）完全沒有路線過濾。現在每個 feed 各自綁定。
+- **新增兩個 Google News feed**（`noise_filter: false`，只靠 `route_keywords` 過濾標題）：
+  - 「生活優惠｜價格異常」：出清、破盤、殺到骨折、狂殺、清倉、0.3 折、整面牆（`when: 1d`、文章最多 2 天）。
+  - 「生活優惠｜服飾品牌」：GAP、UNIQLO、無印良品、ZARA、H&M（`when: 2d`、文章最多 2 天）。
+  - 同一事件不同媒體的標題不同，標題去重擋不住，爆款事件可能一次收到數則。
+  - 這兩個網址我沒能在建置環境實測 Google 對中文 OR 的回傳品質；部署後請看 log 裡該來源的「抓到 N」，並在瀏覽器開網址確認有新聞回傳。
+- **關鍵字**：`blacklist_keywords` 加入 `Re:`（回文）與財經詞（持股、法人、股票、台股、庫存股、法拍）；`watch_keywords` 加入 GAP、UNIQLO、出清、破盤（命中即升為即時、並繞過推文門檻）。
+- **節流**：`daily_notification_limit` 改為 6（只限制非即時通知，多的進 21 點彙總），`digest_max_items` 改為 30。程式內建預設值不變（150／15）。

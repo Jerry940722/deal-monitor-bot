@@ -58,7 +58,7 @@ class WorkflowTests(unittest.TestCase):
     def test_real_config_json_passes_validation_and_has_new_defaults(self):
         config = load_config(ROOT / "config.json")
         validate_config(config)
-        self.assertEqual(config["daily_notification_limit"], 150)
+        self.assertEqual(config["daily_notification_limit"], 6)  # 部署設定；程式內建預設仍是 150
         self.assertEqual(config["quiet_hours"], {"enabled": True, "start": "00:00", "end": "07:00"})
         self.assertEqual((config["weekly_summary_enabled"], config["weekly_summary_weekday"],
                           config["weekly_summary_hour"], config["activity_retention_days"]), (True, 0, 9, 14))
