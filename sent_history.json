@@ -58,6 +58,9 @@
     "RSS:a16ba3a9e791e557de1ae0686f9e8fbed79545852037e833ae9250bb740c557c": [
       "https://news.google.com/rss/articles/CBMiPEFVX3lxTE56NVZtclo4WlpWd1NOWmFsMU04ZVB2VXRiQncxTkdLRE5Wb3MxUWx2YWt4dmZLOVhkVFdxWQ?oc=5",
       "https://news.google.com/rss/articles/CBMiPEFVX3lxTE9ENnN0VTEzekc0NEdiR0tWYW9WVjdsMkF6YU84cjRCQVNuS1BQa2RFWTJpMmgtZTVRcDRCTw?oc=5"
+    ],
+    "RSS:f7e63a5940ca3f42dffa09a3540c1554730dcafc3047cd9a06769b5354d5672f": [
+      "https://news.google.com/rss/articles/CBMi5wJBVV95cUxQY3FweVExdUtmWFNzOUxZSGZITmdRLTE2ZEhwV21QZllYNkFDTUpfZ25kazB3dzhUbmhRYzZRaXJFcXd2eUIzSXpBSEVhbHZqdGNycnZWQkNHM3lxWHV0QXEtbUp4YmVqSzktN1NlbXpuMTd0V3pzNlg4eEZVd1psXzlfcE9Yc3BIYjBDYVJ1VXI5b2M0UC1XYjczVHZoZnZPcU1jS0t1aUwteHh1cUxaN0RkekpWZW01UVliRC0xOGVpeFBEekhSNkFiamlUZzRhcy1QVkJVQncxaVNVOG9KMUpwWURjNExpTFNrbk9FNVJoRXNnSjA5RnVlYmtSTHZqSEpqd3lNVlctc1FfM3hISEJYSmYwS0tObWVacnNib3dzODIxZF83ZDNDc29oa1dSNklyZkdGeDhTOTRoWUtwQ0xLUlk2RTZyZ1pZR0RRdG1tUmVodjl3c3lnWEdlUTZaU2ppVVZlbw?oc=5"
     ]
   },
   "source_health": {
@@ -150,7 +153,17 @@
     "f321f8d57f833979": "2026-12-25T21:30:44.789489+08:00",
     "363f0817eb1e79a2": "2026-12-25T23:30:42.669414+08:00"
   },
-  "digest_pending": [],
+  "digest_pending": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMi5wJBVV95cUxQY3FweVExdUtmWFNzOUxZSGZITmdRLTE2ZEhwV21QZllYNkFDTUpfZ25kazB3dzhUbmhRYzZRaXJFcXd2eUIzSXpBSEVhbHZqdGNycnZWQkNHM3lxWHV0QXEtbUp4YmVqSzktN1NlbXpuMTd0V3pzNlg4eEZVd1psXzlfcE9Yc3BIYjBDYVJ1VXI5b2M0UC1XYjczVHZoZnZPcU1jS0t1aUwteHh1cUxaN0RkekpWZW01UVliRC0xOGVpeFBEekhSNkFiamlUZzRhcy1QVkJVQncxaVNVOG9KMUpwWURjNExpTFNrbk9FNVJoRXNnSjA5RnVlYmtSTHZqSEpqd3lNVlctc1FfM3hISEJYSmYwS0tObWVacnNib3dzODIxZF83ZDNDc29oa1dSNklyZkdGeDhTOTRoWUtwQ0xLUlk2RTZyZ1pZR0RRdG1tUmVodjl3c3lnWEdlUTZaU2ppVVZlbw?oc=5",
+      "title": "前 Rockstar 攝影師：AI 可令《碧血狂殺3》加速兼超越《俠盜獵車手6》",
+      "source": "生活優惠｜價格異常",
+      "topic": "",
+      "push": null,
+      "added_at": "2026-12-26T01:15:35.093738+08:00",
+      "why": "安靜時段"
+    }
+  ],
   "digest_seen": {
     "https://www.ptt.cc/bbs/creditcard/M.1797960851.A.236.html": "2026-12-24T10:15:34.671556+08:00",
     "https://www.ptt.cc/bbs/MobilePay/M.1797930694.A.41E.html": "2026-12-25T16:30:44.147702+08:00"
