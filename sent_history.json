@@ -89,7 +89,7 @@
       "alerted": false
     },
     "RSS:7a324d4b745e2eb156096301c5ac93ef6a899c2c611199ed49a2588371f14c0f": {
-      "failures": 1,
+      "failures": 0,
       "alerted": false
     },
     "RSS:9a04e16313b4433391ec05c000db151be3f508d647378ac5c270f18b18698cbb": {
@@ -355,7 +355,6 @@
       "https://www.ptt.cc/bbs/MobilePay/M.1797631553.A.FA0.html"
     ],
     "RSS:35a6e6fec8488b7782c234f106f688360604b306fd0ed18d1db7423fffd3d8c8": [
-      "https://news.google.com/rss/articles/CBMiUkFVX3lxTFB2dVJHbFJEZmRXcHhaeU9Fdm81M0hOWS02bURWaUJYUDRUd2dtZ01pRENGM050LXdPS0oycno5VmRydWdUeTdsbXFFUUQ1el9BTFE?oc=5",
       "https://news.google.com/rss/articles/CBMigAFBVV95cUxQUXZKQ1RLbkt1dXg0d251R18zRjQ1TzZzSjVCMW9oRDNBa0RnNUF1RUpuLU91cnc5YkJEdW9laTdiSHNncnFnbUQ4Q1BKSjFmbHZSZ3NheWpzcUV2NzFCOVR0bnU0OGFLTW5UR0xOVkFpbVdWaXBPNUw3M3ZVQ2twTg?oc=5"
     ],
     "RSS:004e060cd85c0eb80fef50c5acc10b963fbebb6e9c6d0e5f883e0c9cf0a5a369": [
