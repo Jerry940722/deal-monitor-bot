@@ -2,7 +2,8 @@
   "version": 1,
   "window_processed": {
     "PTT Lifeismoney 省錢板": [
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798176620.A.40D.html"
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798176620.A.40D.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798187690.A.D46.html"
     ],
     "PTT MobilePay 行動支付板": [
       "https://www.ptt.cc/bbs/MobilePay/M.1797822657.A.9EB.html",
@@ -73,23 +74,23 @@
       "alerted": false
     },
     "RSS:7a324d4b745e2eb156096301c5ac93ef6a899c2c611199ed49a2588371f14c0f": {
-      "failures": 1,
+      "failures": 0,
       "alerted": false
     },
     "RSS:9a04e16313b4433391ec05c000db151be3f508d647378ac5c270f18b18698cbb": {
-      "failures": 1,
+      "failures": 0,
       "alerted": false
     },
     "RSS:a16ba3a9e791e557de1ae0686f9e8fbed79545852037e833ae9250bb740c557c": {
-      "failures": 1,
+      "failures": 0,
       "alerted": false
     },
     "RSS:35a6e6fec8488b7782c234f106f688360604b306fd0ed18d1db7423fffd3d8c8": {
-      "failures": 1,
+      "failures": 0,
       "alerted": false
     },
     "RSS:004e060cd85c0eb80fef50c5acc10b963fbebb6e9c6d0e5f883e0c9cf0a5a369": {
-      "failures": 1,
+      "failures": 0,
       "alerted": false
     }
   },
@@ -120,7 +121,8 @@
     "c9a1c42861b0cd10": "2026-12-25T01:30:40.901932+08:00",
     "0edcb9f0c2977f9a": "2026-12-25T13:30:41.027196+08:00",
     "fa61b32b2be603fc": "2026-12-25T13:45:32.515084+08:00",
-    "2b462cf12dd88cc6": "2026-12-25T16:00:51.111635+08:00"
+    "2b462cf12dd88cc6": "2026-12-25T16:00:51.111635+08:00",
+    "e47e168c04dde486": "2026-12-25T16:45:33.579255+08:00"
   },
   "digest_pending": [
     {
@@ -167,7 +169,7 @@
   "daily_counts": {
     "2026-12-23": 5,
     "2026-12-24": 15,
-    "2026-12-25": 4
+    "2026-12-25": 5
   },
   "last_weekly": "",
   "config_alert": "",
@@ -334,7 +336,8 @@
     "https://news.google.com/rss/articles/CBMiTEFVX3lxTE55VzN1bF9ERTdXWE1ub3RTNFVxaGZ5eGgwbHhtT0JxVFBYZVJMcGRNZGZvUFhSTlFvWHdDNmpkdE1hVE1GOVhXRTh5SlU?oc=5",
     "https://www.ptt.cc/bbs/Lifeismoney/M.1798176293.A.4A5.html",
     "https://www.ptt.cc/bbs/Lifeismoney/M.1798176620.A.40D.html",
-    "https://www.ptt.cc/bbs/creditcard/M.1798185628.A.9C7.html"
+    "https://www.ptt.cc/bbs/creditcard/M.1798185628.A.9C7.html",
+    "https://www.ptt.cc/bbs/Lifeismoney/M.1798187690.A.D46.html"
   ],
   "baseline_urls": {
     "PTT MobilePay 行動支付板": [
