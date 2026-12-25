@@ -4,15 +4,22 @@
     "地區限定",
     "請益",
     "討論",
-    "已結束"
+    "已結束",
+    "Re:",
+    "持股",
+    "法人",
+    "股票",
+    "台股",
+    "庫存股",
+    "法拍"
   ],
   "daily_digest_enabled": true,
-  "daily_notification_limit": 150,
+  "daily_notification_limit": 6,
   "deadline_reminder_enabled": true,
   "deadline_reminder_hour": 8,
   "deal_links_enabled": true,
   "digest_hour": 21,
-  "digest_max_items": 15,
+  "digest_max_items": 30,
   "digest_min_push": 10,
   "fetch_budget_seconds": 120,
   "fetch_post_body": true,
@@ -111,6 +118,45 @@
       ],
       "url": "https://news.google.com/rss/search?q=%E5%8F%B0%E7%81%A3%20%E5%BB%89%E8%88%AA%20%E4%BF%83%E9%8A%B7&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
       "when": "7d"
+    },
+    {
+      "max_article_age_days": 2,
+      "name": "生活優惠｜價格異常",
+      "noise_filter": false,
+      "require_info_or_hot": false,
+      "route_keywords": [
+        "出清",
+        "破盤",
+        "骨折",
+        "狂殺",
+        "殺瘋",
+        "殺到",
+        "清倉",
+        "整面牆",
+        "0.3折",
+        "1折",
+        "2折",
+        "3折"
+      ],
+      "url": "https://news.google.com/rss/search?q=%E5%87%BA%E6%B8%85%20OR%20%E7%A0%B4%E7%9B%A4%20OR%20%E6%AE%BA%E5%88%B0%E9%AA%A8%E6%8A%98%20OR%20%E7%8B%82%E6%AE%BA%20OR%20%E6%B8%85%E5%80%89%20OR%200.3%E6%8A%98%20OR%20%E6%95%B4%E9%9D%A2%E7%89%86&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+      "when": "1d"
+    },
+    {
+      "max_article_age_days": 2,
+      "name": "生活優惠｜服飾品牌",
+      "noise_filter": false,
+      "require_info_or_hot": false,
+      "route_keywords": [
+        "出清",
+        "特賣",
+        "下殺",
+        "破盤",
+        "殺到",
+        "折起",
+        "週年慶"
+      ],
+      "url": "https://news.google.com/rss/search?q=GAP%20OR%20UNIQLO%20OR%20%E7%84%A1%E5%8D%B0%E8%89%AF%E5%93%81%20OR%20ZARA%20OR%20H%26M&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+      "when": "2d"
     }
   ],
   "rss_promo_keywords": [
@@ -161,7 +207,11 @@
     "虎航",
     "樂桃",
     "真航空",
-    "酷航"
+    "酷航",
+    "GAP",
+    "UNIQLO",
+    "出清",
+    "破盤"
   ],
   "weekly_summary_enabled": true,
   "weekly_summary_hour": 9,
