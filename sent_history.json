@@ -60,7 +60,11 @@
       "https://news.google.com/rss/articles/CBMiPEFVX3lxTE9ENnN0VTEzekc0NEdiR0tWYW9WVjdsMkF6YU84cjRCQVNuS1BQa2RFWTJpMmgtZTVRcDRCTw?oc=5"
     ],
     "RSS:f7e63a5940ca3f42dffa09a3540c1554730dcafc3047cd9a06769b5354d5672f": [
-      "https://news.google.com/rss/articles/CBMi5wJBVV95cUxQY3FweVExdUtmWFNzOUxZSGZITmdRLTE2ZEhwV21QZllYNkFDTUpfZ25kazB3dzhUbmhRYzZRaXJFcXd2eUIzSXpBSEVhbHZqdGNycnZWQkNHM3lxWHV0QXEtbUp4YmVqSzktN1NlbXpuMTd0V3pzNlg4eEZVd1psXzlfcE9Yc3BIYjBDYVJ1VXI5b2M0UC1XYjczVHZoZnZPcU1jS0t1aUwteHh1cUxaN0RkekpWZW01UVliRC0xOGVpeFBEekhSNkFiamlUZzRhcy1QVkJVQncxaVNVOG9KMUpwWURjNExpTFNrbk9FNVJoRXNnSjA5RnVlYmtSTHZqSEpqd3lNVlctc1FfM3hISEJYSmYwS0tObWVacnNib3dzODIxZF83ZDNDc29oa1dSNklyZkdGeDhTOTRoWUtwQ0xLUlk2RTZyZ1pZR0RRdG1tUmVodjl3c3lnWEdlUTZaU2ppVVZlbw?oc=5"
+      "https://news.google.com/rss/articles/CBMi5wJBVV95cUxQY3FweVExdUtmWFNzOUxZSGZITmdRLTE2ZEhwV21QZllYNkFDTUpfZ25kazB3dzhUbmhRYzZRaXJFcXd2eUIzSXpBSEVhbHZqdGNycnZWQkNHM3lxWHV0QXEtbUp4YmVqSzktN1NlbXpuMTd0V3pzNlg4eEZVd1psXzlfcE9Yc3BIYjBDYVJ1VXI5b2M0UC1XYjczVHZoZnZPcU1jS0t1aUwteHh1cUxaN0RkekpWZW01UVliRC0xOGVpeFBEekhSNkFiamlUZzRhcy1QVkJVQncxaVNVOG9KMUpwWURjNExpTFNrbk9FNVJoRXNnSjA5RnVlYmtSTHZqSEpqd3lNVlctc1FfM3hISEJYSmYwS0tObWVacnNib3dzODIxZF83ZDNDc29oa1dSNklyZkdGeDhTOTRoWUtwQ0xLUlk2RTZyZ1pZR0RRdG1tUmVodjl3c3lnWEdlUTZaU2ppVVZlbw?oc=5",
+      "https://news.google.com/rss/articles/CBMiTEFVX3lxTE03SmxtSWZFbTNjM0REUUROODJqRGczU1FYUV83SDFVZnZyVWNCYnhYNnJqNnBNTWJhSnpXZXBrYjBZLVAtbGt0Z3NNOFA?oc=5"
+    ],
+    "RSS:e06922ac8d89e00a2795f914d9bc422cd71cc92d13c8ea946d6ff04d3a2bb10d": [
+      "https://news.google.com/rss/articles/CBMiTEFVX3lxTE03SmxtSWZFbTNjM0REUUROODJqRGczU1FYUV83SDFVZnZyVWNCYnhYNnJqNnBNTWJhSnpXZXBrYjBZLVAtbGt0Z3NNOFA?oc=5"
     ]
   },
   "source_health": {
@@ -151,7 +155,8 @@
     "fbf303cb1b0fb79c": "2026-12-25T19:30:40.513397+08:00",
     "4bb99ebec06a6343": "2026-12-25T19:45:32.372145+08:00",
     "f321f8d57f833979": "2026-12-25T21:30:44.789489+08:00",
-    "363f0817eb1e79a2": "2026-12-25T23:30:42.669414+08:00"
+    "363f0817eb1e79a2": "2026-12-25T23:30:42.669414+08:00",
+    "d2aa675c36949de8": "2026-12-26T03:45:33.607576+08:00"
   },
   "digest_pending": [
     {
@@ -172,7 +177,8 @@
   "daily_counts": {
     "2026-12-23": 5,
     "2026-12-24": 15,
-    "2026-12-25": 11
+    "2026-12-25": 11,
+    "2026-12-26": 1
   },
   "last_weekly": "",
   "config_alert": "",
@@ -348,7 +354,8 @@
     "https://news.google.com/rss/articles/CBMiPEFVX3lxTE9ENnN0VTEzekc0NEdiR0tWYW9WVjdsMkF6YU84cjRCQVNuS1BQa2RFWTJpMmgtZTVRcDRCTw?oc=5",
     "https://www.ptt.cc/bbs/Lifeismoney/M.1798198328.A.DE9.html",
     "https://www.ptt.cc/bbs/creditcard/M.1797960851.A.236.html",
-    "https://www.ptt.cc/bbs/Lifeismoney/M.1798212383.A.2D0.html"
+    "https://www.ptt.cc/bbs/Lifeismoney/M.1798212383.A.2D0.html",
+    "https://news.google.com/rss/articles/CBMiTEFVX3lxTE03SmxtSWZFbTNjM0REUUROODJqRGczU1FYUV83SDFVZnZyVWNCYnhYNnJqNnBNTWJhSnpXZXBrYjBZLVAtbGt0Z3NNOFA?oc=5"
   ],
   "baseline_urls": {
     "PTT MobilePay 行動支付板": [
