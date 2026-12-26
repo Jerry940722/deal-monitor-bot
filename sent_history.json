@@ -10,7 +10,8 @@
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798252575.A.871.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798258637.A.0D2.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798277421.A.8F8.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798301359.A.02C.html"
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798301359.A.02C.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798302873.A.F86.html"
     ],
     "PTT MobilePay 行動支付板": [
       "https://www.ptt.cc/bbs/MobilePay/M.1797822657.A.9EB.html",
@@ -184,6 +185,15 @@
       "topic": "",
       "push": 1,
       "added_at": "2026-12-27T00:15:38.968576+08:00",
+      "why": "安靜時段"
+    },
+    {
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798302873.A.F86.html",
+      "title": "[情報] Lp+3",
+      "source": "PTT Lifeismoney 省錢板",
+      "topic": "",
+      "push": 1,
+      "added_at": "2026-12-27T00:45:33.614600+08:00",
       "why": "安靜時段"
     }
   ],
