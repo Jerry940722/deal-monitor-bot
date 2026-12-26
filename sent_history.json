@@ -71,6 +71,10 @@
       "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5HZGNpS0U4UWFWZ2QzY0gzc0hGbVdOM0lUSDk4SUgtQzlkQ08tR09aNndrMlB5Y3BJbFZGY2trdUlZN3hjME1rNDFTZlNjNkZLSVZabTBiQ3VHS1R5d2fSAUtBVV95cUxNOFM1ZFdWbXJWNm9fa25peXEzekZZck5VamdCOEJXYVMyMWtMNGVZQnpBaTJtYlRFWjRPUEhqU1dnMEFjdnNkQ2NEQ1U?oc=5",
       "https://news.google.com/rss/articles/CBMibkFVX3lxTE10aHNfR2pCekhPWE80OWpucXluYnNhMDlVQkExdzJKa2EzbW9pQ09BU0h1Y014RldUM2U4Qnd4WDFkU0E0Qjd4NkdKRWpNakYza2FVVXJBYlJGWTJudmlKbi0wM1MtNjdGVDlWb3Z3?oc=5",
       "https://news.google.com/rss/articles/CBMihgFBVV95cUxQcGhaRHhkMWcxYm4tVGY5OUQtYjFCX09QbUdVbGNNZ1dPTVd6Q2dFYXN2TldHU19PWEFmSGU4dnZ0XzFpYmNTYVF3NTV4WmV0SHJTMFlZTHcwVGluazBBcWhRZzVsMGNYbWV2SVNJRXF1QmdhOXA2Uk9qTnprMVdiWllFQ0dHUQ?oc=5"
+    ],
+    "RSS:a16ba3a9e791e557de1ae0686f9e8fbed79545852037e833ae9250bb740c557c": [
+      "https://news.google.com/rss/articles/CBMiPEFVX3lxTE56NVZtclo4WlpWd1NOWmFsMU04ZVB2VXRiQncxTkdLRE5Wb3MxUWx2YWt4dmZLOVhkVFdxWQ?oc=5",
+      "https://news.google.com/rss/articles/CBMiPEFVX3lxTE9ENnN0VTEzekc0NEdiR0tWYW9WVjdsMkF6YU84cjRCQVNuS1BQa2RFWTJpMmgtZTVRcDRCTw?oc=5"
     ]
   },
   "source_health": {
@@ -103,7 +107,7 @@
       "alerted": false
     },
     "RSS:9a04e16313b4433391ec05c000db151be3f508d647378ac5c270f18b18698cbb": {
-      "failures": 0,
+      "failures": 1,
       "alerted": false
     },
     "RSS:a16ba3a9e791e557de1ae0686f9e8fbed79545852037e833ae9250bb740c557c": {
