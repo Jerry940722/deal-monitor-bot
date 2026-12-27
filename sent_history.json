@@ -150,46 +150,9 @@
     "0db8be6bad6aa18d": "2026-12-27T12:00:49.411952+08:00",
     "5b5e84dd159c8729": "2026-12-27T15:15:30.152504+08:00"
   },
-  "digest_pending": [
-    {
-      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798301359.A.02C.html",
-      "title": "[情報] GU冬衣特價",
-      "source": "PTT Lifeismoney 省錢板",
-      "topic": "",
-      "push": 1,
-      "added_at": "2026-12-27T00:15:38.968576+08:00",
-      "why": "安靜時段"
-    },
-    {
-      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798302873.A.F86.html",
-      "title": "[情報] Lp+3",
-      "source": "PTT Lifeismoney 省錢板",
-      "topic": "",
-      "push": 1,
-      "added_at": "2026-12-27T00:45:33.614600+08:00",
-      "why": "安靜時段"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1WMW9XbV9ub0t4OWhPQmdYbjA3XzVUWW1jem1tWjBtckxPaGlPLVJ4TWpJSkszbDRsZXVCVUMxSzM3dHdLNm5GX2ZQM3ZRbG8?oc=5",
-      "title": "獲利80.8萬美元，某巨鯨持倉22天後清倉1888.8萬美元ETH",
-      "source": "生活優惠｜價格異常",
-      "topic": "",
-      "push": null,
-      "added_at": "2026-12-27T04:15:31.794904+08:00",
-      "why": "安靜時段"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9Vd1JKV1ZkbGRMekpTUmtwU1NRSV9hOG5kd1E3SUFtWUZSSFllMXpGa2Z1X255RGhYNDJYYXkxUzZkVHlRUHpYOEl4TkdTcVhxQ3FV?oc=5",
-      "title": "GU雪靴超狂下殺只要190元！過來人曝實穿經驗：走10萬步都不痛| 摳門省錢達人| 生活",
-      "source": "生活優惠｜服飾品牌",
-      "topic": "",
-      "push": null,
-      "added_at": "2026-12-27T19:00:48.569922+08:00",
-      "why": "已達每日上限"
-    }
-  ],
+  "digest_pending": [],
   "digest_seen": {},
-  "last_digest_date": "2026-12-26",
+  "last_digest_date": "2026-12-27",
   "daily_counts": {
     "2026-12-24": 15,
     "2026-12-25": 11,
