@@ -32,6 +32,7 @@
     ],
     "RSS:f7e63a5940ca3f42dffa09a3540c1554730dcafc3047cd9a06769b5354d5672f": [
       "https://news.google.com/rss/articles/CBMi8wJBVV95cUxQb1lIWUtkcjBrVURTY1FWSndmQlExUUdDVzI3T1VBTXprV1djOUs1SGZMUHQ4MG41MWRHYWFpNWN0STdIWWRXakpEdWEzVnFScThudkdKRXd3aGJGcTVGdDlNMjcyeUdfOFQzdnFLUi15RmtGX1BBa2cyWl9mMFYtRzA4OTRLS1JWV0xGRmlIeVp1dTVMcElWRXFaM00zd1V6eDNfZ3hpakJ3bmszZ1BNZDRnQXpwLWJqSFJCS2I4Y25TQ2pwSU84Ti1md1NkNWJEalp1TDNYSEI3VW16d2dZanlUcDRjV3hJeFFiQmhoMm54dnFmWDJmZWlPT3hlZnhSQTZOV2ZMSGhQQ1g1VldaNVFZUjBhUmtkWW4xMWlfTzFKTVVxek5uak91eEQ3azZSZEV0bVl6T1JDci1UdTJCUGY2RnA1SWtFSkkzMXhHUVZDdEdDa1BkaU5sQlRIbU9ham8tUTg5cENuOHFGOVdoVUlVcw?oc=5",
+      "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1QVjFwVkRVeTY0N1d2Y3JFd3FkbHpZTjQtTlZLakFQM1g2YlBLa2wwbzdCQnhwTWJWNzZuRnliUTN6Q2tDZU4zYVZpXzhxeW8?oc=5",
       "https://news.google.com/rss/articles/CBMicEFVX3lxTE1BSTJNOXF1MDJGZWJLZUxHNlo2QWJCenQ5WjRPQUdOUGI2aWo0V1ZMRWw3dEozaTl3eGhUb3JNbXFGT285dVNVRTc4U3BQM28tMy0tSFFxNEtYb3cxRU1ZUE0xeG5aNXNzOUdTNVYzM0s?oc=5",
       "https://news.google.com/rss/articles/CBMicEFVX3lxTFBTTWtHNk5VTS1fR1VKRS00S1BCV1VQOFh2VmVvaTlDSENoUGZYbHEwYWFQbmJjOW5TWkR0a3FHZ2lJSzFSZW5EUVJqSE5LZV9OUHV2ZG05ZV9nb2wwNHFtZ3BlaC1icGwyTjUtUDJsNi0?oc=5",
       "https://news.google.com/rss/articles/CBMiekFVX3lxTFBuOERLY3NMSGY0X2dnWFdkbHFJcmd0TkQyaHhyTUxicFh6SGNhVVQ0aHJTYjVQN2U5VE9zcHdhYWJCS0dTd2JOY0xwLVNOM1BJZ2JLN2tEaUNVX1BkSXdCUjY1T1ZROU1pNWlDN2xDa2tVRUZ5ZXNidnJ3?oc=5"
@@ -151,7 +152,8 @@
     "41e2ddaf9d5c52f7": "2026-12-28T09:00:47.773708+08:00",
     "e3d0127fa944f423": "2026-12-28T10:30:42.740762+08:00",
     "5b48eba3dfa3c719": "2026-12-28T11:15:31.747224+08:00",
-    "66d25ecf192cef91": "2026-12-28T12:00:49.115150+08:00"
+    "66d25ecf192cef91": "2026-12-28T12:00:49.115150+08:00",
+    "f775e5b1db56bd1a": "2026-12-28T12:15:34.677293+08:00"
   },
   "digest_pending": [
     {
@@ -171,15 +173,25 @@
       "push": 1,
       "added_at": "2026-12-28T03:15:31.599870+08:00",
       "why": "安靜時段"
+    },
+    {
+      "url": "https://www.ptt.cc/bbs/CVS/M.1798341077.A.9BD.html",
+      "title": "[商品] 全家-PEPPER'S X乖乖 聯名福袋",
+      "source": "PTT CVS 超商板",
+      "topic": "超商",
+      "push": 10,
+      "added_at": "2026-12-28T12:15:34.677293+08:00"
     }
   ],
-  "digest_seen": {},
+  "digest_seen": {
+    "https://www.ptt.cc/bbs/CVS/M.1798341077.A.9BD.html": "2026-12-28T12:15:34.677293+08:00"
+  },
   "last_digest_date": "2026-12-27",
   "daily_counts": {
     "2026-12-25": 11,
     "2026-12-26": 16,
     "2026-12-27": 6,
-    "2026-12-28": 5
+    "2026-12-28": 6
   },
   "last_weekly": "2026-W53",
   "config_alert": "",
@@ -382,7 +394,8 @@
     "https://news.google.com/rss/articles/CBMiekFVX3lxTFBuOERLY3NMSGY0X2dnWFdkbHFJcmd0TkQyaHhyTUxicFh6SGNhVVQ0aHJTYjVQN2U5VE9zcHdhYWJCS0dTd2JOY0xwLVNOM1BJZ2JLN2tEaUNVX1BkSXdCUjY1T1ZROU1pNWlDN2xDa2tVRUZ5ZXNidnJ3?oc=5",
     "https://www.ptt.cc/bbs/Lifeismoney/M.1798424239.A.7BA.html",
     "https://news.google.com/rss/articles/CBMicEFVX3lxTFBTTWtHNk5VTS1fR1VKRS00S1BCV1VQOFh2VmVvaTlDSENoUGZYbHEwYWFQbmJjOW5TWkR0a3FHZ2lJSzFSZW5EUVJqSE5LZV9OUHV2ZG05ZV9nb2wwNHFtZ3BlaC1icGwyTjUtUDJsNi0?oc=5",
-    "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5jVGM5OEtPVFNiUDlPRjQ5SzAxWkpjZXppeFhEZmh4SDluX1dnNWpmZTdrTGdjVFBLTFo4Q3FyWTFxQUxqMnlRQTE5M2ttQQ?oc=5"
+    "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5jVGM5OEtPVFNiUDlPRjQ5SzAxWkpjZXppeFhEZmh4SDluX1dnNWpmZTdrTGdjVFBLTFo4Q3FyWTFxQUxqMnlRQTE5M2ttQQ?oc=5",
+    "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1QVjFwVkRVeTY0N1d2Y3JFd3FkbHpZTjQtTlZLakFQM1g2YlBLa2wwbzdCQnhwTWJWNzZuRnliUTN6Q2tDZU4zYVZpXzhxeW8?oc=5"
   ],
   "baseline_urls": {
     "RSS:004e060cd85c0eb80fef50c5acc10b963fbebb6e9c6d0e5f883e0c9cf0a5a369": [
