@@ -14,7 +14,8 @@
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798354876.A.800.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798387258.A.E04.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798398131.A.99E.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798424239.A.7BA.html"
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798424239.A.7BA.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798442511.A.0E2.html"
     ],
     "PTT MobilePay 行動支付板": [
       "https://www.ptt.cc/bbs/MobilePay/M.1797917946.A.EE6.html"
@@ -154,7 +155,8 @@
     "66d25ecf192cef91": "2026-12-28T12:00:49.115150+08:00",
     "f775e5b1db56bd1a": "2026-12-28T12:15:34.677293+08:00",
     "50b7ee2453a91bbe": "2026-12-28T12:30:42.617005+08:00",
-    "b93588bf170ff9df": "2026-12-28T14:45:33.897718+08:00"
+    "b93588bf170ff9df": "2026-12-28T14:45:33.897718+08:00",
+    "fb989702c69b227a": "2026-12-28T15:30:47.885332+08:00"
   },
   "digest_pending": [
     {
@@ -219,7 +221,7 @@
     "2026-12-25": 11,
     "2026-12-26": 16,
     "2026-12-27": 6,
-    "2026-12-28": 8
+    "2026-12-28": 9
   },
   "last_weekly": "2026-W53",
   "config_alert": "",
@@ -229,6 +231,13 @@
       "title": "[情報] 國泰-uber one免費會員2個月",
       "deadline": "2026-12-31",
       "link": "https://reurl.cc/ny5gk8",
+      "reminded": false
+    },
+    {
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798442511.A.0E2.html",
+      "title": "[情報] 肯德基：末日漢堡買一送一",
+      "deadline": "2026-12-30",
+      "link": "",
       "reminded": false
     }
   ],
@@ -425,7 +434,8 @@
     "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5jVGM5OEtPVFNiUDlPRjQ5SzAxWkpjZXppeFhEZmh4SDluX1dnNWpmZTdrTGdjVFBLTFo4Q3FyWTFxQUxqMnlRQTE5M2ttQQ?oc=5",
     "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1QVjFwVkRVeTY0N1d2Y3JFd3FkbHpZTjQtTlZLakFQM1g2YlBLa2wwbzdCQnhwTWJWNzZuRnliUTN6Q2tDZU4zYVZpXzhxeW8?oc=5",
     "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9GZzJEdy14VzVuYUpOMWJQNkFjNmZyQzRkZFBHSjdPR3JPNFFLSUs3Q3RKMzFMTHlOb1NFNFpWaUp2ZHl5VUpEOVpHTWNFa2QxVUE?oc=5",
-    "https://news.google.com/rss/articles/CBMitgFBVV95cUxNalVPZHJ5U183ck9FR0FXeUV6ejZScnhDX2h6RHNzTVVSQnVmRGEwZjNpSndrOEl2N2h4am1nOG9SbUJuT21zazVlV2lWdFJzdEVnNlhFd01zQ19zeG4xejExUW1xMF9kM3pQZ1dBMHJKMFpBU3REY2FnYm9md1F1YXhTODFvQmJJanNVNnpQYzRzQ0tVdmNrZWV5WVM0bkJjM2h2MThpVVNwdXM1WGN6NDlHNVhsdw?oc=5"
+    "https://news.google.com/rss/articles/CBMitgFBVV95cUxNalVPZHJ5U183ck9FR0FXeUV6ejZScnhDX2h6RHNzTVVSQnVmRGEwZjNpSndrOEl2N2h4am1nOG9SbUJuT21zazVlV2lWdFJzdEVnNlhFd01zQ19zeG4xejExUW1xMF9kM3pQZ1dBMHJKMFpBU3REY2FnYm9md1F1YXhTODFvQmJJanNVNnpQYzRzQ0tVdmNrZWV5WVM0bkJjM2h2MThpVVNwdXM1WGN6NDlHNVhsdw?oc=5",
+    "https://www.ptt.cc/bbs/Lifeismoney/M.1798442511.A.0E2.html"
   ],
   "baseline_urls": {
     "RSS:004e060cd85c0eb80fef50c5acc10b963fbebb6e9c6d0e5f883e0c9cf0a5a369": [
