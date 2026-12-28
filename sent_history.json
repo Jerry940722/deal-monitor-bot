@@ -15,7 +15,8 @@
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798387258.A.E04.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798398131.A.99E.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798424239.A.7BA.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798442511.A.0E2.html"
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798442511.A.0E2.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798452807.A.F87.html"
     ],
     "PTT MobilePay 行動支付板": [
       "https://www.ptt.cc/bbs/MobilePay/M.1797917946.A.EE6.html"
@@ -245,6 +246,15 @@
       "topic": "",
       "push": null,
       "added_at": "2026-12-28T18:00:50.636043+08:00",
+      "why": "已達每日上限"
+    },
+    {
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798452807.A.F87.html",
+      "title": "[情報] 蝦皮 資安補償 500蝦幣",
+      "source": "PTT Lifeismoney 省錢板",
+      "topic": "網購",
+      "push": 2,
+      "added_at": "2026-12-28T18:15:32.692270+08:00",
       "why": "已達每日上限"
     }
   ],
