@@ -2,22 +2,7 @@
   "version": 1,
   "window_processed": {
     "PTT Lifeismoney 省錢板": [
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798187690.A.D46.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798196340.A.E82.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798198328.A.DE9.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798212383.A.2D0.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798252575.A.871.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798258637.A.0D2.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798277421.A.8F8.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798301359.A.02C.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798302873.A.F86.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798354876.A.800.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798387258.A.E04.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798398131.A.99E.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798424239.A.7BA.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798442511.A.0E2.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798452807.A.F87.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798462662.A.620.html"
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798465169.A.4DA.html"
     ],
     "PTT MobilePay 行動支付板": [
       "https://www.ptt.cc/bbs/MobilePay/M.1797917946.A.EE6.html"
@@ -112,7 +97,7 @@
       "alerted": false
     },
     "RSS:004e060cd85c0eb80fef50c5acc10b963fbebb6e9c6d0e5f883e0c9cf0a5a369": {
-      "failures": 1,
+      "failures": 0,
       "alerted": false
     },
     "RSS:f7e63a5940ca3f42dffa09a3540c1554730dcafc3047cd9a06769b5354d5672f": {
@@ -120,7 +105,7 @@
       "alerted": false
     },
     "RSS:e06922ac8d89e00a2795f914d9bc422cd71cc92d13c8ea946d6ff04d3a2bb10d": {
-      "failures": 1,
+      "failures": 0,
       "alerted": false
     }
   },
@@ -166,6 +151,15 @@
       "topic": "",
       "push": null,
       "added_at": "2026-12-28T21:15:34.696596+08:00",
+      "why": "已達每日上限"
+    },
+    {
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798465169.A.4DA.html",
+      "title": "[情報] 爭鮮 豪邁吃飽飽！第8份起通通半價！",
+      "source": "PTT Lifeismoney 省錢板",
+      "topic": "",
+      "push": 0,
+      "added_at": "2026-12-28T21:45:32.245647+08:00",
       "why": "已達每日上限"
     }
   ],
