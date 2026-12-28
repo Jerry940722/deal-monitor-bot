@@ -61,28 +61,28 @@
   },
   "source_health": {
     "PTT Lifeismoney 省錢板": {
-      "failures": 2,
-      "alerted": false
+      "failures": 3,
+      "alerted": true
     },
     "PTT creditcard 信用卡板": {
-      "failures": 2,
-      "alerted": false
+      "failures": 3,
+      "alerted": true
     },
     "PTT e-shopping 網購板": {
-      "failures": 2,
-      "alerted": false
+      "failures": 3,
+      "alerted": true
     },
     "PTT CVS 超商板": {
-      "failures": 2,
-      "alerted": false
+      "failures": 3,
+      "alerted": true
     },
     "PTT hypermall 量販板": {
-      "failures": 2,
-      "alerted": false
+      "failures": 3,
+      "alerted": true
     },
     "PTT MobilePay 行動支付板": {
-      "failures": 2,
-      "alerted": false
+      "failures": 3,
+      "alerted": true
     },
     "RSS:7a324d4b745e2eb156096301c5ac93ef6a899c2c611199ed49a2588371f14c0f": {
       "failures": 0,
@@ -114,7 +114,6 @@
     }
   },
   "title_fingerprints": {
-    "d2aa675c36949de8": "2026-12-26T03:45:33.607576+08:00",
     "5f0c4cd9d82a68cd": "2026-12-26T04:15:33.715325+08:00",
     "dac942f50133ac64": "2026-12-26T05:15:32.591609+08:00",
     "34fc49b3800b8bed": "2026-12-26T06:15:29.420116+08:00",
