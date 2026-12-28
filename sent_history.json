@@ -34,8 +34,8 @@
     "RSS:f7e63a5940ca3f42dffa09a3540c1554730dcafc3047cd9a06769b5354d5672f": [
       "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1QVjFwVkRVeTY0N1d2Y3JFd3FkbHpZTjQtTlZLakFQM1g2YlBLa2wwbzdCQnhwTWJWNzZuRnliUTN6Q2tDZU4zYVZpXzhxeW8?oc=5",
       "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9GZzJEdy14VzVuYUpOMWJQNkFjNmZyQzRkZFBHSjdPR3JPNFFLSUs3Q3RKMzFMTHlOb1NFNFpWaUp2ZHl5VUpEOVpHTWNFa2QxVUE?oc=5",
-      "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8zMVIyTTcyc3FsZHRwcU5fQjQ3SFR4TTB4bm1RRmVXbWR3eVQyem02UUYxNldxYXY4MGVZenBEX3plUDVIRDJNYlZTb2lDVmVIWkwtSDZraVNYZw?oc=5",
       "https://news.google.com/rss/articles/CBMiakFVX3lxTE5rWE9UQUZSSDczTVZZOXNWQWR0LUtfZk13UjVXdzQwalVOSDVKby1uUTdwemJ3Z0FBSjJtbUFpQ19NMG1mUmlRM1dZbVdxNlpKbmwzbWRNT25pMXZuUVB2QmRJdjFWSVpRa2c?oc=5",
+      "https://news.google.com/rss/articles/CBMic0FVX3lxTFBlbkVZM0tmMTVVb1FEOVBmTEFnSmJUM3NCMEJkcWs3akhDT3kxWFFzWVZrd25FdlJTR2YyMVlQNWsyMUVEcVFCdV9Vc1plN21OM0dnaHI2NEpLRlRWUnIxMDF2eVZOMVF0Zy0yTWZGRk9nYW8?oc=5",
       "https://news.google.com/rss/articles/CBMicEFVX3lxTE1BSTJNOXF1MDJGZWJLZUxHNlo2QWJCenQ5WjRPQUdOUGI2aWo0V1ZMRWw3dEozaTl3eGhUb3JNbXFGT285dVNVRTc4U3BQM28tMy0tSFFxNEtYb3cxRU1ZUE0xeG5aNXNzOUdTNVYzM0s?oc=5",
       "https://news.google.com/rss/articles/CBMicEFVX3lxTFBTTWtHNk5VTS1fR1VKRS00S1BCV1VQOFh2VmVvaTlDSENoUGZYbHEwYWFQbmJjOW5TWkR0a3FHZ2lJSzFSZW5EUVJqSE5LZV9OUHV2ZG05ZV9nb2wwNHFtZ3BlaC1icGwyTjUtUDJsNi0?oc=5",
       "https://news.google.com/rss/articles/CBMiekFVX3lxTFBuOERLY3NMSGY0X2dnWFdkbHFJcmd0TkQyaHhyTUxicFh6SGNhVVQ0aHJTYjVQN2U5VE9zcHdhYWJCS0dTd2JOY0xwLVNOM1BJZ2JLN2tEaUNVX1BkSXdCUjY1T1ZROU1pNWlDN2xDa2tVRUZ5ZXNidnJ3?oc=5",
@@ -101,7 +101,7 @@
       "alerted": false
     },
     "RSS:35a6e6fec8488b7782c234f106f688360604b306fd0ed18d1db7423fffd3d8c8": {
-      "failures": 0,
+      "failures": 1,
       "alerted": false
     },
     "RSS:004e060cd85c0eb80fef50c5acc10b963fbebb6e9c6d0e5f883e0c9cf0a5a369": {
@@ -210,6 +210,15 @@
       "topic": "",
       "push": null,
       "added_at": "2026-12-28T15:15:32.688025+08:00",
+      "why": "已達每日上限"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBlbkVZM0tmMTVVb1FEOVBmTEFnSmJUM3NCMEJkcWs3akhDT3kxWFFzWVZrd25FdlJTR2YyMVlQNWsyMUVEcVFCdV9Vc1plN21OM0dnaHI2NEpLRlRWUnIxMDF2eVZOMVF0Zy0yTWZGRk9nYW8?oc=5",
+      "title": "AI致富夢碎？美聯社曝台灣散戶清倉心聲「快70了，等不起」",
+      "source": "生活優惠｜價格異常",
+      "topic": "",
+      "push": null,
+      "added_at": "2026-12-28T16:00:50.166036+08:00",
       "why": "已達每日上限"
     }
   ],
