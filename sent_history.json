@@ -25,6 +25,7 @@
       "https://news.google.com/rss/articles/CBMiTEFVX3lxTE85RWFPb3ZiZGY5ZmZEZ0F3Rm5XZi1JSjhCVzBPUm5UUWlzSnFwRDNIZnZ5N0pZSkNob1ZPOUFZVjlxSnZDdnlDVW5KaGE?oc=5",
       "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9GZzJEdy14VzVuYUpOMWJQNkFjNmZyQzRkZFBHSjdPR3JPNFFLSUs3Q3RKMzFMTHlOb1NFNFpWaUp2ZHl5VUpEOVpHTWNFa2QxVUE?oc=5",
       "https://news.google.com/rss/articles/CBMiWEFVX3lxTE44Z2ViVEpXZTFrTUFWX1Q0a1RVbEt3UHZEaXJzdEd5YnR3eHlnTU51bWs4R0FZZzh0QTQ3MWhDRHRQZ0NsNTNwN3R3bGU0ZHlPUnJzRTAyVkw?oc=5",
+      "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9BcEVVcWtoRW5LcENGOTN2UXlpQjZudUROZUJiNlJraHYtTnFMbWRHTjR0NW9aYnJaeEYxdzdhMllBa3VWSFNHWmRWdVZ1Rm9aSVhaZlJhZFU?oc=5",
       "https://news.google.com/rss/articles/CBMiakFVX3lxTE5rWE9UQUZSSDczTVZZOXNWQWR0LUtfZk13UjVXdzQwalVOSDVKby1uUTdwemJ3Z0FBSjJtbUFpQ19NMG1mUmlRM1dZbVdxNlpKbmwzbWRNT25pMXZuUVB2QmRJdjFWSVpRa2c?oc=5",
       "https://news.google.com/rss/articles/CBMicEFVX3lxTE1BSTJNOXF1MDJGZWJLZUxHNlo2QWJCenQ5WjRPQUdOUGI2aWo0V1ZMRWw3dEozaTl3eGhUb3JNbXFGT285dVNVRTc4U3BQM28tMy0tSFFxNEtYb3cxRU1ZUE0xeG5aNXNzOUdTNVYzM0s?oc=5",
       "https://news.google.com/rss/articles/CBMicEFVX3lxTFB3Q21sNjFNWHFBS1JpSEQwMUR1clV1b1JyNnA4czFubVFqMjU1b2hleE5jV0VIMzcwUERJTU9OTG5YU0lHV1U5SzlFTlhqLXQyRUN1SlBsSVRnUXpBTUg4QVZRVEtueHVnLU9sNmhFNkM?oc=5",
@@ -61,27 +62,27 @@
   },
   "source_health": {
     "PTT Lifeismoney 省錢板": {
-      "failures": 3,
+      "failures": 4,
       "alerted": true
     },
     "PTT creditcard 信用卡板": {
-      "failures": 3,
+      "failures": 4,
       "alerted": true
     },
     "PTT e-shopping 網購板": {
-      "failures": 3,
+      "failures": 4,
       "alerted": true
     },
     "PTT CVS 超商板": {
-      "failures": 3,
+      "failures": 4,
       "alerted": true
     },
     "PTT hypermall 量販板": {
-      "failures": 3,
+      "failures": 4,
       "alerted": true
     },
     "PTT MobilePay 行動支付板": {
-      "failures": 3,
+      "failures": 4,
       "alerted": true
     },
     "RSS:7a324d4b745e2eb156096301c5ac93ef6a899c2c611199ed49a2588371f14c0f": {
@@ -114,7 +115,6 @@
     }
   },
   "title_fingerprints": {
-    "5f0c4cd9d82a68cd": "2026-12-26T04:15:33.715325+08:00",
     "dac942f50133ac64": "2026-12-26T05:15:32.591609+08:00",
     "34fc49b3800b8bed": "2026-12-26T06:15:29.420116+08:00",
     "28977eaa6d195d75": "2026-12-26T08:00:52.061415+08:00",
