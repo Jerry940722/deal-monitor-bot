@@ -23,9 +23,10 @@
     ],
     "RSS:f7e63a5940ca3f42dffa09a3540c1554730dcafc3047cd9a06769b5354d5672f": [
       "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBNVXhGTEttU1ZZakVUT2J0ZFJtZjBJMzNjUW1MM3BLdHlnRV9oUEhYTFdfVjhaR0R3bjFHbk9BRFN1MnctcnVCTGQ4RQ?oc=5",
+      "https://news.google.com/rss/articles/CBMiT0FVX3lxTE12QXRtajNEWHlNMXhIV3JaS1BWbFlHMTZ6OEgyVWVXaWNFM1p0aElMUTl6N09wY2FMdTVzaWs2TER5U0k1ZmpYSTRJc3dDdFU?oc=5",
       "https://news.google.com/rss/articles/CBMiTEFVX3lxTE85RWFPb3ZiZGY5ZmZEZ0F3Rm5XZi1JSjhCVzBPUm5UUWlzSnFwRDNIZnZ5N0pZSkNob1ZPOUFZVjlxSnZDdnlDVW5KaGE?oc=5",
       "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9GZzJEdy14VzVuYUpOMWJQNkFjNmZyQzRkZFBHSjdPR3JPNFFLSUs3Q3RKMzFMTHlOb1NFNFpWaUp2ZHl5VUpEOVpHTWNFa2QxVUE?oc=5",
-      "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9BcEVVcWtoRW5LcENGOTN2UXlpQjZudUROZUJiNlJraHYtTnFMbWRHTjR0NW9aYnJaeEYxdzdhMllBa3VWSFNHWmRWdVZ1Rm9aSVhaZlJhZFU?oc=5",
+      "https://news.google.com/rss/articles/CBMiakFVX3lxTE43ZnZORmg5N3RXdmhkR3h5NVQydUJHa2xDX2ZSWU5MX01RcUxnQVl4bXF4Qzd5UDZpSUxGWTktUkxuaGotZmhldDZLZE90SHRnV2ZQZDBSVTZCNG5zdU8zOENyZGlzQWtnQWc?oc=5",
       "https://news.google.com/rss/articles/CBMiakFVX3lxTE5rWE9UQUZSSDczTVZZOXNWQWR0LUtfZk13UjVXdzQwalVOSDVKby1uUTdwemJ3Z0FBSjJtbUFpQ19NMG1mUmlRM1dZbVdxNlpKbmwzbWRNT25pMXZuUVB2QmRJdjFWSVpRa2c?oc=5",
       "https://news.google.com/rss/articles/CBMicEFVX3lxTFB3Q21sNjFNWHFBS1JpSEQwMUR1clV1b1JyNnA4czFubVFqMjU1b2hleE5jV0VIMzcwUERJTU9OTG5YU0lHV1U5SzlFTlhqLXQyRUN1SlBsSVRnUXpBTUg4QVZRVEtueHVnLU9sNmhFNkM?oc=5",
       "https://news.google.com/rss/articles/CBMickFVX3lxTE5ZMWhya1d4OHItWWZQa2dZeExFcnozQl95amdMTGZjcEl4c2JITUR5WHJoTVNOTndPZFJFaGZWMnE2ZUQ2Q1JpbnBYckZaN2trOGFiY2tuOEk0VGRqNEtMZV9EaDlKbmh3M0pRQW5ueUhxdw?oc=5",
@@ -89,7 +90,7 @@
       "alerted": false
     },
     "RSS:7a324d4b745e2eb156096301c5ac93ef6a899c2c611199ed49a2588371f14c0f": {
-      "failures": 0,
+      "failures": 1,
       "alerted": false
     },
     "RSS:9a04e16313b4433391ec05c000db151be3f508d647378ac5c270f18b18698cbb": {
@@ -150,7 +151,8 @@
     "a1680c5e3fd5fa03": "2026-12-29T08:00:55.459487+08:00",
     "70b5391357ef1de5": "2026-12-29T08:00:55.459487+08:00",
     "847ea7ae7aa9b657": "2026-12-29T09:45:31.231518+08:00",
-    "7c95399ca1a09836": "2026-12-29T10:15:31.567570+08:00"
+    "7c95399ca1a09836": "2026-12-29T10:15:31.567570+08:00",
+    "3c13f4f18a02eee1": "2026-12-29T10:45:51.685115+08:00"
   },
   "digest_pending": [
     {
@@ -269,6 +271,15 @@
       "push": null,
       "added_at": "2026-12-29T10:30:46.719590+08:00",
       "why": "已達每日上限"
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE12QXRtajNEWHlNMXhIV3JaS1BWbFlHMTZ6OEgyVWVXaWNFM1p0aElMUTl6N09wY2FMdTVzaWs2TER5U0k1ZmpYSTRJc3dDdFU?oc=5",
+      "title": "企業比特幣儲備策略現分歧 微策略持續加碼與同業清倉變現成對比",
+      "source": "生活優惠｜價格異常",
+      "topic": "",
+      "push": null,
+      "added_at": "2026-12-29T10:45:51.685115+08:00",
+      "why": "已達每日上限"
     }
   ],
   "digest_seen": {
@@ -279,7 +290,7 @@
     "2026-12-26": 16,
     "2026-12-27": 6,
     "2026-12-28": 11,
-    "2026-12-29": 6
+    "2026-12-29": 7
   },
   "last_weekly": "2026-W53",
   "config_alert": "",
@@ -501,7 +512,8 @@
     "https://www.ptt.cc/bbs/creditcard/M.1798502144.A.132.html",
     "https://news.google.com/rss/articles/CBMikgFBVV95cUxPaEE0MC0yRFpkYXNkcHNCdzRKblNkc0dQQ0VjVDlVUnlGNVhPZ014SElXQnY4ZVpibkQyTE9zM3ZIaUt6TnBmRDhJRHdUdWllczJRWU1aeHRZQmJnbkh3NTctNmFFckFvWUl4bmNab0ZwR0U1SFcwUUFON05zSjZxZmNDNEF1QlpIaUJoaE5uRVRVQQ?oc=5",
     "https://news.google.com/rss/articles/CBMiWEFVX3lxTE90UG9Gd1loSC1vVXlQUXRSbm55SXpfcDRtMDhDVFhnb2RxeHhaQ0RPV2Qxb3FZTU5yWnNFVnFwYXdYZFNZVXFFMTF4WS1FaHVIYlVFSzFRZFo?oc=5",
-    "https://www.ptt.cc/bbs/Lifeismoney/M.1798509974.A.8B3.html"
+    "https://www.ptt.cc/bbs/Lifeismoney/M.1798509974.A.8B3.html",
+    "https://news.google.com/rss/articles/CBMiakFVX3lxTE43ZnZORmg5N3RXdmhkR3h5NVQydUJHa2xDX2ZSWU5MX01RcUxnQVl4bXF4Qzd5UDZpSUxGWTktUkxuaGotZmhldDZLZE90SHRnV2ZQZDBSVTZCNG5zdU8zOENyZGlzQWtnQWc?oc=5"
   ],
   "baseline_urls": {
     "RSS:004e060cd85c0eb80fef50c5acc10b963fbebb6e9c6d0e5f883e0c9cf0a5a369": [
