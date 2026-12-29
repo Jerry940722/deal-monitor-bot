@@ -4,7 +4,8 @@
     "PTT Lifeismoney 省錢板": [
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798465169.A.4DA.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798475527.A.61B.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798478256.A.EBE.html"
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798478256.A.EBE.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798509974.A.8B3.html"
     ],
     "PTT MobilePay 行動支付板": [
       "https://www.ptt.cc/bbs/MobilePay/M.1797917946.A.EE6.html"
@@ -24,7 +25,6 @@
       "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBNVXhGTEttU1ZZakVUT2J0ZFJtZjBJMzNjUW1MM3BLdHlnRV9oUEhYTFdfVjhaR0R3bjFHbk9BRFN1MnctcnVCTGQ4RQ?oc=5",
       "https://news.google.com/rss/articles/CBMiTEFVX3lxTE85RWFPb3ZiZGY5ZmZEZ0F3Rm5XZi1JSjhCVzBPUm5UUWlzSnFwRDNIZnZ5N0pZSkNob1ZPOUFZVjlxSnZDdnlDVW5KaGE?oc=5",
       "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9GZzJEdy14VzVuYUpOMWJQNkFjNmZyQzRkZFBHSjdPR3JPNFFLSUs3Q3RKMzFMTHlOb1NFNFpWaUp2ZHl5VUpEOVpHTWNFa2QxVUE?oc=5",
-      "https://news.google.com/rss/articles/CBMiWEFVX3lxTE90UG9Gd1loSC1vVXlQUXRSbm55SXpfcDRtMDhDVFhnb2RxeHhaQ0RPV2Qxb3FZTU5yWnNFVnFwYXdYZFNZVXFFMTF4WS1FaHVIYlVFSzFRZFo?oc=5",
       "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9BcEVVcWtoRW5LcENGOTN2UXlpQjZudUROZUJiNlJraHYtTnFMbWRHTjR0NW9aYnJaeEYxdzdhMllBa3VWSFNHWmRWdVZ1Rm9aSVhaZlJhZFU?oc=5",
       "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8zMVIyTTcyc3FsZHRwcU5fQjQ3SFR4TTB4bm1RRmVXbWR3eVQyem02UUYxNldxYXY4MGVZenBEX3plUDVIRDJNYlZTb2lDVmVIWkwtSDZraVNYZ9IBX0FVX3lxTE9uRzJhUHFaeExocV9XZnNzUzY0VzUxTGR4UFR6c2FVZnNhT2ZLeE44ckNZTnh3Q25SbW9DNHhneF8wNmE1WGtsMEx3VkFYaEpYVlgwNkQxQUhhejJBZ0w0?oc=5",
       "https://news.google.com/rss/articles/CBMiakFVX3lxTE5rWE9UQUZSSDczTVZZOXNWQWR0LUtfZk13UjVXdzQwalVOSDVKby1uUTdwemJ3Z0FBSjJtbUFpQ19NMG1mUmlRM1dZbVdxNlpKbmwzbWRNT25pMXZuUVB2QmRJdjFWSVpRa2c?oc=5",
@@ -33,6 +33,7 @@
       "https://news.google.com/rss/articles/CBMikgFBVV95cUxPaEE0MC0yRFpkYXNkcHNCdzRKblNkc0dQQ0VjVDlVUnlGNVhPZ014SElXQnY4ZVpibkQyTE9zM3ZIaUt6TnBmRDhJRHdUdWllczJRWU1aeHRZQmJnbkh3NTctNmFFckFvWUl4bmNab0ZwR0U1SFcwUUFON05zSjZxZmNDNEF1QlpIaUJoaE5uRVRVQQ?oc=5",
       "https://news.google.com/rss/articles/CBMilAFBVV95cUxQTUtYVldWcGJib1J4NDQ4Y3ZIYnJQdUktbUp3akxSZi1jVl8ybkxwQnZLQUpOUnRDZ29ZZXZUZEdJOElpankwUm5waGxKN1JSd3c0TFlzdUV2U1c5ODNWU1RKOXVnbGhpTVlOdG9ldkw0YkF5cFRHbWhULXQ5R0dEMTl3WVVxNHFhNkFXQTNvZjEtSS1S?oc=5",
       "https://news.google.com/rss/articles/CBMilwFBVV95cUxNU3FZbFhNVTVpdHhqcll4TDBqU2lvMV9vUloyYW1wYU9TeEh6c1lzMUxIbUxjcUU5dHlDODhFQjcwOFZrQ080eHpqSElBVjk2d3h1dVdOVExHNjNvOElpb1NiWTlBRjNZdjcwWXFfRFpZdTU4SDJ3Zk40dTZEVUFYNkdhS09TMzFTb0FlLXJVQ3B2MVJZTlZ3?oc=5",
+      "https://news.google.com/rss/articles/CBMiugJBVV95cUxQMUVGMmVJd2ktZzhXV3o2RlBVWGZkWXYzTjVKWGtCVHUtbDVBQ205Ri1VMDdNY2ZNMHRsZnBLRkVickh2MUlkRlpfSFZ1bjEzQTZKZ3EzYzFBNkRlbEtHdzJEQ2VoUU55anFXdzczTjFtWXZOZTA5bUJYMmx1Y1FXbDI4ZURKRUU0M3RmRjg3TXVDMzZOaXk5NWNXVDVRV29pbU9mb2lBbjdCNWdfUF9mMU9Rd3hBQnhqOVhSOGd3b1JXT3g5R3ZjSVlfVENrajltbVV6eUJodWJfbDQxV09sOWZwSTBmY0kxWVAzbVdpNHA5WFZuRjF6YVg0ZFIxclc3VUkwaGFUSktKNlFRSUh1Q2pKRkFWV2tzbmJfYzVKWXNlM0dQWVlhTEN3dktvUnVXY1lFMndMTVlrUQ?oc=5",
       "https://news.google.com/rss/articles/CBMivwNBVV95cUxPN2Z2cTRpYXRybmNWci1LSFpsR0ZqOGpTTXJlUkt6dzlxSFBScngwTE5YZlNXSTl2WEpxY3BjNjJGREJMX3F2Mi1QX2N6UnRyMlJIQmhaeExpWGRKc0lpODNWYVV6a0VmMTZ6cUpNUVNNenhQampFWnBJYnhQdG1KZERLYllBbnpULUlwX1p1UEZHRXFvU3QwZDN2bl8yUnlHbXVEZGNKUlhlckVpMkpENjdhRFRBeVh3MFZSdzl2NjhPU0s0bmxZR1UtU0Z6MXlxYmQzaUhaWjNGd3FRekxFWFNjTEJOU3hCV1JTQXM1X21IRVNWMUdhQXFkYnVGWmUydWx2SE9HSE1mNmgxMGtfbVlGeXRLUjJEU2NwdTRlMkZPanNUNmJ5UTRqY3dXY2VmeHY4d3A0Z0QxNTRUUkx3M1llUG1yWm85VlQyVGRxb2MxM29kRmR0NVlDdExpRUxRWWw4bHJYSExGWGtQZVc0MVRQQUpKcDlaUlgyNzB0WDB0bWRJaGxPandBaDdnM3lGZlVWSmhYcm9Mc1Q1QTNhWDJ6dUdiNmY4QzlHV01lSDU5MXl1SjBYNi05YnBCZkU?oc=5"
     ],
     "RSS:e06922ac8d89e00a2795f914d9bc422cd71cc92d13c8ea946d6ff04d3a2bb10d": [
@@ -48,7 +49,8 @@
     "PTT creditcard 信用卡板": [
       "https://www.ptt.cc/bbs/creditcard/M.1798453934.A.B4D.html",
       "https://www.ptt.cc/bbs/creditcard/M.1798476241.A.181.html",
-      "https://www.ptt.cc/bbs/creditcard/M.1798502144.A.132.html"
+      "https://www.ptt.cc/bbs/creditcard/M.1798502144.A.132.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1798510248.A.7B4.html"
     ],
     "RSS:35a6e6fec8488b7782c234f106f688360604b306fd0ed18d1db7423fffd3d8c8": [
       "https://news.google.com/rss/articles/CBMi1wJBVV95cUxNX2xxbFVZT1BNbklSUUlHeUNhYjhaNVgyRmR1Ujdvb19kZWxSdlZDdVZLbVBtdWxZOEVpeDJiUi1kZW5VcU9wVUJVWE5ZOTV6UmVLZEFQdmFJbXpBUDdmU3YwRWFtdlBtQkNtVUl6MWJEVGpHdnNHSGVnaF80a2xEdzliLTg1RGFQNjNhblFkMlA2YnFNMVE0dXFrdURSbGZVd212NnczM3hIM3hjUGFzSFhLdTlXeHgtbkdla3VvTHhGZFdZTWd3UXhzVkFHckx5Slp2SnY2b2NsLVhabzg2S0Y1NlRIMUhzeERDRlZyWUNhaHQwdDJLeTBrM2Z4X1dTay02Zy1ZclJjNVptZHVmN3RJMzNGbll1dUEyVFpXZGEtWXFmbk5QbG13TEEyN2VScE53czJ4X3g0VHJVUS1ndUdaNzQ5RFBFUjlsbmh3RFhRbFQtWHJN?oc=5",
@@ -147,7 +149,8 @@
     "dc1bd6be9e326b59": "2026-12-29T07:16:32.633150+08:00",
     "a1680c5e3fd5fa03": "2026-12-29T08:00:55.459487+08:00",
     "70b5391357ef1de5": "2026-12-29T08:00:55.459487+08:00",
-    "847ea7ae7aa9b657": "2026-12-29T09:45:31.231518+08:00"
+    "847ea7ae7aa9b657": "2026-12-29T09:45:31.231518+08:00",
+    "7c95399ca1a09836": "2026-12-29T10:15:31.567570+08:00"
   },
   "digest_pending": [
     {
@@ -248,6 +251,15 @@
       "push": null,
       "added_at": "2026-12-29T06:15:34.754605+08:00",
       "why": "安靜時段"
+    },
+    {
+      "url": "https://www.ptt.cc/bbs/creditcard/M.1798510248.A.7B4.html",
+      "title": "[情報] 聯邦賴點卡 2027上半年權益 縮水（？",
+      "source": "PTT creditcard 信用卡板",
+      "topic": "信用卡",
+      "push": 0,
+      "added_at": "2026-12-29T10:15:31.567570+08:00",
+      "why": "已達每日上限"
     }
   ],
   "digest_seen": {
@@ -258,7 +270,7 @@
     "2026-12-26": 16,
     "2026-12-27": 6,
     "2026-12-28": 11,
-    "2026-12-29": 5
+    "2026-12-29": 6
   },
   "last_weekly": "2026-W53",
   "config_alert": "",
@@ -479,7 +491,8 @@
     "https://news.google.com/rss/articles/CBMiWEFVX3lxTE44Z2ViVEpXZTFrTUFWX1Q0a1RVbEt3UHZEaXJzdEd5YnR3eHlnTU51bWs4R0FZZzh0QTQ3MWhDRHRQZ0NsNTNwN3R3bGU0ZHlPUnJzRTAyVkw?oc=5",
     "https://www.ptt.cc/bbs/creditcard/M.1798502144.A.132.html",
     "https://news.google.com/rss/articles/CBMikgFBVV95cUxPaEE0MC0yRFpkYXNkcHNCdzRKblNkc0dQQ0VjVDlVUnlGNVhPZ014SElXQnY4ZVpibkQyTE9zM3ZIaUt6TnBmRDhJRHdUdWllczJRWU1aeHRZQmJnbkh3NTctNmFFckFvWUl4bmNab0ZwR0U1SFcwUUFON05zSjZxZmNDNEF1QlpIaUJoaE5uRVRVQQ?oc=5",
-    "https://news.google.com/rss/articles/CBMiWEFVX3lxTE90UG9Gd1loSC1vVXlQUXRSbm55SXpfcDRtMDhDVFhnb2RxeHhaQ0RPV2Qxb3FZTU5yWnNFVnFwYXdYZFNZVXFFMTF4WS1FaHVIYlVFSzFRZFo?oc=5"
+    "https://news.google.com/rss/articles/CBMiWEFVX3lxTE90UG9Gd1loSC1vVXlQUXRSbm55SXpfcDRtMDhDVFhnb2RxeHhaQ0RPV2Qxb3FZTU5yWnNFVnFwYXdYZFNZVXFFMTF4WS1FaHVIYlVFSzFRZFo?oc=5",
+    "https://www.ptt.cc/bbs/Lifeismoney/M.1798509974.A.8B3.html"
   ],
   "baseline_urls": {
     "RSS:004e060cd85c0eb80fef50c5acc10b963fbebb6e9c6d0e5f883e0c9cf0a5a369": [
