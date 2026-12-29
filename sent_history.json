@@ -106,7 +106,7 @@
       "alerted": false
     },
     "RSS:004e060cd85c0eb80fef50c5acc10b963fbebb6e9c6d0e5f883e0c9cf0a5a369": {
-      "failures": 0,
+      "failures": 1,
       "alerted": false
     },
     "RSS:f7e63a5940ca3f42dffa09a3540c1554730dcafc3047cd9a06769b5354d5672f": {
@@ -114,12 +114,11 @@
       "alerted": false
     },
     "RSS:e06922ac8d89e00a2795f914d9bc422cd71cc92d13c8ea946d6ff04d3a2bb10d": {
-      "failures": 0,
+      "failures": 1,
       "alerted": false
     }
   },
   "title_fingerprints": {
-    "f7a12000a5b74772": "2026-12-26T13:30:51.810013+08:00",
     "e929ff5cd808dfe4": "2026-12-26T14:45:31.349070+08:00",
     "34a2d5f4584ae145": "2026-12-26T14:45:31.349070+08:00",
     "fd9a57d26eb94bbe": "2026-12-26T17:15:34.790669+08:00",
