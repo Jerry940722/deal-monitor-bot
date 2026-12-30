@@ -27,7 +27,7 @@
       "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9HbFBvbVdib0M1MXZwRnRnM3RxN3U5a1RyMkxvaW1taFl3aXhaemRtb1NOTGVYblVDeDN1enJLMUQ3T1lUVk9iYlZrTWdUcU1Oa2xrS0F3WQ?oc=5",
       "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4zekdwZURzMy1WQWp1U2YtelNpaHN4VkRqMHpKb0RIWG9aZ2NJcjR4U0JLd0NtQWktM2xYTzlQSElXS2FqODMyTFgyc21mdkNycmpCQQ?oc=5",
       "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9zbU83MEp1a1NkXzFzTHFpM2dhV1lVN0ZNN3hQSTJSdzBSSW5rcGtKcEdZTGRmNjhRNGVnZmdlN3E4WXFMaC1WdWVfYnBOUndBeDZZZTQxR0w?oc=5",
-      "https://news.google.com/rss/articles/CBMia0FVX3lxTFBSbmRaUVhFYnlTLUdvOFNTX3IwMnN3THVWcXV1b3h0UWcxZ0lFQW0yVzJsOXZLbFN5MGFWbUNkNzFtbFcwYjBFRlhiTFJXX2hhQ2I3UWRDbmVoMENCWnpRVkVzelRVY2ZqS0VR?oc=5",
+      "https://news.google.com/rss/articles/CBMiakFVX3lxTE4wdXAySFpNWFQzZXBXRjQ5RjlzSTVobUJmc3lzVXVnRDZQTWNyblN6OGl6ZVNrV2tOUUItS1Z2aFpqaDlQRFFVZjZiOVlpRExFbFd5OUpsU1FKUnZGekYyZjRrWHZQYV9YOGc?oc=5",
       "https://news.google.com/rss/articles/CBMicEFVX3lxTE9kZEJIUG1BZ3J0RjlFT19mam9feWR4alpPR05zYm5RN1pVbGF0UTZRXzhYNmpsR0haYkZidUpXTHJJQm5QTGhvM0VLTTZ1VDRyb0NaRkZCXy0xTGVHYXhiQmhmd21RSmJQYUpHc2NLam8?oc=5",
       "https://news.google.com/rss/articles/CBMicEFVX3lxTE9vUmU2a0VXUV9xRzNLVmJ0TGF2TGhRVS1xNFgtbjJDM3JxamI3WE40NnRaTzZ4T2gyYjF6ZUV4R3pIQ0xDczZvTDNXVERwVGZNdzgxZGJDdTZJckdrS1RiWkx6YmlHdUZaUmlXa2RUWXE?oc=5",
       "https://news.google.com/rss/articles/CBMidEFVX3lxTE9nWFRHRWQySU1EZVBnMG9JSEpLblBXYkdxeHZqd0kzaUxCNWM2LVBTNTRLZEwyTmVDekpscllCeGV5bVVsVzFLX1R2ak9zeEpMNnpkRFdmNEpzclZ3Z2JtRlBzVUJDZXBSTDdVQzdFSW1hdS1H?oc=5",
@@ -59,7 +59,7 @@
   },
   "source_health": {
     "PTT Lifeismoney 省錢板": {
-      "failures": 1,
+      "failures": 0,
       "alerted": false
     },
     "PTT creditcard 信用卡板": {
