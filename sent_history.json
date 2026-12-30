@@ -21,6 +21,7 @@
     ],
     "RSS:f7e63a5940ca3f42dffa09a3540c1554730dcafc3047cd9a06769b5354d5672f": [
       "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1TelVwTUNwQVhNYjdkYXU0eHNhUFU5cks3VTBoYjZZMmJmSWFOdlRvN3h0bW83RG04OXFXT1BQQkU0WjBWWFFjeUlrRUM3Rk1TZlE?oc=5",
+      "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5tLTQtdDdTSVFxcENSR3ZuTEU2Y1Z1QTdvTWN0cWpmVER5clM2QWlqUGdKN1FCMXcyNzJWWjE4TUpPNncxMlRuZTJXdFhxekRCdWRDSmU4SQ?oc=5",
       "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4zekdwZURzMy1WQWp1U2YtelNpaHN4VkRqMHpKb0RIWG9aZ2NJcjR4U0JLd0NtQWktM2xYTzlQSElXS2FqODMyTFgyc21mdkNycmpCQQ?oc=5",
       "https://news.google.com/rss/articles/CBMiWEFVX3lxTE90SEtzZ2R0UVgxRmpJaFRjNWYwQlNqMk52X1dmbkMzOE1pTjd2cnh2Uk5yWmtwMWVaTXd1T3dWdmpYYS0ybk9SQlVpSldya0NwQlc2cVBxVEY?oc=5",
       "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9zbU83MEp1a1NkXzFzTHFpM2dhV1lVN0ZNN3hQSTJSdzBSSW5rcGtKcEdZTGRmNjhRNGVnZmdlN3E4WXFMaC1WdWVfYnBOUndBeDZZZTQxR0w?oc=5",
@@ -54,6 +55,9 @@
     ],
     "RSS:7a324d4b745e2eb156096301c5ac93ef6a899c2c611199ed49a2588371f14c0f": [
       "https://news.google.com/rss/articles/CBMipgNBVV95cUxPR0d2VjdMcTJLZ2lrV2pMSW5Fa3JfZDNzMi1Vb1hRdkNqc08zMGdaVmxiNi1rQUJyNEJVeGNuODN1dmFyMGV4bXpBSFE0aDhVWUxSQlFMLVNCYXpfOFhGazRvaWdRRTNNaVh3NGVaclNSYmJvSUo1R0lsamgySEhBbW5kNXVmUXlNME10MVNJZXpsWk9TcmtrVVZYWnhkdkh3YU9veUhxMzAyM0FValVGdHJ4Q0FQMmJiX01KWWVabEFON2o3YnhhVks3NXhkWTdWbUNpcWhwanhsNVNyMllodXB5MmROTDFfMlgxdUx5anZWZlk5d3hldlpEUmgtRldYMlRpOXZkRjJEb2toRTlBZV9sUUZBYS1XWS1ObVdWblk2MzN2RWcycWhWWkdPek9LQWZINFB0UG13ZzVsZjUwTVgwWm1ORTVsNHFObGtBMGVBcDVJZGJOeGNoS2NoQW95d3R1eE0yeEhaUnFxZWF4TXNiV051TVB6d2N4WERkN0Z4VUs0a0JDQ2s0dDBwNG00VW5PRTl0Wmw4bEVKX2ZBYjY5eUN4QQ?oc=5"
+    ],
+    "PTT MobilePay 行動支付板": [
+      "https://www.ptt.cc/bbs/MobilePay/M.1798645920.A.B7D.html"
     ]
   },
   "source_health": {
@@ -191,6 +195,15 @@
       "push": 0,
       "added_at": "2026-12-30T23:45:40.318557+08:00",
       "why": "已達每日上限"
+    },
+    {
+      "url": "https://www.ptt.cc/bbs/MobilePay/M.1798645920.A.B7D.html",
+      "title": "[情報] 1/1-2/28 台企銀 帳戶綁7支付消費滿額最高享100元",
+      "source": "PTT MobilePay 行動支付板",
+      "topic": "行動支付",
+      "push": 0,
+      "added_at": "2026-12-31T00:00:51.406776+08:00",
+      "why": "安靜時段"
     }
   ],
   "digest_seen": {
@@ -199,7 +212,6 @@
   },
   "last_digest_date": "2026-12-30",
   "daily_counts": {
-    "2026-12-27": 6,
     "2026-12-28": 11,
     "2026-12-29": 18,
     "2026-12-30": 14
@@ -212,13 +224,6 @@
       "title": "[情報] 國泰-uber one免費會員2個月",
       "deadline": "2026-12-31",
       "link": "https://reurl.cc/ny5gk8",
-      "reminded": true
-    },
-    {
-      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798442511.A.0E2.html",
-      "title": "[情報] 肯德基：末日漢堡買一送一",
-      "deadline": "2026-12-30",
-      "link": "",
       "reminded": true
     }
   ],
