@@ -32,7 +32,6 @@
       "https://news.google.com/rss/articles/CBMieEFVX3lxTE1DRUpVSlNaZUMxSE1nQ1Z1YTJVMVB3emJGUU1EQ2d2TThvV1Y3Skd1XzdtdWgyYkpiN2R6NllhbXBFMzFXQUk4ZFo0TzMxUWpqbVFNRDlWZktEU2dBZ2R6cm9sanUxRXpLWmpRVXFkN3lkNVJMLVpIWA?oc=5",
       "https://news.google.com/rss/articles/CBMiekFVX3lxTFA2NEhyY2l3NDdyR296WG16S3ZMdExERV9SbnNfMk9vSllyNk5GZTBpdFNMYzdUSW5kMF85S2RqOGRsNVpwYjdqaFEtOGJVSDluSTJ0WVA3Nk9WeEQ1VWhlcXNRUkpnZ2FxamxJTmRIRjkxSUZzcEx0cVZR?oc=5",
       "https://news.google.com/rss/articles/CBMihgFBVV95cUxQaTYtR1Z4SWlsR2hINElnMlphR2xhTE1GN0Y1TXJvcVVYSUxVZXhJZGtERlU0RS1ZUkR2VnRpU3FLT1k1ZFl6bGdTUlZyM0NFZnFHTzVJUjRyXzh2WTlzVXc4Y2FGOGpnaUt3aGxwcnMyTTZjakRTWjlaZlBvZTRnMkxWZHRjQQ?oc=5",
-      "https://news.google.com/rss/articles/CBMihgFBVV95cUxQcEJjdWxVMjN2akdQaUN6ZzNpVWE0d0cwRUdWVmt3UW5STnlyZXdIRDNIYVJHbm40dDJEUnBvQTUwWmtZU2thSldSa0pKVWJtRVh5dGxjTmhOdklLWHdJMjRyclZ2clIxWnZwR19Vb0NKdTJBVkhGcWFQY3NNWE94T0tiMkNIdw?oc=5",
       "https://news.google.com/rss/articles/CBMiigFBVV95cUxOcFIzN3NyZm5naUtoaTlzX0xENko1dGEzQ3NVOHotQUpsWXo4enNkUm5rU2duSkdmczlmTWNxNkFwSllqYUU2TXhaMVdOUVhMUjVvTHpyczNld2U1UUlQdEJxZUNOYU9CbTFRa0tXaDRPeFBTZUN2UjhPX1g2UzN2cHNVVTZrVzl4UXc?oc=5"
     ],
     "RSS:e06922ac8d89e00a2795f914d9bc422cd71cc92d13c8ea946d6ff04d3a2bb10d": [
@@ -46,7 +45,8 @@
       "https://news.google.com/rss/articles/CBMipgNBVV95cUxPR0d2VjdMcTJLZ2lrV2pMSW5Fa3JfZDNzMi1Vb1hRdkNqc08zMGdaVmxiNi1rQUJyNEJVeGNuODN1dmFyMGV4bXpBSFE0aDhVWUxSQlFMLVNCYXpfOFhGazRvaWdRRTNNaVh3NGVaclNSYmJvSUo1R0lsamgySEhBbW5kNXVmUXlNME10MVNJZXpsWk9TcmtrVVZYWnhkdkh3YU9veUhxMzAyM0FValVGdHJ4Q0FQMmJiX01KWWVabEFON2o3YnhhVks3NXhkWTdWbUNpcWhwanhsNVNyMllodXB5MmROTDFfMlgxdUx5anZWZlk5d3hldlpEUmgtRldYMlRpOXZkRjJEb2toRTlBZV9sUUZBYS1XWS1ObVdWblk2MzN2RWcycWhWWkdPek9LQWZINFB0UG13ZzVsZjUwTVgwWm1ORTVsNHFObGtBMGVBcDVJZGJOeGNoS2NoQW95d3R1eE0yeEhaUnFxZWF4TXNiV051TVB6d2N4WERkN0Z4VUs0a0JDQ2s0dDBwNG00VW5PRTl0Wmw4bEVKX2ZBYjY5eUN4QQ?oc=5"
     ],
     "PTT creditcard 信用卡板": [
-      "https://www.ptt.cc/bbs/creditcard/M.1798612925.A.1AC.html"
+      "https://www.ptt.cc/bbs/creditcard/M.1798612925.A.1AC.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1798613483.A.D5E.html"
     ],
     "RSS:35a6e6fec8488b7782c234f106f688360604b306fd0ed18d1db7423fffd3d8c8": [
       "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1id3VYX3FWdlZGR2tfTk1BVlU1cXZXbHNSWnRBamxBQURjRkp3eXk2Slk1eFhvUlVaUElDUjJ1QVlubjNKY011eE5IWnNYTzlMVTctcXJqVXh5WnFQ?oc=5"
@@ -85,7 +85,7 @@
       "alerted": false
     },
     "RSS:9a04e16313b4433391ec05c000db151be3f508d647378ac5c270f18b18698cbb": {
-      "failures": 0,
+      "failures": 1,
       "alerted": false
     },
     "RSS:a16ba3a9e791e557de1ae0686f9e8fbed79545852037e833ae9250bb740c557c": {
@@ -257,6 +257,15 @@
       "topic": "行動支付",
       "push": 0,
       "added_at": "2026-12-30T14:45:32.231878+08:00",
+      "why": "已達每日上限"
+    },
+    {
+      "url": "https://www.ptt.cc/bbs/creditcard/M.1798613483.A.D5E.html",
+      "title": "[情報] 你的 iPhone 就是你的台新Richart萬事達",
+      "source": "PTT creditcard 信用卡板",
+      "topic": "信用卡",
+      "push": 0,
+      "added_at": "2026-12-30T15:00:47.966130+08:00",
       "why": "已達每日上限"
     }
   ],
