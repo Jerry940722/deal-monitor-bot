@@ -11,7 +11,8 @@
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798598180.A.3D1.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798611406.A.65E.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798614935.A.D8E.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798621518.A.3F8.html"
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798621518.A.3F8.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798626114.A.556.html"
     ],
     "RSS:004e060cd85c0eb80fef50c5acc10b963fbebb6e9c6d0e5f883e0c9cf0a5a369": [
       "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1id3VYX3FWdlZGR2tfTk1BVlU1cXZXbHNSWnRBamxBQURjRkp3eXk2Slk1eFhvUlVaUElDUjJ1QVlubjNKY011eE5IWnNYTzlMVTctcXJqVXh5WnFQ?oc=5",
@@ -38,7 +39,6 @@
       "https://news.google.com/rss/articles/CBMiigFBVV95cUxOcFIzN3NyZm5naUtoaTlzX0xENko1dGEzQ3NVOHotQUpsWXo4enNkUm5rU2duSkdmczlmTWNxNkFwSllqYUU2TXhaMVdOUVhMUjVvTHpyczNld2U1UUlQdEJxZUNOYU9CbTFRa0tXaDRPeFBTZUN2UjhPX1g2UzN2cHNVVTZrVzl4UXc?oc=5"
     ],
     "RSS:e06922ac8d89e00a2795f914d9bc422cd71cc92d13c8ea946d6ff04d3a2bb10d": [
-      "https://news.google.com/rss/articles/CBMi8AJBVV95cUxNX3RfZzJzT3ZyQ0Rqd0FWWE9mbkVfQ0JCa3EzUmwzY1g0T2ZIMWhuMnJ5dG5uVDNlNGR3ekJEQkFnT3FxQVNFQXpwVDh0ZTF1VWExWVBZc1BVRk9hZkFGMmJJdTZPM1BjcVNPcUQ3NkZiamJZRklJOVFxeU9DV1QzNjFIdExvaE1CZGprdUJZUTg2SUZOYmc3SVlCR2Y3N253N0ZrMWlzdFRwcGNlTmc0dUpMMHdlb00wSW00ZkY4SFh5bUVjWVQxenUzVkVxZDZhaFdvRWlXVHZyZG1SUGtkc1ozX0lVRU51bEpwU0I3ZGFoRUhWR295V3RQcVFMTnRuN2J6MHlna1FmSXB1STdYSW5acXdPcFpVTVY1X0F5emxONUMxMEFhbkZPNnBSd2VfVzd6V21KQWZ6UVp2TDlLYTlfVzZEV3lLTkN2OU1xNkdVV1Z2cUV4MWk2WUhjNWQ0SzBXcDdnZ0RPaG1jQ1RUZA?oc=5",
       "https://news.google.com/rss/articles/CBMiTkFVX3lxTFA3OGdGV3pEekNOTjhrYkdSWFFHVmp5Z3RXbDNYVzlFT0dEa3kxWGVuX2lPdDQ3c0dJS0hZYUFLLXhDTk9NcE5rdW9vZlNvZw?oc=5",
       "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBSRzFydHJzNlJqWFpyNFNOal9tQjRNWmZBNlVqeVhPelhqSnRlS2Q0OUwyV3lMMHA4RjR4MTZFUW9QS1Nyd3RIc2FfSDJWUQ?oc=5",
       "https://news.google.com/rss/articles/CBMiUEFVX3lxTE10WVNqY19hZ0twN2FUQ3FucHhMS1BraWJVWE15cFNJOVJJSF9pNnhRbmpmeFJNeUJIQVRyelk5NnJXNU9tTTFZT3I0aDQ3N3dp?oc=5",
@@ -301,6 +301,15 @@
       "topic": "餐飲",
       "push": 1,
       "added_at": "2026-12-30T17:15:46.900244+08:00",
+      "why": "已達每日上限"
+    },
+    {
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798626114.A.556.html",
+      "title": "[情報] Go share25元騎乘金",
+      "source": "PTT Lifeismoney 省錢板",
+      "topic": "",
+      "push": 1,
+      "added_at": "2026-12-30T18:30:41.813121+08:00",
       "why": "已達每日上限"
     }
   ],
