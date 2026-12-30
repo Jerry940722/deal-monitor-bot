@@ -22,7 +22,6 @@
       "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5qVzNELU8tU2hHU1djVGJNa0ZCVEQ5NkZHOTdXeS0tWDBQdU5tbkZadk9TLTl2YmlFNHRpYzBRRU5CM0pHeDNBNkdkM0t2Y1U?oc=5",
       "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBDYWlwVG41NW9HdWY5Yzl4Yk9mNE50M19kejhtcmNKOEhXS1Z4b19ObnBkTVJ6endXM01PT0xDOWZ6R1U0eDRERDZHWDk2aTg?oc=5",
       "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9udjAwX1U5Q3kyV0dfS0JXLXVhMWtEOUN0cFdMazRaSnp3Ykx2Z2lHblRjZm1uZDlCLXcwWGNtS25hVTJlSk9oeUY5QTM?oc=5",
-      "https://news.google.com/rss/articles/CBMiUkFVX3lxTE11UnBnM2p4czBuc0xnTTEwTFpicFktV1hTSzJybGthZjRWeVUyM08xUHVDWDBuakZyZlJ2dmd6RU5rTDlUMy1xdUc4QUViQVppYXc?oc=5",
       "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1TelVwTUNwQVhNYjdkYXU0eHNhUFU5cks3VTBoYjZZMmJmSWFOdlRvN3h0bW83RG04OXFXT1BQQkU0WjBWWFFjeUlrRUM3Rk1TZlE?oc=5",
       "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5tLTQtdDdTSVFxcENSR3ZuTEU2Y1Z1QTdvTWN0cWpmVER5clM2QWlqUGdKN1FCMXcyNzJWWjE4TUpPNncxMlRuZTJXdFhxekRCdWRDSmU4SQ?oc=5",
       "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9HbFBvbVdib0M1MXZwRnRnM3RxN3U5a1RyMkxvaW1taFl3aXhaemRtb1NOTGVYblVDeDN1enJLMUQ3T1lUVk9iYlZrTWdUcU1Oa2xrS0F3WQ?oc=5",
@@ -60,7 +59,7 @@
   },
   "source_health": {
     "PTT Lifeismoney 省錢板": {
-      "failures": 0,
+      "failures": 1,
       "alerted": false
     },
     "PTT creditcard 信用卡板": {
