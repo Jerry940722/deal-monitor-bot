@@ -23,10 +23,10 @@
       "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9udjAwX1U5Q3kyV0dfS0JXLXVhMWtEOUN0cFdMazRaSnp3Ykx2Z2lHblRjZm1uZDlCLXcwWGNtS25hVTJlSk9oeUY5QTM?oc=5",
       "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1vQW85emdRV180WEJwR25kTnFGdWZxZGhsejJIZjlMVFJSV0dweHExRmhsNEt3QTRGb0hNXzIxV2ZmRXZNOVAtQ29ka1o2NEp6elYxc1F0TQ?oc=5",
       "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5tLTQtdDdTSVFxcENSR3ZuTEU2Y1Z1QTdvTWN0cWpmVER5clM2QWlqUGdKN1FCMXcyNzJWWjE4TUpPNncxMlRuZTJXdFhxekRCdWRDSmU4SQ?oc=5",
+      "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9HbFBvbVdib0M1MXZwRnRnM3RxN3U5a1RyMkxvaW1taFl3aXhaemRtb1NOTGVYblVDeDN1enJLMUQ3T1lUVk9iYlZrTWdUcU1Oa2xrS0F3WQ?oc=5",
       "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9sUXhoc3lmTHQtVEQyc0JKTld6ZDNWY1ZtdXViOWRjRVc5dDJjX3BVdTBPTHBSOUR5eF9XV1EzWEpOYjB6T3ZGNGU1TjVIeFdINDA0UWdIcjA?oc=5",
       "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9zbU83MEp1a1NkXzFzTHFpM2dhV1lVN0ZNN3hQSTJSdzBSSW5rcGtKcEdZTGRmNjhRNGVnZmdlN3E4WXFMaC1WdWVfYnBOUndBeDZZZTQxR0w?oc=5",
       "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBMV19VRWtRQTZuaHo0QkJDcENVa2NsOFJlVjhxQm1wci15a0dOVUFXRzZ0aG54TGxCNk41dlNSSklmN1hKdWlxbHc1T0Y2WGpVT1BEMGlPUWowdnVZWnc?oc=5",
-      "https://news.google.com/rss/articles/CBMiYEFVX3lxTE41UnJRN2FXbEVvUnBMdUNGRHBFRDVqdDFUMkdTazd1TTZ5RUxpLTVodlZKZkUzdm5peFg3cVRMRjN2U0tZUFVUS2FCei1TTWs1ZGx5TE4tNkk4MzVyT0JvTA?oc=5",
       "https://news.google.com/rss/articles/CBMiakFVX3lxTE43ZnZORmg5N3RXdmhkR3h5NVQydUJHa2xDX2ZSWU5MX01RcUxnQVl4bXF4Qzd5UDZpSUxGWTktUkxuaGotZmhldDZLZE90SHRnV2ZQZDBSVTZCNG5zdU8zOENyZGlzQWtnQWc?oc=5",
       "https://news.google.com/rss/articles/CBMibkFVX3lxTE1sSGl1MlY0Z0N4VFhianJBNzl3S21yMGNfNk1hRmphTnZsZ01YTldVUkg5OFdqb3NwdXZJWXVDQUc3dW9pSWlkbThOWEhWaDJHb1ZseW5kRjEzSkE5Yll6MTVKZTVvQk14RUg1aVlB?oc=5",
       "https://news.google.com/rss/articles/CBMidkFVX3lxTE5HVXgtQ2ZrRGhoeGRsc3ZzOWpkRnJYYVBySW1JNEVEdkVDRlVyOGVBeEF6cGVtNUZ3WGNEMm5kXzBNRWEySVRuaUZFSGpTelFvU1ZKc2tHYXVPSThiXzZwaW9mQWptSjlGSkpmY0FndERweXoteGc?oc=5",
@@ -108,7 +108,7 @@
       "alerted": false
     },
     "RSS:f7e63a5940ca3f42dffa09a3540c1554730dcafc3047cd9a06769b5354d5672f": {
-      "failures": 1,
+      "failures": 0,
       "alerted": false
     },
     "RSS:e06922ac8d89e00a2795f914d9bc422cd71cc92d13c8ea946d6ff04d3a2bb10d": {
