@@ -10,6 +10,7 @@
     ],
     "RSS:f7e63a5940ca3f42dffa09a3540c1554730dcafc3047cd9a06769b5354d5672f": [
       "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1ORVZfblBhT0tKNUh5bXRkS0ZReUF6NGhibEYyZFpkTWtGRUt5UnJ6bk94QUFJWmNvdkd4STYzZXJ4MWRtMkxJeU0zWQ?oc=5",
+      "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBRWjFLQ0pCUXJhZ1RoWFRlb0prazRRaXZEbTBPYmpKMnNKNzJtQTRKdnFDRko5WG44dG5sTVhfeS0tbUJxU1lkSNIBTEFVX3lxTE5mYnpkUkhOOW0zakJUM0RDNkRMd0d3dGpmYVlCN1JhT2ZETFVNNi1rdVh1WENDNklqNGp1RjVnR2tnRFhVek41bFlndGs?oc=5",
       "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1TelVwTUNwQVhNYjdkYXU0eHNhUFU5cks3VTBoYjZZMmJmSWFOdlRvN3h0bW83RG04OXFXT1BQQkU0WjBWWFFjeUlrRUM3Rk1TZlE?oc=5",
       "https://news.google.com/rss/articles/CBMiWEFVX3lxTE90SEtzZ2R0UVgxRmpJaFRjNWYwQlNqMk52X1dmbkMzOE1pTjd2cnh2Uk5yWmtwMWVaTXd1T3dWdmpYYS0ybk9SQlVpSldya0NwQlc2cVBxVEY?oc=5",
       "https://news.google.com/rss/articles/CBMicEFVX3lxTE9vUmU2a0VXUV9xRzNLVmJ0TGF2TGhRVS1xNFgtbjJDM3JxamI3WE40NnRaTzZ4T2gyYjF6ZUV4R3pIQ0xDczZvTDNXVERwVGZNdzgxZGJDdTZJckdrS1RiWkx6YmlHdUZaUmlXa2RUWXE?oc=5",
@@ -34,7 +35,7 @@
       "https://www.ptt.cc/bbs/creditcard/M.1798642014.A.42C.html",
       "https://www.ptt.cc/bbs/creditcard/M.1798645476.A.514.html",
       "https://www.ptt.cc/bbs/creditcard/M.1798692652.A.438.html",
-      "https://www.ptt.cc/bbs/creditcard/M.1798693085.A.A9F.html"
+      "https://www.ptt.cc/bbs/creditcard/M.1798693329.A.9E0.html"
     ],
     "RSS:7a324d4b745e2eb156096301c5ac93ef6a899c2c611199ed49a2588371f14c0f": [
       "https://news.google.com/rss/articles/CBMipgNBVV95cUxPR0d2VjdMcTJLZ2lrV2pMSW5Fa3JfZDNzMi1Vb1hRdkNqc08zMGdaVmxiNi1rQUJyNEJVeGNuODN1dmFyMGV4bXpBSFE0aDhVWUxSQlFMLVNCYXpfOFhGazRvaWdRRTNNaVh3NGVaclNSYmJvSUo1R0lsamgySEhBbW5kNXVmUXlNME10MVNJZXpsWk9TcmtrVVZYWnhkdkh3YU9veUhxMzAyM0FValVGdHJ4Q0FQMmJiX01KWWVabEFON2o3YnhhVks3NXhkWTdWbUNpcWhwanhsNVNyMllodXB5MmROTDFfMlgxdUx5anZWZlk5d3hldlpEUmgtRldYMlRpOXZkRjJEb2toRTlBZV9sUUZBYS1XWS1ObVdWblk2MzN2RWcycWhWWkdPek9LQWZINFB0UG13ZzVsZjUwTVgwWm1ORTVsNHFObGtBMGVBcDVJZGJOeGNoS2NoQW95d3R1eE0yeEhaUnFxZWF4TXNiV051TVB6d2N4WERkN0Z4VUs0a0JDQ2s0dDBwNG00VW5PRTl0Wmw4bEVKX2ZBYjY5eUN4QQ?oc=5"
@@ -43,6 +44,9 @@
       "https://www.ptt.cc/bbs/MobilePay/M.1798645920.A.B7D.html",
       "https://www.ptt.cc/bbs/MobilePay/M.1798646862.A.EAD.html",
       "https://www.ptt.cc/bbs/MobilePay/M.1798686268.A.024.html"
+    ],
+    "RSS:35a6e6fec8488b7782c234f106f688360604b306fd0ed18d1db7423fffd3d8c8": [
+      "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1id3VYX3FWdlZGR2tfTk1BVlU1cXZXbHNSWnRBamxBQURjRkp3eXk2Slk1eFhvUlVaUElDUjJ1QVlubjNKY011eE5IWnNYTzlMVTctcXJqVXh5WnFQ?oc=5"
     ]
   },
   "source_health": {
@@ -223,6 +227,15 @@
       "topic": "行動支付",
       "push": 0,
       "added_at": "2026-12-31T13:00:50.882424+08:00",
+      "why": "已達每日上限"
+    },
+    {
+      "url": "https://www.ptt.cc/bbs/creditcard/M.1798693329.A.9E0.html",
+      "title": "[情報] 2027全年度 凱基魔BUY卡權益延續",
+      "source": "PTT creditcard 信用卡板",
+      "topic": "信用卡",
+      "push": 3,
+      "added_at": "2026-12-31T13:15:41.657601+08:00",
       "why": "已達每日上限"
     }
   ],
