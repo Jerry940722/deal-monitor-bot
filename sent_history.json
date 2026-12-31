@@ -2,19 +2,7 @@
   "version": 1,
   "window_processed": {
     "PTT Lifeismoney 省錢板": [
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798465169.A.4DA.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798475527.A.61B.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798478256.A.EBE.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798509974.A.8B3.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798534397.A.2A5.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798540613.A.29A.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798598180.A.3D1.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798611406.A.65E.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798614935.A.D8E.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798621518.A.3F8.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798626114.A.556.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798627784.A.CFD.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798681007.A.1DB.html"
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798689509.A.650.html"
     ],
     "RSS:004e060cd85c0eb80fef50c5acc10b963fbebb6e9c6d0e5f883e0c9cf0a5a369": [
       "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1id3VYX3FWdlZGR2tfTk1BVlU1cXZXbHNSWnRBamxBQURjRkp3eXk2Slk1eFhvUlVaUElDUjJ1QVlubjNKY011eE5IWnNYTzlMVTctcXJqVXh5WnFQ?oc=5",
@@ -22,7 +10,6 @@
     ],
     "RSS:f7e63a5940ca3f42dffa09a3540c1554730dcafc3047cd9a06769b5354d5672f": [
       "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1ORVZfblBhT0tKNUh5bXRkS0ZReUF6NGhibEYyZFpkTWtGRUt5UnJ6bk94QUFJWmNvdkd4STYzZXJ4MWRtMkxJeU0zWQ?oc=5",
-      "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBRWjFLQ0pCUXJhZ1RoWFRlb0prazRRaXZEbTBPYmpKMnNKNzJtQTRKdnFDRko5WG44dG5sTVhfeS0tbUJxU1lkSNIBTEFVX3lxTE5mYnpkUkhOOW0zakJUM0RDNkRMd0d3dGpmYVlCN1JhT2ZETFVNNi1rdVh1WENDNklqNGp1RjVnR2tnRFhVek41bFlndGs?oc=5",
       "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1TelVwTUNwQVhNYjdkYXU0eHNhUFU5cks3VTBoYjZZMmJmSWFOdlRvN3h0bW83RG04OXFXT1BQQkU0WjBWWFFjeUlrRUM3Rk1TZlE?oc=5",
       "https://news.google.com/rss/articles/CBMiWEFVX3lxTE90SEtzZ2R0UVgxRmpJaFRjNWYwQlNqMk52X1dmbkMzOE1pTjd2cnh2Uk5yWmtwMWVaTXd1T3dWdmpYYS0ybk9SQlVpSldya0NwQlc2cVBxVEY?oc=5",
       "https://news.google.com/rss/articles/CBMicEFVX3lxTE9vUmU2a0VXUV9xRzNLVmJ0TGF2TGhRVS1xNFgtbjJDM3JxamI3WE40NnRaTzZ4T2gyYjF6ZUV4R3pIQ0xDczZvTDNXVERwVGZNdzgxZGJDdTZJckdrS1RiWkx6YmlHdUZaUmlXa2RUWXE?oc=5"
@@ -113,7 +100,6 @@
     }
   },
   "title_fingerprints": {
-    "f775e5b1db56bd1a": "2026-12-28T12:15:34.677293+08:00",
     "50b7ee2453a91bbe": "2026-12-28T12:30:42.617005+08:00",
     "b93588bf170ff9df": "2026-12-28T14:45:33.897718+08:00",
     "fb989702c69b227a": "2026-12-28T15:30:47.885332+08:00",
@@ -155,7 +141,8 @@
     "143112393f1b94b8": "2026-12-31T07:15:34.140988+08:00",
     "c5e12ae6328f67a5": "2026-12-31T09:15:42.289165+08:00",
     "80eaf44a388153e7": "2026-12-31T09:45:33.831068+08:00",
-    "d195e9ace6997ca5": "2026-12-31T11:30:44.675002+08:00"
+    "d195e9ace6997ca5": "2026-12-31T11:30:44.675002+08:00",
+    "969059bf1f9029d2": "2026-12-31T12:15:35.845764+08:00"
   },
   "digest_pending": [
     {
@@ -222,7 +209,7 @@
     "2026-12-28": 11,
     "2026-12-29": 18,
     "2026-12-30": 14,
-    "2026-12-31": 5
+    "2026-12-31": 6
   },
   "last_weekly": "2026-W53",
   "config_alert": "",
@@ -468,7 +455,8 @@
     "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1vMlhtbS10eG9JdERYT2VVU0Qzanp4OWgyNk1GLVlONU5HcmtYLVlka3NGZ3E0UlJuRUJlZXd5NUw1UU50YVJvUFlDYWdSYXc?oc=5",
     "https://news.google.com/rss/articles/CBMiigFBVV95cUxQWUtZQ3lzaDRiV2ZPU1pUTUQ1UDNBclYtUFFQY1JQeUpXTGlBX3JfS2V3OGdJMi1ETUhNaG1WOThqRzZuV2xEWTBFc0FFbE1DUE9NUW1jOHZETEExUzZXaXlmdkhwZGluU2ZOZmtSUDJMaWg1dGlLWFF3Zl9wcmJyRWMtbVhkNUxNVVE?oc=5",
     "https://www.ptt.cc/bbs/Lifeismoney/M.1798681007.A.1DB.html",
-    "https://www.ptt.cc/bbs/MobilePay/M.1798686268.A.024.html"
+    "https://www.ptt.cc/bbs/MobilePay/M.1798686268.A.024.html",
+    "https://www.ptt.cc/bbs/Lifeismoney/M.1798689509.A.650.html"
   ],
   "baseline_urls": {}
 }
