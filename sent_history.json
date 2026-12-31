@@ -17,7 +17,6 @@
       "https://news.google.com/rss/articles/CBMi6wJBVV95cUxPUjFkd3FMT0tSVUctMmNHODZmSXBkSkZWdVpSeC1oT3VpeXpMN0tEYzdrT1p0czdhWnhtNDZRbVlOZl9oWFpZOF82UktWaUttTXU1cUxOd3BDc0hhNXZDeWJnT1hqMGVyN2ZTZGVLU29iUlBZVFZ0Tzh4UkMydGNMNlVPQlhxSWZmb2p1M3JUdVd2S0JiUWR4VGtXODFnNXE0OVk1SG9Jc3NIVm5UWmxfTjA3TzYyOWlRSnNRUjU5ZTBfSVJsSWxDNElFdXEwaGRaMzRIbU11N3VsYXo2Nl9jNVp2LXp6czQ3Q0phNFBrallTUWl2N3BUdjFpMmV1YkhRajRFVkZqcWNUdUtUVXFlc2ZvcnBYdXh1aWI1TWlENUpCNURDOG9jZjNFUU10aThwa2VLYjg3Q1BRWTNyS2pYaWF2SkktckEyM09oNXI4VV9kVGdMY2ZEWjlKSURGQzhVSXpHSjNMUk4tUk0?oc=5",
       "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1vMlhtbS10eG9JdERYT2VVU0Qzanp4OWgyNk1GLVlONU5HcmtYLVlka3NGZ3E0UlJuRUJlZXd5NUw1UU50YVJvUFlDYWdSYXc?oc=5",
       "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1NSU9leC1zbnhMeWFfVjdrYVJiU1ZhSW44V2FSLVBrbXVKeThVd254Nng0RUxsWDh3Qkllem51N2tpOVQxaXlpOEJDWXJsQQ?oc=5",
-      "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9ueDRxTVIxS3hsNjU3dFhDVW5fQklJU1g3dllPdEtKOXdPZHBIczZLNEVqNDd6RDBZX2dQTWZjS21BM0NwZTBzbFJJVl9jN2lrb2lYMA?oc=5",
       "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5oUzhpNV9YMl96OUNRZXAyR2I5b09TWllPSkJmMGlXUGJENnNhN1RrekJ4d3JRMEJiLVJ4TGxLbTh1UXBfb0w4bkJEb196M2lPX2FKOWR2bFBtRkNod3ZRUw?oc=5",
       "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5paUJZRkkxRUNRU2JpSFNQd0M2RHJjaU41TlEtWk1QZFlieUg0cGh3SjRwMTJEZkNsNTBxSjFhVVZuMktPVU9JVU5naktkR0VnQUVRMnFNUGNBTnRrbVhER042ck1ZYUFj?oc=5",
       "https://news.google.com/rss/articles/CBMiakFVX3lxTE1pTXc3NDlHN0QxZ0NYTzVEaENuMVY5azZUalhGWXRiY1VjWGRjS3UxOTVLWkpraHBMZnhNNWZCRk5oY1FkUkFOMDBfbWRVSTVuV1ZlcE4zR0ZNa0YwcGVUOEo2d09jWTY1ZXc?oc=5",
@@ -55,6 +54,9 @@
     ],
     "PTT CVS 超商板": [
       "https://www.ptt.cc/bbs/CVS/M.1798729283.A.597.html"
+    ],
+    "PTT creditcard 信用卡板": [
+      "https://www.ptt.cc/bbs/creditcard/M.1798743377.A.E8D.html"
     ]
   },
   "source_health": {
@@ -268,6 +270,15 @@
       "topic": "超商",
       "push": 10,
       "added_at": "2027-01-01T02:45:34.384022+08:00"
+    },
+    {
+      "url": "https://www.ptt.cc/bbs/creditcard/M.1798743377.A.E8D.html",
+      "title": "[情報] iLEO卡搭捷運/地鐵享10%",
+      "source": "PTT creditcard 信用卡板",
+      "topic": "信用卡",
+      "push": 0,
+      "added_at": "2027-01-01T02:57:55.696612+08:00",
+      "why": "安靜時段"
     }
   ],
   "digest_seen": {
