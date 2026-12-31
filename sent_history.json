@@ -2,7 +2,8 @@
   "version": 1,
   "window_processed": {
     "PTT Lifeismoney 省錢板": [
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798689509.A.650.html"
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798689509.A.650.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798698411.A.940.html"
     ],
     "RSS:004e060cd85c0eb80fef50c5acc10b963fbebb6e9c6d0e5f883e0c9cf0a5a369": [
       "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1id3VYX3FWdlZGR2tfTk1BVlU1cXZXbHNSWnRBamxBQURjRkp3eXk2Slk1eFhvUlVaUElDUjJ1QVlubjNKY011eE5IWnNYTzlMVTctcXJqVXh5WnFQ?oc=5",
@@ -10,8 +11,10 @@
     ],
     "RSS:f7e63a5940ca3f42dffa09a3540c1554730dcafc3047cd9a06769b5354d5672f": [
       "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1ORVZfblBhT0tKNUh5bXRkS0ZReUF6NGhibEYyZFpkTWtGRUt5UnJ6bk94QUFJWmNvdkd4STYzZXJ4MWRtMkxJeU0zWQ?oc=5",
+      "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBRWjFLQ0pCUXJhZ1RoWFRlb0prazRRaXZEbTBPYmpKMnNKNzJtQTRKdnFDRko5WG44dG5sTVhfeS0tbUJxU1lkSNIBTEFVX3lxTE5mYnpkUkhOOW0zakJUM0RDNkRMd0d3dGpmYVlCN1JhT2ZETFVNNi1rdVh1WENDNklqNGp1RjVnR2tnRFhVek41bFlndGs?oc=5",
       "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1TelVwTUNwQVhNYjdkYXU0eHNhUFU5cks3VTBoYjZZMmJmSWFOdlRvN3h0bW83RG04OXFXT1BQQkU0WjBWWFFjeUlrRUM3Rk1TZlE?oc=5",
       "https://news.google.com/rss/articles/CBMiWEFVX3lxTE90SEtzZ2R0UVgxRmpJaFRjNWYwQlNqMk52X1dmbkMzOE1pTjd2cnh2Uk5yWmtwMWVaTXd1T3dWdmpYYS0ybk9SQlVpSldya0NwQlc2cVBxVEY?oc=5",
+      "https://news.google.com/rss/articles/CBMibkFVX3lxTFA1T2p6eTQ2clNOTXd1NHFSNk9OZXIzc0lySWNzamI2ZzBaVHJDZk5rY1lMZWYyNlJMM1RhU3lDblM0Vy1VNkN3MGk0TkRpWmJmSUI0aHFhRWdQZXZ1bHlPTV8zczNBRk1ONEZ1bGRR?oc=5",
       "https://news.google.com/rss/articles/CBMicEFVX3lxTE9vUmU2a0VXUV9xRzNLVmJ0TGF2TGhRVS1xNFgtbjJDM3JxamI3WE40NnRaTzZ4T2gyYjF6ZUV4R3pIQ0xDczZvTDNXVERwVGZNdzgxZGJDdTZJckdrS1RiWkx6YmlHdUZaUmlXa2RUWXE?oc=5",
       "https://news.google.com/rss/articles/CBMicEFVX3lxTFBNRzIyR0ZmT0d5a05fRFYzYUNDNzRGVG9ZOU9aWVpHYkwtUU1PTkt5eWktOG5QckloM3h1M3BGQzhkcTMwMzB4cmQtOVQ5MHVZeVpqNkZ4Z1dCMlppUFBqOXQyR3NUaW9YQ2txMHI4RVc?oc=5"
     ],
@@ -145,7 +148,8 @@
     "80eaf44a388153e7": "2026-12-31T09:45:33.831068+08:00",
     "d195e9ace6997ca5": "2026-12-31T11:30:44.675002+08:00",
     "969059bf1f9029d2": "2026-12-31T12:15:35.845764+08:00",
-    "31ecd7b7035a5429": "2026-12-31T12:30:44.944519+08:00"
+    "31ecd7b7035a5429": "2026-12-31T12:30:44.944519+08:00",
+    "6e277fa8cf77d78f": "2026-12-31T14:30:46.408181+08:00"
   },
   "digest_pending": [
     {
@@ -236,6 +240,15 @@
       "push": 3,
       "added_at": "2026-12-31T13:15:41.657601+08:00",
       "why": "已達每日上限"
+    },
+    {
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798698411.A.940.html",
+      "title": "[情報] 速邁樂 2027第一季加油優惠",
+      "source": "PTT Lifeismoney 省錢板",
+      "topic": "",
+      "push": 0,
+      "added_at": "2026-12-31T14:30:46.408181+08:00",
+      "why": "已達每日上限"
     }
   ],
   "digest_seen": {
@@ -247,7 +260,7 @@
     "2026-12-28": 11,
     "2026-12-29": 18,
     "2026-12-30": 14,
-    "2026-12-31": 7
+    "2026-12-31": 8
   },
   "last_weekly": "2026-W53",
   "config_alert": "",
@@ -495,7 +508,8 @@
     "https://www.ptt.cc/bbs/Lifeismoney/M.1798681007.A.1DB.html",
     "https://www.ptt.cc/bbs/MobilePay/M.1798686268.A.024.html",
     "https://www.ptt.cc/bbs/Lifeismoney/M.1798689509.A.650.html",
-    "https://news.google.com/rss/articles/CBMicEFVX3lxTFBNRzIyR0ZmT0d5a05fRFYzYUNDNzRGVG9ZOU9aWVpHYkwtUU1PTkt5eWktOG5QckloM3h1M3BGQzhkcTMwMzB4cmQtOVQ5MHVZeVpqNkZ4Z1dCMlppUFBqOXQyR3NUaW9YQ2txMHI4RVc?oc=5"
+    "https://news.google.com/rss/articles/CBMicEFVX3lxTFBNRzIyR0ZmT0d5a05fRFYzYUNDNzRGVG9ZOU9aWVpHYkwtUU1PTkt5eWktOG5QckloM3h1M3BGQzhkcTMwMzB4cmQtOVQ5MHVZeVpqNkZ4Z1dCMlppUFBqOXQyR3NUaW9YQ2txMHI4RVc?oc=5",
+    "https://news.google.com/rss/articles/CBMibkFVX3lxTFA1T2p6eTQ2clNOTXd1NHFSNk9OZXIzc0lySWNzamI2ZzBaVHJDZk5rY1lMZWYyNlJMM1RhU3lDblM0Vy1VNkN3MGk0TkRpWmJmSUI0aHFhRWdQZXZ1bHlPTV8zczNBRk1ONEZ1bGRR?oc=5"
   ],
   "baseline_urls": {}
 }
