@@ -7,7 +7,8 @@
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798699363.A.760.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798717957.A.501.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798731503.A.410.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798736777.A.BEB.html"
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798736777.A.BEB.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798750058.A.941.html"
     ],
     "RSS:004e060cd85c0eb80fef50c5acc10b963fbebb6e9c6d0e5f883e0c9cf0a5a369": [
       "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1id3VYX3FWdlZGR2tfTk1BVlU1cXZXbHNSWnRBamxBQURjRkp3eXk2Slk1eFhvUlVaUElDUjJ1QVlubjNKY011eE5IWnNYTzlMVTctcXJqVXh5WnFQ?oc=5",
@@ -23,7 +24,6 @@
       "https://news.google.com/rss/articles/CBMibkFVX3lxTFA1T2p6eTQ2clNOTXd1NHFSNk9OZXIzc0lySWNzamI2ZzBaVHJDZk5rY1lMZWYyNlJMM1RhU3lDblM0Vy1VNkN3MGk0TkRpWmJmSUI0aHFhRWdQZXZ1bHlPTV8zczNBRk1ONEZ1bGRR?oc=5",
       "https://news.google.com/rss/articles/CBMicEFVX3lxTFBNRzIyR0ZmT0d5a05fRFYzYUNDNzRGVG9ZOU9aWVpHYkwtUU1PTkt5eWktOG5QckloM3h1M3BGQzhkcTMwMzB4cmQtOVQ5MHVZeVpqNkZ4Z1dCMlppUFBqOXQyR3NUaW9YQ2txMHI4RVc?oc=5",
       "https://news.google.com/rss/articles/CBMiekFVX3lxTE9JQXpnSGZaNmdsUjVzcGQ4U0JUdWg5M1BZaGRJenlvQk9ST2xJY0NYa1dlN0c3WFJnbjFtRkVuSzlsNTB6RmViUFZJb0ZiZzQ0eDhDTFo1YkEwQjNuZ1EzbnhSZXNZVUZZZURKT09LeExVRDZkVHU2LVlB?oc=5",
-      "https://news.google.com/rss/articles/CBMiekFVX3lxTFBuOERLY3NMSGY0X2dnWFdkbHFJcmd0TkQyaHhyTUxicFh6SGNhVVQ0aHJTYjVQN2U5VE9zcHdhYWJCS0dTd2JOY0xwLVNOM1BJZ2JLN2tEaUNVX1BkSXdCUjY1T1ZROU1pNWlDN2xDa2tVRUZ5ZXNidnJ3?oc=5",
       "https://news.google.com/rss/articles/CBMilwFBVV95cUxNZGs0U3ppOVdhalFqNGpYemJRaWtYWnVFWWkzRnlWWV9ENWYwbThrZTZRcm45aDZDTkdxN21qQ0JlVWRSLVpiSnVYWDlZOWVzOTVVM1pkVEwzenRTT2h1YVRrYUM4bXAtZjQtZUZpd2lSVUFCNjRTU19XcW5lS2VPRXR1RGFLR3BkYkN5NmRaMEJHd1RxYllF?oc=5"
     ],
     "RSS:e06922ac8d89e00a2795f914d9bc422cd71cc92d13c8ea946d6ff04d3a2bb10d": [
@@ -277,6 +277,15 @@
       "topic": "信用卡",
       "push": 0,
       "added_at": "2027-01-01T02:57:55.696612+08:00",
+      "why": "安靜時段"
+    },
+    {
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798750058.A.941.html",
+      "title": "[情報] MOMO 9元電子書 一切都會好轉的：查理的",
+      "source": "PTT Lifeismoney 省錢板",
+      "topic": "網購",
+      "push": 0,
+      "added_at": "2027-01-01T05:00:46.287631+08:00",
       "why": "安靜時段"
     }
   ],
