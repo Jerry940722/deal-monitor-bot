@@ -59,7 +59,7 @@
   },
   "source_health": {
     "PTT Lifeismoney 省錢板": {
-      "failures": 1,
+      "failures": 0,
       "alerted": false
     },
     "PTT creditcard 信用卡板": {
@@ -112,7 +112,6 @@
     }
   },
   "title_fingerprints": {
-    "e3d0127fa944f423": "2026-12-28T10:30:42.740762+08:00",
     "5b48eba3dfa3c719": "2026-12-28T11:15:31.747224+08:00",
     "66d25ecf192cef91": "2026-12-28T12:00:49.115150+08:00",
     "f775e5b1db56bd1a": "2026-12-28T12:15:34.677293+08:00",
