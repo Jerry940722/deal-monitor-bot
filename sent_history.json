@@ -15,7 +15,6 @@
       "https://news.google.com/rss/articles/CBMi6wJBVV95cUxPUjFkd3FMT0tSVUctMmNHODZmSXBkSkZWdVpSeC1oT3VpeXpMN0tEYzdrT1p0czdhWnhtNDZRbVlOZl9oWFpZOF82UktWaUttTXU1cUxOd3BDc0hhNXZDeWJnT1hqMGVyN2ZTZGVLU29iUlBZVFZ0Tzh4UkMydGNMNlVPQlhxSWZmb2p1M3JUdVd2S0JiUWR4VGtXODFnNXE0OVk1SG9Jc3NIVm5UWmxfTjA3TzYyOWlRSnNRUjU5ZTBfSVJsSWxDNElFdXEwaGRaMzRIbU11N3VsYXo2Nl9jNVp2LXp6czQ3Q0phNFBrallTUWl2N3BUdjFpMmV1YkhRajRFVkZqcWNUdUtUVXFlc2ZvcnBYdXh1aWI1TWlENUpCNURDOG9jZjNFUU10aThwa2VLYjg3Q1BRWTNyS2pYaWF2SkktckEyM09oNXI4VV9kVGdMY2ZEWjlKSURGQzhVSXpHSjNMUk4tUk0?oc=5",
       "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1vMlhtbS10eG9JdERYT2VVU0Qzanp4OWgyNk1GLVlONU5HcmtYLVlka3NGZ3E0UlJuRUJlZXd5NUw1UU50YVJvUFlDYWdSYXc?oc=5",
       "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1NSU9leC1zbnhMeWFfVjdrYVJiU1ZhSW44V2FSLVBrbXVKeThVd254Nng0RUxsWDh3Qkllem51N2tpOVQxaXlpOEJDWXJsQQ?oc=5",
-      "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9ueDRxTVIxS3hsNjU3dFhDVW5fQklJU1g3dllPdEtKOXdPZHBIczZLNEVqNDd6RDBZX2dQTWZjS21BM0NwZTBzbFJJVl9jN2lrb2lYMA?oc=5",
       "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5paUJZRkkxRUNRU2JpSFNQd0M2RHJjaU41TlEtWk1QZFlieUg0cGh3SjRwMTJEZkNsNTBxSjFhVVZuMktPVU9JVU5naktkR0VnQUVRMnFNUGNBTnRrbVhER042ck1ZYUFj?oc=5",
       "https://news.google.com/rss/articles/CBMiakFVX3lxTE1pTXc3NDlHN0QxZ0NYTzVEaENuMVY5azZUalhGWXRiY1VjWGRjS3UxOTVLWkpraHBMZnhNNWZCRk5oY1FkUkFOMDBfbWRVSTVuV1ZlcE4zR0ZNa0YwcGVUOEo2d09jWTY1ZXc?oc=5",
       "https://news.google.com/rss/articles/CBMibkFVX3lxTFA1T2p6eTQ2clNOTXd1NHFSNk9OZXIzc0lySWNzamI2ZzBaVHJDZk5rY1lMZWYyNlJMM1RhU3lDblM0Vy1VNkN3MGk0TkRpWmJmSUI0aHFhRWdQZXZ1bHlPTV8zczNBRk1ONEZ1bGRR?oc=5",
@@ -83,7 +82,7 @@
       "alerted": false
     },
     "RSS:7a324d4b745e2eb156096301c5ac93ef6a899c2c611199ed49a2588371f14c0f": {
-      "failures": 1,
+      "failures": 0,
       "alerted": false
     },
     "RSS:9a04e16313b4433391ec05c000db151be3f508d647378ac5c270f18b18698cbb": {
@@ -99,15 +98,15 @@
       "alerted": false
     },
     "RSS:004e060cd85c0eb80fef50c5acc10b963fbebb6e9c6d0e5f883e0c9cf0a5a369": {
-      "failures": 1,
+      "failures": 0,
       "alerted": false
     },
     "RSS:f7e63a5940ca3f42dffa09a3540c1554730dcafc3047cd9a06769b5354d5672f": {
-      "failures": 1,
+      "failures": 0,
       "alerted": false
     },
     "RSS:e06922ac8d89e00a2795f914d9bc422cd71cc92d13c8ea946d6ff04d3a2bb10d": {
-      "failures": 1,
+      "failures": 0,
       "alerted": false
     }
   },
