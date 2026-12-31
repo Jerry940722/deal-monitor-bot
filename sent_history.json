@@ -55,7 +55,8 @@
       "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1id3VYX3FWdlZGR2tfTk1BVlU1cXZXbHNSWnRBamxBQURjRkp3eXk2Slk1eFhvUlVaUElDUjJ1QVlubjNKY011eE5IWnNYTzlMVTctcXJqVXh5WnFQ?oc=5"
     ],
     "PTT CVS 超商板": [
-      "https://www.ptt.cc/bbs/CVS/M.1798729283.A.597.html"
+      "https://www.ptt.cc/bbs/CVS/M.1798729283.A.597.html",
+      "https://www.ptt.cc/bbs/CVS/M.1798758644.A.39D.html"
     ],
     "PTT creditcard 信用卡板": [
       "https://www.ptt.cc/bbs/creditcard/M.1798743377.A.E8D.html"
@@ -163,7 +164,8 @@
     "b52d2930f0c8684e": "2026-12-31T22:15:35.242332+08:00",
     "bb7b26703172d16b": "2027-01-01T01:15:50.046056+08:00",
     "fd819f899b1d0ae5": "2027-01-01T01:15:50.046056+08:00",
-    "3a49d955341ff1d2": "2027-01-01T05:15:30.146029+08:00"
+    "3a49d955341ff1d2": "2027-01-01T05:15:30.146029+08:00",
+    "fccddba6cc7406f0": "2027-01-01T07:15:29.639840+08:00"
   },
   "digest_pending": [
     {
@@ -301,7 +303,7 @@
     "2026-12-29": 18,
     "2026-12-30": 14,
     "2026-12-31": 14,
-    "2027-01-01": 3
+    "2027-01-01": 4
   },
   "last_weekly": "2026-W53",
   "config_alert": "",
@@ -551,7 +553,8 @@
     "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9ueDRxTVIxS3hsNjU3dFhDVW5fQklJU1g3dllPdEtKOXdPZHBIczZLNEVqNDd6RDBZX2dQTWZjS21BM0NwZTBzbFJJVl9jN2lrb2lYMA?oc=5",
     "https://www.ptt.cc/bbs/Lifeismoney/M.1798736777.A.BEB.html",
     "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5oUzhpNV9YMl96OUNRZXAyR2I5b09TWllPSkJmMGlXUGJENnNhN1RrekJ4d3JRMEJiLVJ4TGxLbTh1UXBfb0w4bkJEb196M2lPX2FKOWR2bFBtRkNod3ZRUw?oc=5",
-    "https://news.google.com/rss/articles/CBMiakFVX3lxTE81YjV5REpIdXhYZzhMZHpPZlE3U1dTZ3BlSk5iejhXTW5VTEhwNkdHazRjbThOX3RVY181VnpuSnBOemRWbmxaYWtHWnJ5STY4V3BMQ1pubGM5YTR2VV9IMmlPMHlOY0JibFE?oc=5"
+    "https://news.google.com/rss/articles/CBMiakFVX3lxTE81YjV5REpIdXhYZzhMZHpPZlE3U1dTZ3BlSk5iejhXTW5VTEhwNkdHazRjbThOX3RVY181VnpuSnBOemRWbmxaYWtHWnJ5STY4V3BMQ1pubGM5YTR2VV9IMmlPMHlOY0JibFE?oc=5",
+    "https://www.ptt.cc/bbs/CVS/M.1798758644.A.39D.html"
   ],
   "baseline_urls": {}
 }
