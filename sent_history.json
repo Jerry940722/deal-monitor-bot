@@ -59,7 +59,7 @@
   },
   "source_health": {
     "PTT Lifeismoney 省錢板": {
-      "failures": 0,
+      "failures": 1,
       "alerted": false
     },
     "PTT creditcard 信用卡板": {
