@@ -152,11 +152,21 @@
     "fe0b71c9a0df3bc1": "2027-01-01T09:45:29.310278+08:00",
     "620b8fa2c7f4c7d8": "2027-01-01T18:15:28.445387+08:00"
   },
-  "digest_pending": [],
+  "digest_pending": [
+    {
+      "url": "https://www.ptt.cc/bbs/creditcard/M.1798739931.A.975.html",
+      "title": "[心得] 2027 日本刷卡整理",
+      "source": "PTT creditcard 信用卡板",
+      "topic": "信用卡",
+      "push": 10,
+      "added_at": "2027-01-01T23:30:39.054470+08:00"
+    }
+  ],
   "digest_seen": {
     "https://www.ptt.cc/bbs/CVS/M.1798457665.A.A07.html": "2026-12-31T12:30:44.944519+08:00",
     "https://www.ptt.cc/bbs/CVS/M.1798640326.A.D19.html": "2027-01-01T02:45:34.384022+08:00",
-    "https://www.ptt.cc/bbs/CVS/M.1798448268.A.6D9.html": "2027-01-01T17:00:58.523023+08:00"
+    "https://www.ptt.cc/bbs/CVS/M.1798448268.A.6D9.html": "2027-01-01T17:00:58.523023+08:00",
+    "https://www.ptt.cc/bbs/creditcard/M.1798739931.A.975.html": "2027-01-01T23:30:39.054470+08:00"
   },
   "last_digest_date": "2027-01-01",
   "daily_counts": {
