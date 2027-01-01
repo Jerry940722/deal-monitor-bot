@@ -8,7 +8,8 @@
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798717957.A.501.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798731503.A.410.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798736777.A.BEB.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798750058.A.941.html"
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798750058.A.941.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798770401.A.E26.html"
     ],
     "RSS:004e060cd85c0eb80fef50c5acc10b963fbebb6e9c6d0e5f883e0c9cf0a5a369": [
       "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1id3VYX3FWdlZGR2tfTk1BVlU1cXZXbHNSWnRBamxBQURjRkp3eXk2Slk1eFhvUlVaUElDUjJ1QVlubjNKY011eE5IWnNYTzlMVTctcXJqVXh5WnFQ?oc=5",
@@ -60,7 +61,8 @@
       "https://www.ptt.cc/bbs/CVS/M.1798758644.A.39D.html"
     ],
     "PTT creditcard 信用卡板": [
-      "https://www.ptt.cc/bbs/creditcard/M.1798743377.A.E8D.html"
+      "https://www.ptt.cc/bbs/creditcard/M.1798743377.A.E8D.html",
+      "https://www.ptt.cc/bbs/creditcard/M.1798770421.A.3CC.html"
     ]
   },
   "source_health": {
@@ -118,7 +120,6 @@
     }
   },
   "title_fingerprints": {
-    "7c95399ca1a09836": "2026-12-29T10:15:31.567570+08:00",
     "3c13f4f18a02eee1": "2026-12-29T10:45:51.685115+08:00",
     "788ac1dfb29ef7d3": "2026-12-29T13:45:32.248033+08:00",
     "3e0bf8fc3ab0d9a8": "2026-12-29T14:45:35.685646+08:00",
@@ -291,6 +292,24 @@
       "push": 0,
       "added_at": "2027-01-01T05:00:46.287631+08:00",
       "why": "安靜時段"
+    },
+    {
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798770401.A.E26.html",
+      "title": "[情報] line禮物 12-8新年小確幸",
+      "source": "PTT Lifeismoney 省錢板",
+      "topic": "",
+      "push": 2,
+      "added_at": "2027-01-01T10:30:40.696109+08:00",
+      "why": "已達每日上限"
+    },
+    {
+      "url": "https://www.ptt.cc/bbs/creditcard/M.1798770421.A.3CC.html",
+      "title": "[情報] 陽信台灣支付滿2000送100",
+      "source": "PTT creditcard 信用卡板",
+      "topic": "信用卡",
+      "push": 0,
+      "added_at": "2027-01-01T10:30:40.696109+08:00",
+      "why": "已達每日上限"
     }
   ],
   "digest_seen": {
