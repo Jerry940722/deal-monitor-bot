@@ -88,7 +88,7 @@
       "alerted": false
     },
     "RSS:7a324d4b745e2eb156096301c5ac93ef6a899c2c611199ed49a2588371f14c0f": {
-      "failures": 0,
+      "failures": 1,
       "alerted": false
     },
     "RSS:9a04e16313b4433391ec05c000db151be3f508d647378ac5c270f18b18698cbb": {
@@ -96,7 +96,7 @@
       "alerted": false
     },
     "RSS:a16ba3a9e791e557de1ae0686f9e8fbed79545852037e833ae9250bb740c557c": {
-      "failures": 0,
+      "failures": 1,
       "alerted": false
     },
     "RSS:35a6e6fec8488b7782c234f106f688360604b306fd0ed18d1db7423fffd3d8c8": {
@@ -108,7 +108,7 @@
       "alerted": false
     },
     "RSS:f7e63a5940ca3f42dffa09a3540c1554730dcafc3047cd9a06769b5354d5672f": {
-      "failures": 0,
+      "failures": 1,
       "alerted": false
     },
     "RSS:e06922ac8d89e00a2795f914d9bc422cd71cc92d13c8ea946d6ff04d3a2bb10d": {
@@ -338,11 +338,20 @@
       "push": 0,
       "added_at": "2027-01-01T16:00:40.843898+08:00",
       "why": "已達每日上限"
+    },
+    {
+      "url": "https://www.ptt.cc/bbs/CVS/M.1798448268.A.6D9.html",
+      "title": "[廣宣] 我做了一個網站關於超商的咖啡優惠",
+      "source": "PTT CVS 超商板",
+      "topic": "超商",
+      "push": 10,
+      "added_at": "2027-01-01T17:00:58.523023+08:00"
     }
   ],
   "digest_seen": {
     "https://www.ptt.cc/bbs/CVS/M.1798457665.A.A07.html": "2026-12-31T12:30:44.944519+08:00",
-    "https://www.ptt.cc/bbs/CVS/M.1798640326.A.D19.html": "2027-01-01T02:45:34.384022+08:00"
+    "https://www.ptt.cc/bbs/CVS/M.1798640326.A.D19.html": "2027-01-01T02:45:34.384022+08:00",
+    "https://www.ptt.cc/bbs/CVS/M.1798448268.A.6D9.html": "2027-01-01T17:00:58.523023+08:00"
   },
   "last_digest_date": "2026-12-31",
   "daily_counts": {
