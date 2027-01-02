@@ -16,7 +16,8 @@
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798789921.A.09D.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798796605.A.43A.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798855653.A.DBF.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798858703.A.4EC.html"
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798858703.A.4EC.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798860021.A.0D2.html"
     ],
     "RSS:004e060cd85c0eb80fef50c5acc10b963fbebb6e9c6d0e5f883e0c9cf0a5a369": [
       "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1id3VYX3FWdlZGR2tfTk1BVlU1cXZXbHNSWnRBamxBQURjRkp3eXk2Slk1eFhvUlVaUElDUjJ1QVlubjNKY011eE5IWnNYTzlMVTctcXJqVXh5WnFQ?oc=5",
@@ -148,7 +149,8 @@
     "620b8fa2c7f4c7d8": "2027-01-01T18:15:28.445387+08:00",
     "4c0b35469e2015d7": "2027-01-02T10:15:27.803394+08:00",
     "4d2be4eedf104967": "2027-01-02T11:00:44.626295+08:00",
-    "7bab7408b51afdb4": "2027-01-02T11:15:40.488571+08:00"
+    "7bab7408b51afdb4": "2027-01-02T11:15:40.488571+08:00",
+    "be1ca65387b45f93": "2027-01-02T11:30:37.088596+08:00"
   },
   "digest_pending": [
     {
@@ -189,7 +191,7 @@
     "2026-12-30": 14,
     "2026-12-31": 14,
     "2027-01-01": 7,
-    "2027-01-02": 3
+    "2027-01-02": 4
   },
   "last_weekly": "2026-W53",
   "config_alert": "",
@@ -446,7 +448,8 @@
     "https://news.google.com/rss/articles/CBMiSEFVX3lxTE05UmRFRWttMk9VYzBibXR2OFVmTGFmZU00LTY4QnNGTWRIV3NndzExS0V1bWdDcExnVVE5N3NYQjlLSXdPYTNRb9IBTEFVX3lxTFBoeXllcjRoRm52d1l5MUtFM3l5VmRZLWlnTFZWRjc5VGNNWUdxdmcwRUduYXlZbHJwajVpdy1sRXZqODBhR0d5VUFObFQ?oc=5",
     "https://www.ptt.cc/bbs/Lifeismoney/M.1798855653.A.DBF.html",
     "https://www.ptt.cc/bbs/Lifeismoney/M.1798858703.A.4EC.html",
-    "https://www.ptt.cc/bbs/creditcard/M.1798859403.A.A36.html"
+    "https://www.ptt.cc/bbs/creditcard/M.1798859403.A.A36.html",
+    "https://www.ptt.cc/bbs/Lifeismoney/M.1798860021.A.0D2.html"
   ],
   "baseline_urls": {}
 }
