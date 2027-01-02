@@ -151,94 +151,14 @@
     "8b73d82cf60dc927": "2027-01-02T14:00:41.427937+08:00",
     "fdcb1498d4602e8c": "2027-01-02T17:00:42.846573+08:00"
   },
-  "digest_pending": [
-    {
-      "url": "https://www.ptt.cc/bbs/creditcard/M.1798739931.A.975.html",
-      "title": "[心得] 2027 日本刷卡整理",
-      "source": "PTT creditcard 信用卡板",
-      "topic": "信用卡",
-      "push": 10,
-      "added_at": "2027-01-01T23:30:39.054470+08:00"
-    },
-    {
-      "url": "https://www.ptt.cc/bbs/creditcard/M.1798821761.A.B55.html",
-      "title": "[情報] 2027上半年 上海小小兵回饋卡 指定通路3%（含原1.234%）",
-      "source": "PTT creditcard 信用卡板",
-      "topic": "信用卡",
-      "push": 0,
-      "added_at": "2027-01-02T00:45:45.582152+08:00",
-      "why": "安靜時段"
-    },
-    {
-      "url": "https://www.ptt.cc/bbs/creditcard/M.1798834035.A.EBE.html",
-      "title": "[情報] 27Q1 玉山信用卡綁定全盈+PAY活動",
-      "source": "PTT creditcard 信用卡板",
-      "topic": "信用卡",
-      "push": 0,
-      "added_at": "2027-01-02T04:15:31.046394+08:00",
-      "why": "安靜時段"
-    },
-    {
-      "url": "https://www.ptt.cc/bbs/CVS/M.1798457665.A.A07.html",
-      "title": "[商品] 全家羊年福袋",
-      "source": "PTT CVS 超商板",
-      "topic": "超商",
-      "push": 19,
-      "added_at": "2027-01-02T12:45:41.226841+08:00"
-    },
-    {
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE8yWlpsaWJFS0hEaERKRUljZlVycU5TY3VRazlERFUyZEJnX3NLVkFXdURUczJ4X0hXU3BheXNwWmJmRTVLa1FBcEVzemU0Vk1UMURsR2pLSnZoWnh6cy1ia1VJdzZ6QQ?oc=5",
-      "title": "BitMEX 創辦人 Hayes 因伊朗戰事清倉，不到三週前才說要加碼",
-      "source": "生活優惠｜價格異常",
-      "topic": "",
-      "push": null,
-      "added_at": "2027-01-02T17:15:29.218436+08:00",
-      "why": "已達每日上限"
-    },
-    {
-      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798882698.A.697.html",
-      "title": "[情報] 下週一(4日)起 汽、柴油價格皆不調整",
-      "source": "PTT Lifeismoney 省錢板",
-      "topic": "",
-      "push": 0,
-      "added_at": "2027-01-02T17:45:28.212901+08:00",
-      "why": "已達每日上限"
-    },
-    {
-      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798884635.A.FB4.html",
-      "title": "[情報] 綾鷹綠茶 PCHome 599 一箱",
-      "source": "PTT Lifeismoney 省錢板",
-      "topic": "網購",
-      "push": 0,
-      "added_at": "2027-01-02T18:15:29.027923+08:00",
-      "why": "已達每日上限"
-    },
-    {
-      "url": "https://www.ptt.cc/bbs/MobilePay/M.1798884204.A.FD9.html",
-      "title": "[情報] 115年10月電子支付機構重要資訊揭露",
-      "source": "PTT MobilePay 行動支付板",
-      "topic": "行動支付",
-      "push": 0,
-      "added_at": "2027-01-02T18:15:29.027923+08:00",
-      "why": "已達每日上限"
-    },
-    {
-      "url": "https://www.ptt.cc/bbs/creditcard/M.1798892680.A.AAA.html",
-      "title": "[情報] 玉山信用卡綁定icash Pay多重優惠",
-      "source": "PTT creditcard 信用卡板",
-      "topic": "行動支付",
-      "push": 0,
-      "added_at": "2027-01-02T20:30:38.737591+08:00",
-      "why": "已達每日上限"
-    }
-  ],
+  "digest_pending": [],
   "digest_seen": {
     "https://www.ptt.cc/bbs/CVS/M.1798640326.A.D19.html": "2027-01-01T02:45:34.384022+08:00",
     "https://www.ptt.cc/bbs/CVS/M.1798448268.A.6D9.html": "2027-01-01T17:00:58.523023+08:00",
     "https://www.ptt.cc/bbs/creditcard/M.1798739931.A.975.html": "2027-01-01T23:30:39.054470+08:00",
     "https://www.ptt.cc/bbs/CVS/M.1798457665.A.A07.html": "2027-01-02T12:45:41.226841+08:00"
   },
-  "last_digest_date": "2027-01-01",
+  "last_digest_date": "2027-01-02",
   "daily_counts": {
     "2026-12-30": 14,
     "2026-12-31": 14,
