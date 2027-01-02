@@ -15,7 +15,8 @@
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798789491.A.A6C.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798789921.A.09D.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798796605.A.43A.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798855653.A.DBF.html"
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798855653.A.DBF.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798858703.A.4EC.html"
     ],
     "RSS:004e060cd85c0eb80fef50c5acc10b963fbebb6e9c6d0e5f883e0c9cf0a5a369": [
       "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1id3VYX3FWdlZGR2tfTk1BVlU1cXZXbHNSWnRBamxBQURjRkp3eXk2Slk1eFhvUlVaUElDUjJ1QVlubjNKY011eE5IWnNYTzlMVTctcXJqVXh5WnFQ?oc=5",
@@ -144,7 +145,8 @@
     "184eb4d929b5cdc9": "2027-01-01T08:31:00.741140+08:00",
     "fe0b71c9a0df3bc1": "2027-01-01T09:45:29.310278+08:00",
     "620b8fa2c7f4c7d8": "2027-01-01T18:15:28.445387+08:00",
-    "4c0b35469e2015d7": "2027-01-02T10:15:27.803394+08:00"
+    "4c0b35469e2015d7": "2027-01-02T10:15:27.803394+08:00",
+    "4d2be4eedf104967": "2027-01-02T11:00:44.626295+08:00"
   },
   "digest_pending": [
     {
@@ -185,7 +187,7 @@
     "2026-12-30": 14,
     "2026-12-31": 14,
     "2027-01-01": 7,
-    "2027-01-02": 1
+    "2027-01-02": 2
   },
   "last_weekly": "2026-W53",
   "config_alert": "",
@@ -440,7 +442,8 @@
     "https://news.google.com/rss/articles/CBMihgNBVV95cUxPSi00dTQ3ZnRTT0JMbW1NYTlQSGdScEtNbzRudW9TbmlrNmRKQWRUWmNQOENPQTU2bjRpcHdwRGhwQk9nd015eTZYTDV5Smo0RHlZX0x0N0t3MWZXcUt0WTRDb2pwYVZkSXNhWDlhY0RkUEdLSjlUcm5sbk55SHR2ZU1NbTc3Zko0cjR4Ym5xR0R0NFVkdDhNVFN1NzFPTUlvZ05xdlRZRmtzLVVKS0hfODJhazl1bkpIWmdLelpxNXUxU1dCUUtDejhDWmU2Q2tUVEJ1Z2tOdW4tTkFsdmlBZXl3QTIwSHUtdUlzd1F2WERhWGhHNVpLU3hCR2lWUWhyT3lDZUVlenh5U3AyRkVpNjRVMXVJQnhFVXpJU3l5OXk5ejlGSVBkRVYxWHJySDNaV3ZPSU9OLWdaWE9iMUY3SG5hVm4zNnpxcHRnYXNwQlBZX0MyVEQ0ZDE2cTVmU3lZTUVWNjNOOWVYeWJueEhIWGJRYTB5SXd2dUdyb3NIWk5obXVVVmc?oc=5",
     "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1BTUFadUVrNGxucWFmbW9RUmpTSTZrOHBMeGMxWEtoMF9pT3BsTDlBTzJpWE1uVEo3UmVqRWxJSTlhYVFlRXRCUkVPRWRfYi1Y0gFPQVVfeXFMTmZTUG5aWFZ4emdDZUl0WUVyMTJvdkJzTHRqVTJQcVFuRW03QTJneGx2NVBMOVg3cFpwS09ydm42MFc4ekk2MzFjTS1nVllpNA?oc=5",
     "https://news.google.com/rss/articles/CBMiSEFVX3lxTE05UmRFRWttMk9VYzBibXR2OFVmTGFmZU00LTY4QnNGTWRIV3NndzExS0V1bWdDcExnVVE5N3NYQjlLSXdPYTNRb9IBTEFVX3lxTFBoeXllcjRoRm52d1l5MUtFM3l5VmRZLWlnTFZWRjc5VGNNWUdxdmcwRUduYXlZbHJwajVpdy1sRXZqODBhR0d5VUFObFQ?oc=5",
-    "https://www.ptt.cc/bbs/Lifeismoney/M.1798855653.A.DBF.html"
+    "https://www.ptt.cc/bbs/Lifeismoney/M.1798855653.A.DBF.html",
+    "https://www.ptt.cc/bbs/Lifeismoney/M.1798858703.A.4EC.html"
   ],
   "baseline_urls": {}
 }
