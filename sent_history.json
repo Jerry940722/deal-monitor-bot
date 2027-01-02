@@ -17,7 +17,8 @@
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798796605.A.43A.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798855653.A.DBF.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798858703.A.4EC.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798860021.A.0D2.html"
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798860021.A.0D2.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798882698.A.697.html"
     ],
     "RSS:004e060cd85c0eb80fef50c5acc10b963fbebb6e9c6d0e5f883e0c9cf0a5a369": [
       "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1id3VYX3FWdlZGR2tfTk1BVlU1cXZXbHNSWnRBamxBQURjRkp3eXk2Slk1eFhvUlVaUElDUjJ1QVlubjNKY011eE5IWnNYTzlMVTctcXJqVXh5WnFQ?oc=5",
@@ -56,7 +57,8 @@
       "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1id3VYX3FWdlZGR2tfTk1BVlU1cXZXbHNSWnRBamxBQURjRkp3eXk2Slk1eFhvUlVaUElDUjJ1QVlubjNKY011eE5IWnNYTzlMVTctcXJqVXh5WnFQ?oc=5"
     ],
     "RSS:f7e63a5940ca3f42dffa09a3540c1554730dcafc3047cd9a06769b5354d5672f": [
-      "https://news.google.com/rss/articles/CBMiZkFVX3lxTE8yWlpsaWJFS0hEaERKRUljZlVycU5TY3VRazlERFUyZEJnX3NLVkFXdURUczJ4X0hXU3BheXNwWmJmRTVLa1FBcEVzemU0Vk1UMURsR2pLSnZoWnh6cy1ia1VJdzZ6QQ?oc=5"
+      "https://news.google.com/rss/articles/CBMiZkFVX3lxTE8yWlpsaWJFS0hEaERKRUljZlVycU5TY3VRazlERFUyZEJnX3NLVkFXdURUczJ4X0hXU3BheXNwWmJmRTVLa1FBcEVzemU0Vk1UMURsR2pLSnZoWnh6cy1ia1VJdzZ6QQ?oc=5",
+      "https://news.google.com/rss/articles/CBMiekFVX3lxTFBiTzg3ZXg5ZkRhZjU1eGpSbGVXdW1kNTN2R014T2ttSnFXMmdJSEY1eFBlLWM1R2loZnVsaWhoajctc0szZmNTQnlQMUZRcXNDdDJNLV8tUmVzWVhqZlBJZnZHbUZBa01wcEZkNnZSUjJIcTVWX05ubVBn?oc=5"
     ]
   },
   "source_health": {
@@ -185,6 +187,15 @@
       "topic": "",
       "push": null,
       "added_at": "2027-01-02T17:15:29.218436+08:00",
+      "why": "已達每日上限"
+    },
+    {
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798882698.A.697.html",
+      "title": "[情報] 下週一(4日)起 汽、柴油價格皆不調整",
+      "source": "PTT Lifeismoney 省錢板",
+      "topic": "",
+      "push": 0,
+      "added_at": "2027-01-02T17:45:28.212901+08:00",
       "why": "已達每日上限"
     }
   ],
