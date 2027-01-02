@@ -61,23 +61,23 @@
   },
   "source_health": {
     "PTT Lifeismoney 省錢板": {
-      "failures": 1,
+      "failures": 0,
       "alerted": false
     },
     "PTT creditcard 信用卡板": {
-      "failures": 1,
+      "failures": 0,
       "alerted": false
     },
     "PTT e-shopping 網購板": {
-      "failures": 1,
+      "failures": 0,
       "alerted": false
     },
     "PTT CVS 超商板": {
-      "failures": 1,
+      "failures": 0,
       "alerted": false
     },
     "PTT hypermall 量販板": {
-      "failures": 1,
+      "failures": 0,
       "alerted": false
     },
     "PTT MobilePay 行動支付板": {
