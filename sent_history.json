@@ -18,7 +18,8 @@
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798855653.A.DBF.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798858703.A.4EC.html",
       "https://www.ptt.cc/bbs/Lifeismoney/M.1798860021.A.0D2.html",
-      "https://www.ptt.cc/bbs/Lifeismoney/M.1798882698.A.697.html"
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798882698.A.697.html",
+      "https://www.ptt.cc/bbs/Lifeismoney/M.1798884635.A.FB4.html"
     ],
     "RSS:004e060cd85c0eb80fef50c5acc10b963fbebb6e9c6d0e5f883e0c9cf0a5a369": [
       "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1id3VYX3FWdlZGR2tfTk1BVlU1cXZXbHNSWnRBamxBQURjRkp3eXk2Slk1eFhvUlVaUElDUjJ1QVlubjNKY011eE5IWnNYTzlMVTctcXJqVXh5WnFQ?oc=5",
@@ -37,7 +38,8 @@
       "https://www.ptt.cc/bbs/MobilePay/M.1798646862.A.EAD.html",
       "https://www.ptt.cc/bbs/MobilePay/M.1798686268.A.024.html",
       "https://www.ptt.cc/bbs/MobilePay/M.1798735118.A.ABC.html",
-      "https://www.ptt.cc/bbs/MobilePay/M.1798737042.A.820.html"
+      "https://www.ptt.cc/bbs/MobilePay/M.1798737042.A.820.html",
+      "https://www.ptt.cc/bbs/MobilePay/M.1798884204.A.FD9.html"
     ],
     "PTT CVS 超商板": [
       "https://www.ptt.cc/bbs/CVS/M.1798729283.A.597.html",
@@ -196,6 +198,24 @@
       "topic": "",
       "push": 0,
       "added_at": "2027-01-02T17:45:28.212901+08:00",
+      "why": "已達每日上限"
+    },
+    {
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798884635.A.FB4.html",
+      "title": "[情報] 綾鷹綠茶 PCHome 599 一箱",
+      "source": "PTT Lifeismoney 省錢板",
+      "topic": "網購",
+      "push": 0,
+      "added_at": "2027-01-02T18:15:29.027923+08:00",
+      "why": "已達每日上限"
+    },
+    {
+      "url": "https://www.ptt.cc/bbs/MobilePay/M.1798884204.A.FD9.html",
+      "title": "[情報] 115年10月電子支付機構重要資訊揭露",
+      "source": "PTT MobilePay 行動支付板",
+      "topic": "行動支付",
+      "push": 0,
+      "added_at": "2027-01-02T18:15:29.027923+08:00",
       "why": "已達每日上限"
     }
   ],
